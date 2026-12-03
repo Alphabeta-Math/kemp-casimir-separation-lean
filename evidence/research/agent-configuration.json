@@ -1,0 +1,16 @@
+{
+  "user_authorized_research_assistants": 3,
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "roles": [
+    "proof geometry and zero-plateau audit",
+    "counterexample exploration and exact conjecture testing",
+    "actual-character bridge and existing Lean proof coverage"
+  ],
+  "reports": [
+    "proof-geometry.txt",
+    "counterexample-testing/REPORT.md",
+    "character-bridge.txt"
+  ],
+  "no_research_assistant_compiled_the_full_conjecture": true
+}

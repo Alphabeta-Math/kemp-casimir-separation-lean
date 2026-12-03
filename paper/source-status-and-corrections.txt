@@ -1,0 +1,17 @@
+SOURCE STATUS AND CORRECTIONS — 3 December 2026
+
+Target: Kemp, arXiv:2305.06768v2, section 3, Conjecture 1 (3.7), with the explicit largest-cycle-index convention of (3.8). The new article in this repository proves the target using variation contraction, moment separation, and the classical Frobenius single-cycle formula. No claim of worldwide novelty or completed Lean verification is implied.
+
+Status evidence: the latest arXiv abstract reports v2, 14 March 2024. The author's SAIP2026 talk on 7 July 2026 explicitly states the bound as a conjecture on slide 8 and retains proving it as a future goal on slide 18. Exact-title, identifier, author, moment, dominance, and resolution searches found no later resolution. Four citing papers were scanned for relevant passages (2307.03235, 2409.15751, 2603.05259, 2610.20368); these checks are not exhaustive source audits. Local source copies and independent reports give actual reading limits. Absence of unpublished work cannot be certified.
+
+Confirmed error: Kemp section 5.1, (5.23), printed p16/PDF p17 drops the empty-partition contribution present in (5.22). Its displayed t3=C2+Omega(n)C1 gives 2 for lambda=(2,1) at n=3 because C1=0,C2=2, whereas the standard representation has dimension2 and character -1 on each of two 3-cycles, so t3=-1. Correct t3=C2-binomial(n,2), also explicitly given in Lassalle arXiv:0707.2732, section5 p12. Affected input: the illustrative low-degree expansion, not Conjecture1. Disposition: use the corrected formula or Frobenius directly. The constant cancels for equal-n comparisons, preserving the moment equivalence.
+
+Confirmed terminology ambiguity: Kemp Definitions3–4 describe k* as the number of cycle operators, while formulas use it as the largest index of T2,...,Tk*. That list has k*-1 operators. Disposition: this project states exact cycle-index inequalities and does not change (3.7)/(3.8).
+
+Confirmed transcription typo: SAIP2026 slides15/21, third scalar equation, repeats e2(1) in all three coefficients. The accompanying matrix and one-box identity show the intended coefficients e2(1),e2(2),e2(3). Disposition: unrelated to the new proof, retained as a source correction.
+
+Dismissed concern: source (4.20) has signs opposite the lambda-minus-mu prefix differences, consistently with earlier row-comparison conventions. Global reversal leaves the swap count unchanged; no error is attributed.
+
+Screened-out source: MathOverflow422489 displays the full Weingarten sum d!/(d+k)!, which already fails at k=1 (it gives1/(d+1) instead of1/d). Under the stated unitary Weingarten convention the full sum is (d-1)!/(d+k-1)!. Its questions about parabolic partial sums were not used as evidence for this conjecture's openness. This is an incidental screening correction, not part of the mathematical proof.
+
+Formal boundary: neither the English source nor any unproved new conjecture may serve as a logical Lean supplier. Formalize the actual Specht-character/class-sum endpoint. A conditional bridge or an abstract charge parameter is not completion of the final theorem. Source formulas are established English inputs, with exact logical connections still required in Lean.

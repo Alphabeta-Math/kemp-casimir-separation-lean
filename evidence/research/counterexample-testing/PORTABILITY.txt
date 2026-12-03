@@ -1,0 +1,1 @@
+The copied programs change only output locations from their original /tmp directory to the directory containing each script. Mathematics and testing bounds are unchanged. Run python3 test_conjecture.py, then test_cycle_sums.py, then test_rationals.py from this directory. The immutable original research reports retain the original scratch locations.

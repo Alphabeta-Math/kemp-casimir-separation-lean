@@ -1,0 +1,340 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}[proposition]{Theorem}
+\newcommand{\pp}[1]{\left(#1\right)_+}
+\newcommand{\pwr}[2]{P_{#1}(#2)}
+\newcommand{\Sc}{\operatorname{sc}}
+\newcommand{\cyc}{\operatorname{cyc}}
+\title{Cumulative-row sign changes separate half-BPS charge data}
+\author{Draft prepared for Ian Xiao\\\small Mathematical development and verification assistance: OpenAI Codex}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For two distinct partitions of the same integer, let $s$ be the number of
+sign changes, with zeros omitted, in the differences of their cumulative
+row lengths. We prove that some single-cycle class sum $T_k$, with
+$2\leq k\leq s+2$, has different central-character eigenvalues in the
+two corresponding irreducible representations. This is the bound in
+Kemp's Conjecture~1 for half-BPS charge data in $\mathcal N=4$, $U(N)$
+super Yang--Mills. The new argument proves a more general real-list
+moment-separation theorem. It combines a finite maximizing-index argument
+with polynomial moment separation. We also derive the character--moment
+bridge from the classical Frobenius formula, keeping its normalization
+explicit. The English argument and the Lean verification status are
+separate: this document does not assert that formal verification has finished.
+\end{abstract}
+
+\paragraph{Scope and provenance.}
+This is an AI-assisted research draft, not a publication or a claim of
+independent human certification. The proposed argument was subjected to
+separate proof, source, and exact-arithmetic counterexample investigations.
+Their reports and reproducible programs accompany this draft. The status
+search found the conjecture explicitly outstanding in the author's July
+2026 presentation; absence of an earlier or unpublished solution cannot
+be certified by a bounded literature search. Our conclusion concerns the
+half-BPS charge-separation question, not a construction of quantum
+Yang--Mills theory or a mass-gap theorem.
+
+\section{Conventions}
+For a finite real list $v$, let $\Sc(v)$ be the number of adjacent sign
+changes after all zero entries are removed; the empty list has value zero.
+Equivalently, $\Sc(v)$ is the maximum length minus one of an alternating
+nonzero-sign subsequence, with value zero when no such nonempty subsequence
+exists. For a real function $h$, its number of sign changes is defined by
+the same alternating-sample criterion, with the sample points ordered on
+the real line. Reversing an ordered list does not change this count.
+
+For $a=(a_1,\ldots,a_d)$ write
+\[
+ A_j=\sum_{i=1}^j a_i\quad(0\leq j\leq d),\qquad
+ \pwr{r}{a}=\sum_{i=1}^d a_i^r,\qquad x_+=\max(x,0).
+\]
+In particular $A_0=0$ and $\pwr{0}{a}=d$.
+
+\section{The finite maximizing-index argument}
+\begin{proposition}[Variation contraction]\label{prop:variation}
+Let $a,b\in\mathbb R^d$ be weakly decreasing lists, and let $A_j,B_j$
+be their prefix sums. Define
+\[
+ H(t)=\sum_i(a_i-t)_+-\sum_i(b_i-t)_+,
+ \qquad s=\Sc\bigl((A_j-B_j)_{j=0}^d\bigr).
+\]
+Then $H$ has at most $s$ sign changes.
+\end{proposition}
+\begin{proof}
+\textbf{1. Prefix envelopes.} Since the positive terms of the decreasing
+list $(a_i-t)_i$ form a prefix,
+\[
+ F_a(t):=\sum_i(a_i-t)_+=\max_{0\leq j\leq d}(A_j-jt).
+\]
+The same identity holds for $b$.
+
+\textbf{2. Two opposite samples.} Suppose $t>u$ and $H(t)>0>H(u)$.
+Choose a maximizing prefix $j$ for $F_a(t)$ and a maximizing prefix $k$
+for $F_b(u)$. Comparing each chosen prefix with the same prefix on the
+other side gives $A_j-B_j>0$ and $A_k-B_k<0$. Comparing with the other
+chosen prefix gives
+\[
+ (j-k)t<A_j-B_k<(j-k)u.
+\]
+Consequently $(j-k)(t-u)<0$ and $j<k$. When
+$H(t)<0<H(u)$, interchange $a$ and $b$ to obtain the same index inequality.
+These deductions hold for every choice of maximizer; ties cause no issue.
+
+\textbf{3. Alternating samples.} Given descending sample points at which
+$H$ has alternating nonzero signs, choose at each sample a maximizing
+prefix on the dominating side. Step~2 makes the resulting indices strictly
+increasing. Their prefix differences have the corresponding alternating
+signs. Every opposite-sign step in this subsequence requires a sign change
+in the complete prefix-difference list, in disjoint successive index
+intervals. There are therefore at most $s$ such steps. Reversing the sample
+order proves the assertion under the convention above.
+\end{proof}
+
+\section{Separation of real lists by moments}
+\begin{theorem}[Moment separation]\label{thm:moments}
+Let $a,b\in\mathbb R^d$ be distinct weakly decreasing lists of equal sum.
+Put $s=\Sc((A_j-B_j)_{j=0}^d)$. There is an integer $m$ such that
+\[
+ 2\leq m\leq s+2,\qquad \pwr{m}{a}\ne\pwr{m}{b}.
+\]
+\end{theorem}
+\begin{proof}
+\textbf{1. Translation.} Suppose all moments of degrees $2,\ldots,s+2$
+agree. The moments of degrees zero and one agree by hypothesis. The binomial
+theorem shows that a common translation preserves agreement through degree
+$s+2$. Translate to make all entries nonnegative. Prefix differences and
+their sign changes are unchanged. Write $M$ for the largest translated entry.
+
+\textbf{2. A nonzero compactly supported function.} Use the function $H$
+of Proposition~\ref{prop:variation}. It is continuous and piecewise affine,
+with finitely many breakpoints among the entries. Equal lengths and equal
+sums give $H(t)=0$ for $t\leq0$; nonnegative entries give $H(t)=0$ for $t\geq M$.
+It is not identically zero. Indeed, for $1\leq j\leq d$,
+\[
+ A_j\leq F_a(t)+jt\quad\hbox{for every }t,
+ \qquad A_j=F_a(a_j)+ja_j.
+\]
+If $F_a=F_b$, substituting $t=b_j$ into the inequality gives $A_j\leq B_j$;
+interchanging the lists gives equality. All prefix sums, hence all entries,
+would agree, a contradiction. In particular $M>0$.
+
+\textbf{3. A separating polynomial, including zero plateaus.}
+The nonzero set of a continuous piecewise affine function with finitely many
+pieces has finitely many interval components. Order these components and
+compress consecutive equal signs. Let $c$ be the number of remaining sign
+changes. Proposition~\ref{prop:variation} gives $c\leq s$. In the closed
+zero gap at each change choose a point $z_\ell$; a gap may be a singleton
+or a nontrivial interval. These points are strictly ordered. Choose the
+overall sign of
+\[
+ q(t)=\pm\prod_{\ell=1}^{c}(t-z_\ell)
+\]
+so that $q$ agrees with the sign of $H$ on its first nonzero component.
+Its sign then agrees on every such component. Thus $qH\geq0$ everywhere,
+and $qH>0$ wherever $H\ne0$. The empty product handles $c=0$. Continuity
+and nonvanishing imply
+\[
+ \int_0^M q(t)H(t)\,dt>0.
+\]
+
+\textbf{4. Moment identity.} For $0\leq x\leq M$ and integer $r\geq0$,
+\[
+ \int_0^M t^r(x-t)_+\,dt
+ =\int_0^x(xt^r-t^{r+1})\,dt
+ =\frac{x^{r+2}}{(r+1)(r+2)}.
+\]
+Finite summation gives
+\[
+ \int_0^M t^rH(t)\,dt
+ =\frac{\pwr{r+2}{a}-\pwr{r+2}{b}}{(r+1)(r+2)}=0
+ \quad(0\leq r\leq s).
+\]
+Since $\deg q=c\leq s$, linearity makes the integral in Step~3 zero,
+contradicting strict positivity.
+\end{proof}
+
+\section{The actual cycle-character bridge}
+Let $\lambda\vdash n$, pad its rows to a common length $d$, and put
+$a_i=\lambda_i-i$. For $2\leq k\leq n$ let
+\[
+ T_k=\sum_{\substack{\sigma\in S_n\\
+              \sigma\text{ has one }k\text{-cycle and }n-k\text{ fixed points}}}\sigma,
+ \qquad
+ t_k(\lambda)=\frac{1}{\dim S^\lambda}
+                   \operatorname{Tr}_{S^\lambda}(T_k),
+\]
+where $S^\lambda$ is the complex Specht representation. This is the
+class-sum eigenvalue, rather than the character of a single permutation.
+The number of permutations in this class is $(n)_k/k$, where $(n)_k$ is
+the falling factorial. Define the rational function
+\[
+ F_\lambda(z)=\prod_{i=1}^d\frac{z-a_i}{z+i}.
+\]
+The classical Frobenius single-cycle formula is
+\begin{equation}\label{eq:frob}
+ t_k(\lambda)=-\frac1{k^2}[z^{-1}]
+       (z)_k\frac{F_\lambda(z-k)}{F_\lambda(z)}.
+\end{equation}
+Here the coefficient is taken in the Laurent expansion at infinity.
+For this exact convention, see Lassalle~\cite[\S\S2.5--3, Theorem~1,
+and \S5]{lassalle}: Theorem~1 gives the coefficient as
+\[
+ -k(n)_k\chi^\lambda(k,1^{n-k})/\dim S^\lambda.
+\]
+Since $t_k(\lambda)=((n)_k/k)\chi^\lambda(k,1^{n-k})/\dim S^\lambda$,
+this coefficient is $-k^2t_k(\lambda)$, giving \eqref{eq:frob}.
+This is an established representation-theoretic input, not an assumption
+of the new moment theorem. Its connection to the chosen Lean character
+definitions must itself be formally proved or supplied by a verified Lean theorem.
+
+\begin{proposition}[First differing charge equals first differing shifted moment]
+\label{prop:bridge}
+Let $\lambda,\mu\vdash n$ have rows padded to length $d$, and set
+$a_i=\lambda_i-i$, $b_i=\mu_i-i$. Suppose $2\leq m\leq n$,
+$\pwr{r}{a}=\pwr{r}{b}$ for $0\leq r<m$, and
+$\pwr{m}{a}\ne\pwr{m}{b}$. Then
+\[
+ t_k(\lambda)=t_k(\mu)\quad(2\leq k<m),\qquad
+ t_m(\lambda)-t_m(\mu)
+       =\frac{\pwr{m}{a}-\pwr{m}{b}}m\ne0.
+\]
+\end{proposition}
+\begin{proof}
+We compute with formal power series in $w=z^{-1}$ over $\mathbb Q$.
+Write $R_{\lambda,k}(w)=F_\lambda(z-k)/F_\lambda(z)$, whose constant
+coefficient is one. The part of $\log R_{\lambda,k}$ depending on the row
+list is
+\[
+ -\sum_{r\geq1}\frac{w^r}{r}
+       \sum_i\bigl((a_i+k)^r-a_i^r\bigr).
+\]
+The remaining terms, from the factors $z+i$, are independent of the partition.
+For $r\leq m$, the inner polynomial has degree at most $m-1$, so its
+difference for $a,b$ vanishes. For $r=m+1$, the difference is
+$(m+1)k(\pwr{m}{a}-\pwr{m}{b})$. Consequently
+\[
+ R_{\lambda,k}(w)-R_{\mu,k}(w)
+ =-k(\pwr{m}{a}-\pwr{m}{b})w^{m+1}+O(w^{m+2}).
+\]
+This follows as a formal coefficient statement by exponentiating the
+logarithmic difference, since both ratios have constant coefficient one.
+Now $(z)_k=w^{-k}\prod_{h=0}^{k-1}(1-hw)$, so the coefficient in
+\eqref{eq:frob} uses degree $k+1$ in this product. It vanishes in the
+difference when $k<m$. When $k=m$, its difference is
+$-m(\pwr{m}{a}-\pwr{m}{b})$; multiplying by $-1/m^2$ proves the claim.
+The $O$ notation here means divisibility by the indicated power of $w$;
+no analytic convergence assertion is used.
+\end{proof}
+
+\section{Resolution of the stated bound}
+\begin{theorem}[Kemp's charge-separation bound]\label{thm:kemp}
+For any two distinct partitions $\lambda,\mu\vdash n$, let
+\[
+ s=\Sc\left(\left(\sum_{i=1}^j(\lambda_i-\mu_i)\right)_{j=0}^d\right),
+ \qquad d=\max(\ell(\lambda),\ell(\mu)),
+\]
+using zero padding. Then some $k$ with $2\leq k\leq s+2$ and $k\leq n$
+satisfies $t_k(\lambda)\ne t_k(\mu)$. In particular, when the charges
+agree through index $k_{\rm deg}$ and differ next, $k_{\rm deg}\leq s+1$.
+The result applies at every finite $N$ for which both partitions have at
+most $N$ rows.
+\end{theorem}
+\begin{proof}
+The lists $a_i=\lambda_i-i$ and $b_i=\mu_i-i$ are strictly decreasing,
+distinct, and have equal sum $n-d(d+1)/2$. Their prefix differences are
+exactly the row-prefix differences in the statement. By
+Theorem~\ref{thm:moments}, their first differing moment has an index $m$
+with $2\leq m\leq s+2$. The prefix differences start and end at zero;
+since they are not all zero, $s\leq d-2$. Also $d\leq n$, so $m\leq n$.
+Proposition~\ref{prop:bridge} gives a nonzero difference of the actual
+$T_m$ eigenvalues. The inequality for $k_{\rm deg}$ follows immediately.
+Restricting to partitions with at most $N$ rows preserves the conclusion.
+\end{proof}
+
+The precise source target is Kemp~\cite[\S3, Conjecture~1, (3.7), and
+Corollary~1, (3.8)]{kemp}. We use the largest measured cycle index as the
+parameter: the set $T_2,\ldots,T_k$ contains $k-1$ operators. This avoids
+the count/index terminology ambiguity in the original Definitions~3--4.
+
+\section{Examples, checks, and relation to the diagram calculus}
+For $\lambda=(4,1,1)$ and $\mu=(3,3)$, the prefix differences are
+$(1,-1,0)$ and $s=1$. The degree-two shifted moments agree and the
+degree-three difference is $36$. Thus $T_3$ is the first separating charge,
+with eigenvalues $4$ and $-8$, and the bound $s+2=3$ is attained.
+
+For the source's pair in (4.16)--(4.17),
+\[
+\begin{aligned}
+ \lambda&=(16,12,12,8,4,4,4,4,3,3,3,3,1,1,1,1),\\
+ \mu&=(15,15,9,7,6,6,4,3,3,2,2,2,2,2,2),
+\end{aligned}
+\]
+both have size $80$ and $s=5$. Exact arithmetic gives agreement of shifted
+moments through degree six and degree-seven difference $38\,102\,400$.
+The $T_7$ eigenvalues are $872\,000$ and $-4\,571\,200$, whose difference
+is $38\,102\,400/7$. The bound is again attained.
+
+The reproducible testing report accounts for all $341\,967\,682$ distinct
+same-size partition pairs through size $35$; pairs with different second
+moments are separated immediately, and all remaining collision pairs are
+checked individually. Separate exact tests cover repeated entries, negative
+entries, rational entries, padding, and common translation. Small character
+values were checked both by the Frobenius formula and independent rim-hook
+enumeration. These finite checks are evidence, not the proof above.
+
+Xiao's bimodule string-diagram calculus~\cite[\S5]{xiao} supplies explicit
+Young-parabolic double cosets and induction/restriction maps. It provides
+relevant representation-theoretic infrastructure for a diagrammatic treatment
+of charge projectors. No theorem above assumes a Reidemeister identity or
+claims a diagrammatic derivation that has not been supplied. The decisive
+new step in this proof is Proposition~\ref{prop:variation}. The formal
+coverage assessment must distinguish useful existing declarations from an
+actual logical dependency on the diagram calculus.
+
+\section{Source corrections and status}
+The printed second equality in Kemp's (5.23), printed p.16/PDF p.17,
+drops the constant contribution from the empty partition in (5.22).
+The correct class-sum normalization is
+\[
+ t_3(\lambda)=\sum_{(i,j)\in\lambda}(j-i)^2-\binom n2,
+\]
+also displayed in Lassalle~\cite[\S5, p.12]{lassalle}. For $(2,1)$ at
+$n=3$, the content-square sum is $2$ and the true $T_3$ eigenvalue is $-1$;
+the faulty expansion gives $2$. The missing term cancels in fixed-size
+comparisons, so this error does not refute the conjecture or its moment
+reduction. Our proof uses the normalized Frobenius formula directly.
+
+The author's July 2026 slides~\cite[slides 8,18]{slides} retain the general
+inequality as a conjecture and a future proof goal. Slide~15 has a separate
+transcription error: the third scalar equation repeats $e_2(1)$ in all
+three coefficients, while its following matrix correctly has
+$e_2(1),e_2(2),e_2(3)$. The accompanying source-status record retains this
+correction, the count/index terminology issue, and dismissed concerns.
+
+\paragraph{Formal verification boundary.}
+The repository records native Lean workflow Steps~2--4 separately from this
+English proof. A formal proof of only Theorem~\ref{thm:moments}, or a theorem
+assuming the character--moment bridge, is not a complete formalization of
+Theorem~\ref{thm:kemp}. Exact imports, source revisions, endpoint reviews,
+compiler receipts, and allowed-axiom audits belong in the workflow evidence.
+
+\begin{thebibliography}{9}
+\bibitem{kemp} G.~Kemp, \emph{A generalized dominance ordering for
+$1/2$-BPS states}, JHEP 09 (2023), 039; arXiv:2305.06768v2,
+14 March 2024. \url{https://arxiv.org/abs/2305.06768}.
+\bibitem{lassalle} M.~Lassalle, \emph{An explicit formula for the characters
+of the symmetric group}, Math.~Ann.~340 (2008), 383--405;
+arXiv:0707.2732v1. \url{https://arxiv.org/abs/0707.2732}.
+\bibitem{slides} G.~Kemp, \emph{Distinguishing $1/2$-BPS states using
+symmetric polynomials}, SAIP 2026, 7 July 2026, 21 slides.
+\url{https://events2.saip.org.za/event/2/contributions/624/}.
+\bibitem{xiao} I.~Xiao, \emph{Bimodule String Diagrams and the Generalized
+Mackey Decomposition}, aiXiv:2611.03406v1, 29 November 2026.
+\url{https://aixiv.online/abs/2611.03406}.
+\end{thebibliography}
+\end{document}

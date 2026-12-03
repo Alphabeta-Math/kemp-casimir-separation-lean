@@ -1,0 +1,102 @@
+Final independent English/source-faithfulness audit — 2026-12-03
+
+Reviewed in full:
+ /home/lazyinspirit/Projects/kemp-casimir-separation-lean/paper/kemp-casimir-separation.tex
+ /home/lazyinspirit/Projects/kemp-casimir-separation-lean/paper/kemp-casimir-separation.pdf
+The PDF has six pages. Reviewed TeX SHA256:
+ a88d9bed5ec24f120729d2228077673885dc9623c5d2229a2215f94459c94d20
+Reviewed PDF SHA256:
+ 262b4b62063658c667ada9f5dda61d89c37eeb26ee22abd403f59c16437f9773
+Also read the complete independent character-bridge.txt audit and the bounded-testing
+REPORT.md. Directly checked Lassalle arXiv:0707.2732v1, PDF/printed pages 2-3,
+6-7,12 against the cited normalization and formulas; directly checked Kemp's
+version/date page and previously reviewed the relevant §§2,3,5 and author slides.
+No Lean compilation or edits to the PDF/TeX were performed.
+
+Verdict: ACCEPT all four mathematical endpoints and proofs. One local explanatory
+wording correction below is recommended before freezing; it changes no formula,
+hypothesis, conclusion, dependency, or endpoint.
+
+1. Proposition 1, variation contraction: sound under its stated weak ordering,
+without an equal-sum assumption. The prefix envelope includes the empty prefix.
+For opposite samples t>u, the strict inequalities
+ (j-k)t < A_j-B_k < (j-k)u
+correctly force j<k. Every choice of maximizing prefixes works, so choices at
+successive samples can be made independently. Their prefix-difference signs
+agree with the H signs, yielding the stated alternating-subsequence bound.
+
+2. Theorem 2, moment separation: sound. Distinct same-length lists exclude the
+empty and singleton equal-sum degeneracies. Translation preserves all assumed
+moments by the binomial theorem. The proof that H is nonzero works also with
+repeated entries. H is continuous, compactly supported, and has finitely many
+nonzero components. Compressing equal component signs and placing polynomial
+roots only at opposite-sign gaps handles both isolated zeros and zero plateaus.
+The roots do not lie in any nonzero component, so qH is strictly positive there.
+A nonzero component lies inside (0,M), ensuring strict positive integral. The
+moment identity and the degree-c<=s polynomial contradiction are exact.
+
+3. Proposition 3, actual character bridge: sound. Lassalle's Theorem 1 at r=0,
+combined with his normalized Murnaghan rule, gives the Laurent coefficient
+ C_k = -k(n)_k chi^lambda(k,1^(n-k))/dim S^lambda.
+The actual cycle class has size (n)_k/k. Therefore
+ t_k = -C_k/k^2,
+so the displayed -1/k^2 coefficient is correct. Padding contributes cancelling
+factors (z+i)/(z+i), so the common padded d is legitimate. The formal logarithm
+has row-dependent coefficients
+ -sum_i((a_i+k)^r-a_i^r)/r.
+Under equality of moments below m its difference first occurs at w^(m+1),
+with coefficient -k Delta P_m. Exponentiation preserves this first coefficient
+because the series have constant term one. Multiplication by the falling-
+factorial polynomial gives zero charge differences below m, and at m yields
+ Delta t_m = Delta P_m/m.
+The use of formal series over Q is appropriate for the integer shifted rows;
+no analytic logarithm or convergence assumption is needed.
+
+4. Theorem 4, final Kemp bound: sound and source-faithful. Shifted rows are
+strictly decreasing, distinct, and equal-sum, and their prefix differences are
+exactly the unshifted row-prefix differences. Choose the least distinguishing
+moment supplied by Theorem 2. Its lower moments agree, as Proposition 3 needs.
+Because D_0=D_d=0 and not all D_j vanish, there are at most d-1 nonzero D_j,
+so s<=d-2 and s+2<=d. A distinct same-size partition pair forces n>=2 and
+d>=2; every positive part contributes at least one box, so d<=n. Thus m<=n
+and the required single-cycle class exists. Cases n=0,1 have no distinct pair.
+This proves the exact k_deg<=s+1 inequality, using the source's operational
+largest-cycle-index convention. Restriction to <=N rows introduces no additional
+hypothesis needed by the proof.
+
+Exact local replacement before freeze:
+
+In section 4, replace
+  Multiplication by the class-size factor $1/k$ gives \eqref{eq:frob}.
+with
+  Since $t_k(\lambda)=((n)_k/k)\chi^\lambda(k,1^{n-k})/\dim S^\lambda$,
+  this coefficient is $-k^2t_k(\lambda)$, giving \eqref{eq:frob}.
+
+Reason: 1/k is the conversion factor from the already-(n)_k-scaled normalized
+character, whereas the actual class-size factor is (n)_k/k. The preceding
+paragraph and all formulas already use the correct value. This is a wording
+correction, not a defect in Proposition 3 or Theorem 4.
+
+Examples and source notes:
+
+Independently recomputed the two displayed examples using exact integer moments
+and the finite rational Murnaghan/Frobenius residue sum:
+ n=6: d=3, s=1, Delta P_2=0, Delta P_3=36, T_3 values 4,-8.
+ n=80: d=16, s=5, Delta P_0 through Delta P_6 all zero,
+ Delta P_7=38,102,400, T_7 values 872,000 and -4,571,200.
+The stated testing total matches the retained computational report; I did not
+rerun its full 341,967,682-pair search in this final audit.
+
+The correction of Kemp (5.23) is accurate: for (2,1), the content-square sum is
+2, its first content sum is zero, and the true T_3 eigenvalue is -1. Lassalle
+p.12 supplies the corrected identity t_3=C_2-binomial(n,2). Its omitted n-only
+term cancels in same-size comparisons. The author-slide repeated-e_2(1) typo
+and the count/index terminology discussion are accurately distinguished from
+counterexamples to the conjecture. The paper appropriately labels the Frobenius
+formula as an imported representation-theoretic input and avoids pretending the
+moment theorem or assumed bridge alone completes the Lean character endpoint.
+
+The Xiao paragraph is appropriately limited to infrastructure: none of the four
+proofs silently depends on an unproved diagrammatic/Reidemeister derivation.
+The bounded novelty/status qualifications and English-versus-Lean boundary are
+honest. No further mathematical or source-faithfulness correction is required.

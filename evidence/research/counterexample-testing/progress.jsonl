@@ -1,0 +1,41 @@
+{"n": 2, "partitions": 2, "pairs_equal_degree2": 0, "maximum_first_distinct_moment_among_collisions": 2, "maximum_swaps_among_collisions": 0}
+{"n": 3, "partitions": 3, "pairs_equal_degree2": 0, "maximum_first_distinct_moment_among_collisions": 2, "maximum_swaps_among_collisions": 0}
+{"n": 4, "partitions": 5, "pairs_equal_degree2": 0, "maximum_first_distinct_moment_among_collisions": 2, "maximum_swaps_among_collisions": 0}
+{"n": 5, "partitions": 7, "pairs_equal_degree2": 0, "maximum_first_distinct_moment_among_collisions": 2, "maximum_swaps_among_collisions": 0}
+{"n": 6, "partitions": 11, "pairs_equal_degree2": 2, "maximum_first_distinct_moment_among_collisions": 3, "maximum_swaps_among_collisions": 1}
+{"n": 7, "partitions": 15, "pairs_equal_degree2": 0, "maximum_first_distinct_moment_among_collisions": 2, "maximum_swaps_among_collisions": 0}
+{"n": 8, "partitions": 22, "pairs_equal_degree2": 3, "maximum_first_distinct_moment_among_collisions": 3, "maximum_swaps_among_collisions": 1}
+{"n": 9, "partitions": 30, "pairs_equal_degree2": 5, "maximum_first_distinct_moment_among_collisions": 3, "maximum_swaps_among_collisions": 1}
+{"n": 10, "partitions": 42, "pairs_equal_degree2": 15, "maximum_first_distinct_moment_among_collisions": 3, "maximum_swaps_among_collisions": 1}
+{"n": 11, "partitions": 56, "pairs_equal_degree2": 9, "maximum_first_distinct_moment_among_collisions": 3, "maximum_swaps_among_collisions": 1}
+{"n": 12, "partitions": 77, "pairs_equal_degree2": 49, "maximum_first_distinct_moment_among_collisions": 3, "maximum_swaps_among_collisions": 1}
+{"n": 13, "partitions": 101, "pairs_equal_degree2": 35, "maximum_first_distinct_moment_among_collisions": 3, "maximum_swaps_among_collisions": 1}
+{"n": 14, "partitions": 135, "pairs_equal_degree2": 91, "maximum_first_distinct_moment_among_collisions": 3, "maximum_swaps_among_collisions": 1}
+{"n": 15, "partitions": 176, "pairs_equal_degree2": 159, "maximum_first_distinct_moment_among_collisions": 4, "maximum_swaps_among_collisions": 2}
+{"n": 16, "partitions": 231, "pairs_equal_degree2": 264, "maximum_first_distinct_moment_among_collisions": 4, "maximum_swaps_among_collisions": 2}
+{"n": 17, "partitions": 297, "pairs_equal_degree2": 298, "maximum_first_distinct_moment_among_collisions": 4, "maximum_swaps_among_collisions": 2}
+{"n": 18, "partitions": 385, "pairs_equal_degree2": 678, "maximum_first_distinct_moment_among_collisions": 4, "maximum_swaps_among_collisions": 3}
+{"n": 19, "partitions": 490, "pairs_equal_degree2": 718, "maximum_first_distinct_moment_among_collisions": 4, "maximum_swaps_among_collisions": 2}
+{"n": 20, "partitions": 627, "pairs_equal_degree2": 1456, "maximum_first_distinct_moment_among_collisions": 4, "maximum_swaps_among_collisions": 3}
+{"n": 21, "partitions": 792, "pairs_equal_degree2": 2019, "maximum_first_distinct_moment_among_collisions": 4, "maximum_swaps_among_collisions": 3}
+{"n": 22, "partitions": 1002, "pairs_equal_degree2": 3201, "maximum_first_distinct_moment_among_collisions": 4, "maximum_swaps_among_collisions": 3}
+{"n": 23, "partitions": 1255, "pairs_equal_degree2": 3838, "maximum_first_distinct_moment_among_collisions": 4, "maximum_swaps_among_collisions": 3}
+{"n": 24, "partitions": 1575, "pairs_equal_degree2": 7580, "maximum_first_distinct_moment_among_collisions": 5, "maximum_swaps_among_collisions": 3}
+{"n": 25, "partitions": 1958, "pairs_equal_degree2": 9102, "maximum_first_distinct_moment_among_collisions": 4, "maximum_swaps_among_collisions": 3}
+{"n": 26, "partitions": 2436, "pairs_equal_degree2": 14729, "maximum_first_distinct_moment_among_collisions": 4, "maximum_swaps_among_collisions": 3}
+{"n": 27, "partitions": 3010, "pairs_equal_degree2": 20214, "maximum_first_distinct_moment_among_collisions": 5, "maximum_swaps_among_collisions": 3}
+{"n": 28, "partitions": 3718, "pairs_equal_degree2": 31463, "maximum_first_distinct_moment_among_collisions": 5, "maximum_swaps_among_collisions": 3}
+{"n": 29, "partitions": 4565, "pairs_equal_degree2": 38846, "maximum_first_distinct_moment_among_collisions": 4, "maximum_swaps_among_collisions": 3}
+{"n": 30, "partitions": 5604, "pairs_equal_degree2": 68635, "maximum_first_distinct_moment_among_collisions": 5, "maximum_swaps_among_collisions": 4}
+{"n": 31, "partitions": 6842, "pairs_equal_degree2": 81296, "maximum_first_distinct_moment_among_collisions": 5, "maximum_swaps_among_collisions": 4}
+{"n": 32, "partitions": 8349, "pairs_equal_degree2": 128794, "maximum_first_distinct_moment_among_collisions": 5, "maximum_swaps_among_collisions": 4}
+{"n": 33, "partitions": 10143, "pairs_equal_degree2": 171662, "maximum_first_distinct_moment_among_collisions": 5, "maximum_swaps_among_collisions": 4}
+{"n": 34, "partitions": 12310, "pairs_equal_degree2": 254446, "maximum_first_distinct_moment_among_collisions": 5, "maximum_swaps_among_collisions": 4}
+{"n": 35, "partitions": 14883, "pairs_equal_degree2": 328877, "maximum_first_distinct_moment_among_collisions": 5, "maximum_swaps_among_collisions": 4}
+{"length": 2, "entry_range": [0, 6], "equal_sum_distinct_pairs": 22}
+{"length": 3, "entry_range": [0, 6], "equal_sum_distinct_pairs": 208}
+{"length": 4, "entry_range": [0, 6], "equal_sum_distinct_pairs": 1191}
+{"length": 5, "entry_range": [0, 6], "equal_sum_distinct_pairs": 5150}
+{"length": 6, "entry_range": [0, 6], "equal_sum_distinct_pairs": 18455}
+{"length": 7, "entry_range": [0, 6], "equal_sum_distinct_pairs": 57415}
+DONE 3.7848165035247803

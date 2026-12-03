@@ -1,0 +1,20 @@
+[
+  {
+    "file": "sources/kemp-saip2026.pdf",
+    "url": "https://events2.saip.org.za/event/2/contributions/624/attachments/212/481/bps_symmetric_polynomials_talk.pdf",
+    "status": 200,
+    "sha256": "a731a4b362edde06f59f8b2594f6583a4cb9dba9929aaec55ea535ab16a7a502"
+  },
+  {
+    "file": "sources/kemp-arxiv-status.html",
+    "url": "https://arxiv.org/abs/2305.06768",
+    "status": 200,
+    "sha256": "b2a8f59951566b7f784d983f04492e9625acc95de56a7d3a93f790a32534f34e"
+  },
+  {
+    "file": "sources/kemp-saip2026-status.html",
+    "url": "https://events2.saip.org.za/event/2/contributions/624/",
+    "status": 200,
+    "sha256": "15973a38a0cbe0fc636b30953d51f61d21f2530e1e0738a1bd15ba39361cc665"
+  }
+]

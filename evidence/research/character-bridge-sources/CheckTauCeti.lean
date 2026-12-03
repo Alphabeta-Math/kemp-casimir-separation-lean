@@ -1,0 +1,9 @@
+import TauCeti.RepresentationTheory.Symmetric.FrobeniusCharacteristic
+#check TauCeti.psumPart_eq_sum_spechtCharValue_smul_schurPoly
+#check TauCeti.spechtChar_cast
+#check TauCeti.spechtChar_one
+#check TauCeti.spechtChar_one_pos
+#check TauCeti.spechtCharValue_eq_spechtChar
+#print axioms TauCeti.psumPart_eq_sum_spechtCharValue_smul_schurPoly
+#print axioms TauCeti.spechtChar_cast
+#print axioms TauCeti.spechtChar_one_pos

@@ -1,0 +1,141 @@
+Independent audit of the symmetric-group character / moment bridge
+Date: 2026-12-03. Evidence directory: /tmp/kemp-casimir-bridge/.
+This is mathematical research and source inspection, not a completed Lean proof of the bridge.
+
+1. Exact conventions and result
+
+Let lambda, mu be distinct partitions of n, padded by zeros to the same length d = max(length(lambda),length(mu)). Set a_i=lambda_i-i and b_i=mu_i-i, with i=1,...,d, and P_r(lambda)=sum_i a_i^r. These are strictly decreasing integer sequences. Their P_0 and P_1 agree. Let C_r(lambda)=sum_(i,j in lambda)(j-i)^r.
+
+Kemp arXiv:2305.06768v2, introduction (printed p2 / PDF p3), defines T_k to be the sum of ALL permutations of cycle type (k,1^(n-k)), each once. Consequently its normalized character / scalar eigenvalue is
+
+ t_k(lambda)=chi_lambda(T_k)/dim(lambda)
+            = n!/[k(n-k)!] * chi_lambda(k,1^(n-k))/dim(lambda), 2<=k<=n.
+
+This differs from Lassalle's notation: Lassalle writes normalized chi for the value at ONE permutation divided by dimension. His (n)_k times normalized chi equals k*t_k. No factor of k should be lost.
+
+For fixed n and common padded d, for every 2<=K<=n the following three conditions are equivalent:
+ (A) t_j(lambda)=t_j(mu) for j=2,...,K;
+ (B) C_j(lambda)=C_j(mu) for j=1,...,K-1;
+ (C) P_j(lambda)=P_j(mu) for j=1,...,K.
+
+The last j=1 equality is automatic. This is Kemp (5.36), but below is an independent proof that repairs the erroneous illustrative (5.23).
+
+2. Complete Frobenius-to-shifted-moments argument
+
+Authoritative checked input: Michel Lassalle, An explicit formula for the characters of the symmetric group, arXiv:0707.2732v1. Section 2.1 defines normalized characters; section 2.5 (printed p6) gives the normalized Murnaghan rule; section 3 (printed pp6-7), Theorem 1 at r=0, gives the rational-function coefficient formula. Section 5 (printed p12), Theorem 4, explicitly records the first cases. Relevant pages were read, not the full article.
+
+Define F_lambda(z)=product_(i=1)^d (z-a_i)/(z+i) and (z)_k=z(z-1)...(z-k+1). Lassalle's formulas give
+
+ t_k(lambda)= -(1/k^2) [z^(-1)] ((z)_k F_lambda(z-k)/F_lambda(z)).             (F)
+
+For verification of its normalization independently of formal logarithms, set
+ D_i=(a_i+d)_k product_(j!=i) (a_i-a_j-k)/(a_i-a_j).
+The normalized Murnaghan rule gives (n)_k normalized_chi=sum_i D_i. The rational function in (F) equals
+ (z+d)_k product_i (z-a_i-k)/(z-a_i),
+whose residue at z=a_i is -k D_i. Its z^(-1) coefficient at infinity is the sum of these finite-pole residues, hence -k sum_i D_i. Division by -k^2 gives (sum_i D_i)/k=t_k, as required. All denominators a_i-a_j are nonzero because the a_i are strictly decreasing.
+
+Work with formal Laurent series over Q, so logarithms below are formal logarithms of series with constant coefficient 1. Write
+ log(F_lambda(z-k)/F_lambda(z)) = sum_(m>=1) L_m z^(-m),
+ L_m= -1/m * sum_i [ (a_i+k)^m-a_i^m - ((k-i)^m-(-i)^m) ].
+L_1=0. For every m>=2, binomial expansion gives
+ L_m = -k P_(m-1)(lambda) + a polynomial in P_0,...,P_(m-2), with coefficients depending only on k,d.
+In particular L_(k+1)=-k P_k plus such lower-degree-moment terms. Now write (z)_k=z^k A(z^(-1)), A(t)=product_(h=0)^(k-1)(1-h*t), whose constant coefficient is 1. The z^(-1) coefficient of the function in (F) is
+ [t^(k+1)] A(t) exp(sum_(m>=2) L_m t^m).
+This equals L_(k+1) plus a polynomial in L_2,...,L_k: the only occurrence of L_(k+1) at order k+1 is its linear occurrence, multiplied by the constant terms in A and the exponential's other factors. Therefore
+
+ t_k(lambda) = (1/k) P_k(lambda) + Q_(k,d)(P_0(lambda),...,P_(k-1)(lambda)),  (T)
+
+where Q_(k,d) is a universal rational polynomial. This triangular relation has nonzero diagonal 1/k. Since P_0=d and P_1=n-d(d+1)/2 are fixed, induction on k proves (A)<=> (C). This proof imports established Frobenius/Murnaghan identities, not Kemp's conjecture.
+
+The common padding causes no difficulty in F: adding a zero row i adds the factor (z+i)/(z+i)=1. One can also translate all shifted rows by any common constant c; equality of all moments through K is invariant by the binomial theorem. Thus nonnegative beta-numbers beta_i=lambda_i+d-i=a_i+d may replace negative shifted rows in a Lean implementation without changing the required equivalence or the row-sum sign changes.
+
+3. Complete content-to-shifted-moments argument
+
+For r>=0 there is a unique polynomial G_r(X) over Q with G_r(0)=0 and G_r(X)-G_r(X-1)=X^r. It has degree r+1 and leading coefficient 1/(r+1). Telescoping gives, for any row length lambda_i>=0,
+ sum_(j=1)^(lambda_i) (j-i)^r = G_r(lambda_i-i)-G_r(-i).
+This telescoping identity is valid even when lambda_i-i<0; treating the two sides as literal sums from 1 to a negative upper limit would be incorrect. Summing over i gives
+ C_r(lambda)= (1/(r+1))P_(r+1)(lambda) + a linear combination of P_0,...,P_r(lambda), plus a constant depending on d,r.
+Thus at fixed d,n, by induction, equality of C_1,...,C_(K-1) is equivalent to equality of P_2,...,P_K, proving (B)<=> (C). This route needs only elementary polynomial antidifferencing after the character bridge.
+
+4. Confirmed source error: Kemp equation (5.23)
+
+Locator: arXiv:2305.06768v2, section 5.1, printed p16 / PDF p17, equation (5.23). The displayed specialization drops the partition-of-zero contribution and asserts t_3=C_2+Omega^1_2(n) C_1. This cannot hold. At n=3, lambda=(3) and mu=(1,1,1) both have C_2=5 and t_3=2, while their C_1 values are 3 and -3. The first would force Omega=-1 and the second Omega=1. The correct identity is
+ t_3(lambda)=C_2(lambda)-binom(n,2).
+Lassalle section 5, printed p12, explicitly gives (n)_3 normalized_chi=3 C_2-3 binom(n,2), matching this correction. The partition-of-zero term in Kemp (5.22) can carry the missing constant. The constant cancels between two partitions of equal n, so the error does NOT invalidate the equality/degeneracy bridge, which has the complete proof above. Equation (5.24)'s displayed expansion likewise does not list its zero-partition contribution, but in that particular parity the constant is zero; no separate false identity is asserted here.
+
+5. How the full conjecture follows from the real moment theorem
+
+This is a conditional connection check, not independent verification of the root agent's moment theorem. Suppose that theorem is proved: for distinct strictly decreasing equal-length equal-sum real vectors a,b, if s counts sign changes in D_j=sum_(i<=j)(a_i-b_i), ignoring zero D_j, then some degree q with 2<=q<=s+2 has unequal power sums. Substituting the above shifted rows gives exactly Kemp's s=k_swap, because a_i-b_i=lambda_i-mu_i. If all t_2,...,t_(s+2) were equal, (T) would imply equality of every P_2,...,P_(s+2), a contradiction. Hence the first differing cycle index k_* is at most s+2. Equivalently any maximal initial degeneracy endpoint k_deg satisfies k_deg<=s+1, exactly Conjecture 1, (3.7). Read 'number of operators' in Definition 3 according to its operational convention (3.6): k_* is the largest index in the initial list, not the literal cardinality k_*-1.
+
+The indices are available: d<=n for n>0 and, for distinct same-size padded partitions, D_d=0 and at least one D_j is nonzero. Thus s<=d-2 and s+2<=d<=n. The n=0 or n=1 cases have no distinct pair and are vacuous. Any gauge-rank restriction n<N is automatically covered, since every partition of n has at most n<N rows; in fact the representation-theoretic statement itself has no N parameter. If the physical application permits only partitions with <=N rows at arbitrary n, the argument still applies to every admitted pair, provided only cycle indices <=n are used.
+
+6. User's string-diagram / parabolic formalization: exact inspection
+
+Xiao's PDF introduction (PDF p2) points explicitly to https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean. Public main pin inspected through GitHub tools: e365e037251b6961dd46aad7dd37066d28745dcf (2026-11-28). Its lean-toolchain is leanprover/lean4:v4.36.0-rc2; lake-manifest pins mathlib 65d730f7150f21fdfa32f3e73a3f549c1f96a0e9. Downloaded selected exact source files to evidence/mackey/ (actually /tmp/kemp-casimir-bridge/mackey/).
+
+Exact global declarations inspected:
+ - FiniteParabolicClosure, Proofs/FiniteParabolicClosure.lean: finite block-symmetric subgroups are closed under finitary conjugation, intersections and joins.
+ - ParabolicDoubleCosetRepresentatives, Proofs/ParabolicDoubleCosetRepresentatives.lean: double-coset quotient is equivalent to nonnegative matrices with prescribed row/column block sizes, with ordered representatives.
+ - MackeyDecompositionWithParabolicRepresentatives, Proofs/MackeyDecompositionWithParabolicRepresentatives.lean: explicit finite-parabolic Mackey decomposition; uses GeneralizedMackeyDecomposition.
+ - GeneralizedMackeyDecomposition, Proofs/GeneralizedMackeyDecomposition.lean: functor/bimodule decomposition for conjugate embeddings, with inclusion/projection and direct-sum structure.
+ - MackeyDiagrams.AlgebraUpDot and MackeyDiagrams.AlgebraUpDot.eval, MackeyDiagrams/AlgebraDot.lean: group-algebra dot labels and their evaluated bimodule maps.
+
+These are legitimate reusable ingredients for presenting the symmetric-group tower, branching/Mackey calculus and diagrams. The inspected source contains no single-cycle central-character/content/shifted-power formula, nor a sign-variation/moment-separation result. The English proof above has no substantive dependency on the parabolic Mackey theorem. It would be inaccurate to call use of group-theoretic notation alone a proof using Xiao's method. A genuine method-based derivation would need additional work: build Jucys--Murphy elements as diagrammatic endomorphisms in the Sn tower, prove the content spectrum, and prove the support-filtration triangular relation between their power sums and single-cycle sums. The existing inspected Mackey declarations do not already state these facts.
+
+Read-only local source copy exists at /home/lazyinspirit/Projects/kronecker-parabolic-lean/.lake/packages/formal_proofs. Its git HEAD is not valid and it has no .lake/build directory, so no claim of locally compiled Mackey artifacts is made. Public exact source pins are the reliable provenance.
+
+7. TauCeti: promising verified suppliers and honest artifact limits
+
+Installed TauCeti is exactly b2350004c40546f72a9ed4f47921b94b9517174e at /home/lazyinspirit/Projects/kronecker-parabolic-lean/.lake/packages/TauCeti. The kronecker workspace pins mathlib048fffa1dbcd080d3058fab41d8c188168595c22 with Lean4v4.36.0-rc2, matching the new kemp project. No files in these established suppliers were changed.
+
+Compiled artifacts present and minimally replayed with lake env lean (exit0):
+ TauCeti/RepresentationTheory/Symmetric/FrobeniusCharacteristic.olean
+ TauCeti/RepresentationTheory/Symmetric/Specht/Character.olean
+See /tmp/kemp-casimir-bridge/CheckTauCeti.lean and CheckTauCeti.log. The exact checked declarations include:
+
+ TauCeti.psumPart_eq_sum_spechtCharValue_smul_schurPoly
+   {n} {sigma} [Fintype sigma] (R) [CommRing R] (rho:n.Partition):
+   MvPolynomial.psumPart sigma R rho = sum_(lambda:n.Partition) TauCeti.spechtCharValue lambda rho • TauCeti.schurPoly sigma R lambda.
+
+ TauCeti.spechtChar_cast (lambda:n.Partition) (sigma:Equiv.Perm(Fin n)):
+   (TauCeti.spechtChar lambda sigma : Q) = (TauCeti.spechtModule lambda).character sigma.
+
+ TauCeti.spechtChar_one (lambda:n.Partition):
+   TauCeti.spechtChar lambda 1 = (Module.finrank Q (TauCeti.spechtModule lambda).V : Z).
+
+ TauCeti.spechtChar_one_pos (lambda:n.Partition): 0 < TauCeti.spechtChar lambda 1.
+
+ TauCeti.spechtCharValue_eq_spechtChar (lambda,rho:n.Partition)
+   (h:ConjClasses.mk sigma = TauCeti.partitionEquivConjClasses n rho):
+   TauCeti.spechtCharValue lambda rho = TauCeti.spechtChar lambda sigma.
+
+The checked Frobenius, character-cast and positivity declarations have only [propext, Classical.choice, Quot.sound] in #print axioms. Initial diagnostic also tried TauCeti.finrank_spechtModule under this import, which was unavailable; it was removed from the final passing check rather than described as supplied by that import.
+
+Additional existing SOURCE declarations read (no compiled .olean for these modules was present; they were not rebuilt or independently compiled):
+ - module TauCeti.RepresentationTheory.Symmetric.Specht.MurnaghanNakayama:
+   TauCeti.spechtCharValue_eq_sum_rimHook {n m r} (lambda,rho:n.Partition) (nu:m.Partition) (h:rho.parts=r ::_m nu.parts):
+   spechtCharValue lambda rho = sum_(tau:m.Partition with IsRimHook(ofPartition lambda)(ofPartition tau)) (-1)^rimHookHeight * spechtCharValue tau nu.
+ - module TauCeti.RepresentationTheory.Symmetric.Specht.HookLength:
+   TauCeti.cast_finrank_spechtModule_eq_factorial_div_prod_hookLength (lambda:n.Partition): dimension over Q = (n!:Q)/product_(cells) hookLength.
+ - module TauCeti.Combinatorics.Young.HookLength.Formula:
+   TauCeti.standardCount_mul_prod_factorial_betaNumber (D:YoungDiagram) (hr:D.colLen 0<=r):
+   standardCount D * product_(i<r) (D.betaNumber r i)! = D.card! * product_(k<l<r)(D.betaNumber r k-D.betaNumber r l).
+ - module TauCeti.Combinatorics.Young.RimHook:
+   YoungDiagram.IsRimHook.update_betaNumber_eq_comp_cycleIcc: adding a rim hook raises exactly one beta-number by its size, followed by a row-interval cycle; its sign is the hook-height sign.
+   YoungDiagram.exists_isRimHook_rimHookRows_eq_Icc: converse bead-move construction (see exact source for its full hypotheses).
+ - module TauCeti.Combinatorics.Young.BetaNumbers (compiled .olean present):
+   YoungDiagram.strictAnti_betaNumber; YoungDiagram.sum_betaNumber; YoungDiagram.eq_of_betaNumber_eq.
+
+Promising finite algebra route from these to the missing actual-character bridge:
+ 1. Apply the Murnaghan--Nakayama declaration to rho=(k,1^(n-k)); the remaining character value is a dimension.
+ 2. Parameterize size-k rim-hook removals by beta-number bead moves beta_i -> beta_i-k, using the update/cycle and converse declarations. Invalid moves give zero (collision => zero Vandermonde, beta_i<k => falling factorial zero).
+ 3. Use the beta-number dimension formula to express the signed dimension ratio. The reordering sign cancels the hook-height sign. Obtain
+      k*t_k = sum_i (beta_i)_k product_(j!=i)(beta_i-beta_j-k)/(beta_i-beta_j).
+    With beta_i=a_i+d this is exactly sum_i D_i above.
+ 4. Prove finite rational-function partial fractions / coefficient extraction to obtain (F), then polynomial triangularity (T). Alternatively use direct multivariate polynomial degree/leading-term reasoning on the symmetric rational sum after pole cancellation.
+
+The rim-hook-to-bead finite-sum reindexing and residue/triangularity steps remain substantive Lean authoring; no exact completed declaration for them was found. Defining t_k by a moment formula without proving equality to the actual Specht-character expression would hide this obligation and would not formalize the full conjecture.
+
+8. Limits
+
+No claim of exhaustive literature novelty, no proof of the independent real moment theorem, and no Lean completion of the character bridge is made in this report. The exact current-conjecture literature status check is owned by the parent task; this audit's source work covers Kemp sections1-3 and5, Lassalle sections2-3 and5, Xiao introduction and finite-parabolic statements, and the selected Lean declarations above. All copied PDFs have SHA256 digests in /tmp/kemp-casimir-bridge/source-hashes.json.

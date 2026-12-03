@@ -1,0 +1,19 @@
+{
+  "warning": "Bounded exact-rational test, not a proof.",
+  "seed": 230506768,
+  "tests": 2996,
+  "length_range": [
+    2,
+    12
+  ],
+  "initial_numerator_range": [
+    -30,
+    30
+  ],
+  "initial_denominator_range": [
+    1,
+    9
+  ],
+  "last_b_entry": "chosen to impose equal sums",
+  "result": "No counterexample to stop-loss sign-change or moment bound."
+}

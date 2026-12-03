@@ -1,0 +1,264 @@
+Independent proof audit: Kemp Conjecture 1
+Author: geometry audit assistant
+Date: 2026-12-03
+
+DECISION
+
+The proposed stop-loss / prefix-envelope proof is valid. All its mathematical
+steps admit elementary proofs. Strict decrease is unnecessary: weak decrease
+suffices. The theorem below therefore proves the power-sum form of Kemp's
+Conjecture 1. Applying the character-to-power-sum equivalence (5.36) gives the
+original conjecture. This report proves the new analytic/combinatorial theorem;
+it does not claim Lean compilation or a full independent derivation of the
+representation-theoretic input (5.22).
+
+THEOREM
+
+Let a=(a_1,...,a_n) and b=(b_1,...,b_n) be different weakly decreasing finite
+real lists of equal length and equal sum. Set
+  A_j=sum_{i=1}^j a_i, B_j=sum_{i=1}^j b_i, D_j=A_j-B_j, 0<=j<=n.
+Let s be the number of sign changes in D_0,...,D_n after deleting zeros. Then
+  sum_i a_i^m != sum_i b_i^m
+for at least one integer m with 2<=m<=s+2.
+
+Here a sign change means adjacent opposite signs after deleting all zero terms.
+The nonzero list of D_j is nonempty: if all D_j vanish, their successive
+differences give a_i=b_i. In particular, s is a well-defined nonnegative integer.
+The hypotheses exclude n=0 and n=1 automatically. Also s<=n-2.
+
+PROOF
+
+1. Translation reduction.
+
+Assume for contradiction that the power sums agree for all m=2,...,s+2.
+Choose C so that a_i+C and b_i+C are all nonnegative. Translation preserves
+ordering, inequality of the lists, and every D_j. It preserves agreement of
+all powers through s+2: expand (x+C)^m by the binomial theorem, using equality
+of the zeroth power sums (the common length), the first power sums (the common
+sum), and the assumed higher power sums. Replace both lists by these translated
+lists. Put M=max{a_i,b_i}; then M>0, since otherwise both lists are zero.
+
+2. The prefix envelope.
+
+Define
+  F_a(t)=sum_i max(a_i-t,0), F_b(t)=sum_i max(b_i-t,0), H(t)=F_a(t)-F_b(t).
+For every real t,
+  F_a(t)=max_{0<=j<=n}(A_j-jt),
+and likewise for b. Indeed, every prefix sum of a_i-t is at most the sum of
+its positive terms, and because the a_i are ordered the positive terms form
+a prefix. This includes the empty prefix j=0.
+
+The functions are continuous and piecewise affine with breakpoints among the
+finitely many a_i and b_i. We have H(t)=0 for t<=0, since then
+  H(t)=sum a_i-nt-(sum b_i-nt)=0,
+and H(t)=0 for t>=M, since then all positive parts vanish. Thus H has compact
+support in [0,M].
+
+3. H is not identically zero.
+
+For every j=1,...,n and every t,
+  A_j <= F_a(t)+jt,
+with equality at t=a_j; the latter follows because a_i>=a_j for i<=j and
+a_i<=a_j for i>=j. Suppose F_a=F_b. Taking t=b_j gives
+  A_j <= F_a(b_j)+jb_j = F_b(b_j)+jb_j = B_j.
+Interchanging a,b gives B_j<=A_j. Hence A_j=B_j for all j and then a=b,
+a contradiction. Therefore H is nonzero, necessarily at some t in (0,M).
+
+4. The key two-sample inequality.
+
+Suppose t>u and H(t)>0>H(u). Choose any j attaining the prefix maximum for
+F_a(t) and any k attaining that for F_b(u). Then
+  D_j>0, D_k<0,
+because
+  A_j-jt=F_a(t)>F_b(t)>=B_j-jt,
+  B_k-ku=F_b(u)>F_a(u)>=A_k-ku.
+Moreover, putting L(v)=A_j-B_k-(j-k)v, we obtain
+  L(t)>0, L(u)<0.
+Consequently
+  0<L(t)-L(u)=(k-j)(t-u),
+so j<k. For H(t)<0<H(u), exchange a,b throughout: again j<k, where the
+witness at the negative sample maximizes F_b and the witness at the positive
+sample maximizes F_a. Each witness D_j has the same sign as the sampled H.
+There is no uniqueness requirement on maximizers, and ties cause no problem.
+
+Thus for any descending sequence of points at which H has alternating nonzero
+signs, choose the relevant maximizer independently at each point. Applying the
+preceding argument to every adjacent pair produces a strictly increasing
+sequence of indices whose D_j signs alternate. Such an index subsequence has
+at most s sign changes. To see this last assertion directly, between consecutive
+selected indices of opposite sign the full nonzero D sequence must contain
+at least one sign change; these index intervals are disjoint.
+
+5. Finitely many sign changes, including zero plateaus.
+
+H is piecewise affine on finitely many intervals, so its nonzero set has
+finitely many connected components, all intervals. (An affine piece has at
+most one zero unless it is identically zero.) H has a constant nonzero sign
+on each component. List the components from left to right, record their signs,
+and compress consecutive equal signs. Let c be the number of changes in the
+compressed sign list. Selecting one point in each sign block, and reversing
+their order, gives alternating samples as in step 4. Therefore c<=s.
+
+For each of the c changes choose a point z_l in the closed zero gap between
+the last nonzero component of the earlier sign block and the first component
+of the next sign block. This gap can be a singleton (an ordinary crossing)
+or a nontrivial zero plateau. The roots are strictly ordered:
+  0<z_1<...<z_c<M.
+Choose epsilon in {1,-1} so that
+  q(t)=epsilon product_{l=1}^c(t-z_l)
+has the same sign as H on the first nonzero component. Since q changes sign
+once at each z_l, precisely where the sign blocks of H alternate,
+  q(t)H(t)>=0 for every t,
+and q(t)H(t)>0 wherever H(t)!=0. Components with repeated equal sign and
+intervening zero gaps create no extra root. For c=0 the product is 1 and q
+is just the appropriate constant sign. Since H is nonzero and qH is continuous,
+  integral_0^M q(t)H(t) dt > 0.
+
+6. Moment identity and contradiction.
+
+For every integer r>=0 and x in [0,M],
+  integral_0^M t^r max(x-t,0) dt
+    = integral_0^x (x t^r-t^{r+1}) dt
+    = x^{r+2}/((r+1)(r+2)).
+Summing this finite identity for the two lists gives
+  integral_0^M t^r H(t) dt
+    = (sum_i a_i^{r+2}-sum_i b_i^{r+2})/((r+1)(r+2)).
+By the assumed power-sum agreement these moments vanish for 0<=r<=s.
+But q is a polynomial of degree c<=s. Linearity therefore gives
+  integral_0^M q(t)H(t) dt=0,
+contradicting its strict positivity. This proves the theorem.
+
+EXACT APPLICATION TO KEMP
+
+Read source: arXiv:2305.06768v2, supplied kemp.pdf/kemp.txt; specifically
+section 2, Definitions 1-2 and (2.3)-(2.4), printed pages 5-6 / PDF pages 6-7;
+section 3, Conjecture 1, (3.7), printed page 7 / PDF page 8; section 5,
+(5.22)-(5.36), printed pages 16-18 / PDF pages 17-19.
+
+Pad two distinct partitions Y,Y' of the same integer with zero rows to a
+common length d and set a_i=y_i-i, b_i=y'_i-i. The lists are strictly
+decreasing, have equal sum, and are different. Their cumulative differences
+are exactly sum_{i<=j}(y_i-y'_i): subtracting i cancels. Thus s=k_swap,
+with equality symbols omitted as in the source's example (2.3).
+
+The theorem gives a power-sum distinction in degree at most s+2. By (5.36),
+if T_2,...,T_{s+2} were all degenerate, every power sum through s+2 would
+agree, a contradiction. Therefore the first distinguishing cycle index is
+at most s+2. If characters agree through T_{k_deg} and differ next, then
+k_deg+1<=s+2, hence k_deg<=s+1, exactly Conjecture 1.
+
+For s=0 this says T_2 already distinguishes the diagrams. One can conventionally
+write k_deg=1 in this case; the source's definition of k_deg is introduced
+for the case where some T_2 degeneracy occurs, so the conjecture's original
+conditional statement does not require assigning it outside that case.
+
+Scope of the representation-theoretic reduction: I checked the triangular
+logic in (5.22) and the Faulhaber leading-coefficient argument behind (5.35)-
+(5.36). The leading coefficient is nonzero, namely 1/(q+1), so the induction
+is sound. I did not inspect the full external source [26] establishing the
+universal character expansion (5.22). That remains an imported established
+input for any proof of the original character statement, or a separate Lean
+formalization task. There is no gap in the newly proved real-list theorem.
+
+FINITE ALGEBRAIC VERSION SUITABLE FOR AVOIDING INTEGRATION IN LEAN
+
+The preceding proof can be implemented entirely with finite polynomial sums.
+Here is an exact substitute for steps 5-6, not a numerical approximation.
+
+A. Put into one ordered finite mesh 0=t_0<...<t_N=M all list entries and
+all zeros internal to nonconstant affine pieces of H. On every open mesh
+cell H is either identically zero or has one fixed nonzero sign. Compress the
+signs of nonzero cells, choose each z_l at a mesh point in the corresponding
+zero gap, and form q as above. Each cell has no interior root of H or q.
+
+B. For a polynomial P, define the finite linear functional
+  J_[u,v](P)=(v-u) sum_{r>=0} c_r/(r+1),
+where P(u+(v-u)x)=sum_r c_r x^r. All sums are finite. The binomial theorem
+shows
+  J_[u,v](t^r)=(v^{r+1}-u^{r+1})/(r+1).
+Hence J is additive over adjacent intervals, by cancellation of endpoint
+powers. This is polynomial antiderivative evaluation expressed algebraically.
+
+C. If P is a product of d affine functions each nonnegative at both endpoints
+u,v, none identically zero, then J_[u,v](P)>0. Write each factor after affine
+substitution as alpha_i(1-x)+beta_i x, with alpha_i,beta_i>=0 and at least
+one of alpha_i,beta_i positive. Expanding the product gives
+  J_[u,v](P)
+   =(v-u) sum_{S subset {1,...,d}}
+       (product_{i in S} beta_i)(product_{i notin S} alpha_i)
+       |S|!(d-|S|)!/(d+1)!.
+Every term is nonnegative; choosing a positive endpoint for every factor
+produces one strictly positive term. This proves strict positivity. The
+finite factorial identity used here is
+  sum_{j=0}^l (-1)^j binom(l,j)/(k+j+1)=k! l!/(k+l+1)!.
+It follows by induction on l: B(k,l)=B(k,l-1)-B(k+1,l-1), with
+B(k,0)=1/(k+1). Thus no measure theory, continuity-of-integral theorem or
+analytic integration theorem is needed.
+
+D. On a nonzero H cell, each affine factor H and each t-z_l has a fixed sign.
+Flip individual factor signs to make each nonnegative at both endpoints.
+Since qH is positive inside the cell, the product of all removed signs is +1.
+Thus qH itself is a product of nonnegative, nonzero affine factors, and C gives
+J(qH)>0. Zero cells contribute zero. At least one nonzero cell exists by
+step 3, so the sum of J(qH) over cells is strictly positive.
+
+E. For x a list entry and r>=0, evaluate t^r max(x-t,0) cell by cell.
+It equals t^r(x-t) to the left of x and zero to its right. Additivity in B
+therefore gives exactly x^{r+2}/((r+1)(r+2)). Finite summation over the lists
+and cells gives the same moment identity as step 6. If power sums through
+s+2 agree, all cell-summed moments of degree <=s vanish. Expanding q then
+forces the cell sum of J(qH) to be zero, contradicting D.
+
+This route replaces analytic integration with ordered finite meshes,
+polynomials, factorial arithmetic, and elementary inequalities. The auxiliary
+positivity lemma C is substantial but entirely algebraic. Either route still
+requires ordinary Lean engineering; none has been compiled by this assistant.
+
+ADVERSARIAL CHECKS
+
+Executed an exact-integer Python3 search over every pair of distinct strict
+lists of equal length and sum with length 1 through 6 and coordinates chosen
+without repetition from {0,...,12}. There were 102,728 unordered pairs.
+For each pair, computed s, tested the H sign variation at every knot and every
+midpoint between adjacent knots (sufficient because H is affine between
+knots), and computed the first distinguishing power. No violations were
+found. Maximum s in this search was 3. Exactly 81,800 pairs attained the bound
+first_degree=s+2 (mostly s=0). This search supports but is not used in the
+proof. The theorem itself covers arbitrary finite real lists and all s.
+
+LITERATURE ERRORS / DISPOSITIONS
+
+1. Confirmed algebraic omission in Kemp (5.23), printed page 16 / PDF page 17.
+The expansion after (5.22) drops the empty-partition, n-only constant and
+writes chi_hat_Y(T_3)=<c^2(Y)>+Omega^1_2(n)<c(Y)>. This cannot hold with a
+coefficient independent of Y. For n=3, diagrams (3) and (1,1,1) both have
+normalized T_3 value 2 (both 3-cycles act by +1), while their <c^2> values are
+both 5 and <c> values are +3 and -3. The displayed formula would force the
+same coefficient to be -1 and +1. The correct standard identity is
+chi_hat_Y(T_3)=<c^2(Y)>-n(n-1)/2. This defect does not affect (5.36): the missing
+term is common to both same-n diagrams and cancels. The induction should use
+(5.22) with its empty-partition term retained, not the faulty expansion (5.23).
+
+2. Confirmed typographical error in the recent author slides, slide 15/21,
+https://events2.saip.org.za/event/2/contributions/624/attachments/212/481/bps_symmetric_polynomials_talk.pdf .
+The displayed third equation has e_2(1) multiplying all three Delta e_2 terms.
+The accompanying matrix directly below correctly gives coefficients
+(e_2(1),e_2(2),e_2(3)), as does the preceding stated one-box identity. Correct
+the second and third coefficients in that equation to e_2(2), e_2(3).
+This typo is unrelated to the present proof.
+
+3. No error found in Conjecture 1 or the needed (5.36) implication. The slides
+read in full state the general bound as an outstanding goal (slides 8,18) and
+claim only limited k_swap=2 progress (slide 20); they do not supply a competing
+general proof. This is a source-status statement, not a worldwide novelty claim.
+
+REMAINING WORK
+
+No unresolved mathematical gap in the real-list theorem or its application
+conditional on the established character/power-sum reduction. The remaining
+formal work is to encode the endpoints, prove the finite sign-variation and
+moment lemmas in Lean, and connect to whichever exact character-data endpoint
+the project adopts. Formalizing only the real-list theorem does not by itself
+formalize the full representation-theoretic equivalence. Any English proof
+of the original character assertion should label the latter honestly as an
+imported result unless it is independently derived.

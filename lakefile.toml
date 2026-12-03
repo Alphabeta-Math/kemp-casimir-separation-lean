@@ -1,0 +1,18 @@
+name = "formal_proofs"
+version = "0.1.0"
+defaultTargets = ["Proofs"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "048fffa1dbcd080d3058fab41d8c188168595c22"
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "b2350004c40546f72a9ed4f47921b94b9517174e"
+
+
+
+[[lean_lib]]
+name = "Proofs"

@@ -1,0 +1,14 @@
+{
+  "pdf_sha256": "a202a0587c5d048dd6884b55b2e09ba23f96d7db33df6a2ee40854c3b34e362b",
+  "tex_sha256": "e19304a079a0f9516722b477cb8dbd4748321a92dc191760424151989d526692",
+  "pages": 6,
+  "results": [
+    "Proposition1 Variation contraction",
+    "Theorem2 Moment separation",
+    "Proposition3 First differing charge equals first differing shifted moment",
+    "Theorem4 Kemp charge-separation bound"
+  ],
+  "audit": "final-english-audit.txt",
+  "applied_audit_correction": "Explained actual class size (n)_k/k and coefficient -k^2 t_k; no formula or theorem changed.",
+  "formalization_status": "not yet verified; native Steps2\u20134 requested"
+}

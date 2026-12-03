@@ -1,0 +1,13 @@
+{
+  "title": "Cumulative-row sign changes and half-BPS charge separation",
+  "request": "Formalize the new proof article paper/kemp-casimir-separation.pdf in this dedicated repository, not all results of Kemp\u2019s older source paper. The owner requests native Lean workflow Steps 2 through 4, with the complete source-faithful final Kemp conjecture endpoint, and permits mathlib, physicslib, and the Lean proofs of Ian Xiao\u2019s string-diagrams paper (Alphabeta-Math/mackey-bimodule-diagrams-lean). Read the local English PDF and its TeX source in full, together with paper/source-status-and-corrections.txt and evidence/research/. In Step 2 assess actual reusable Lean declarations before planning up to five prerequisite items per main result. Do not replace actual cycle-sum character eigenvalues with an unconstrained parameter, assume the character-moment bridge as a hypothesis, or report a shifted-moment-only result as a full formal proof of the physical conjecture. Source-access limitations and missing formal suppliers must remain explicit. Reuse existing pinned compiled mathlib outputs without rebuilding upstream. Native worker launcher enforces owner-requested GPT-6.1 Sol/high and a maximum of three concurrent agent processes. After Step 4 audit stop before Step 5 (deferCloseout=true); root supervisor will preserve results and push the private draft repository.",
+  "article": "https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/raw/main/paper/kemp-casimir-separation.pdf",
+  "portal": "https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/blob/main/paper/kemp-casimir-separation.tex",
+  "defectReport": "https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/blob/main/paper/source-status-and-corrections.txt",
+  "directory": "/home/lazyinspirit/Projects/kemp-casimir-separation-lean",
+  "github": "Alphabeta-Math/kemp-casimir-separation-lean",
+  "visibility": "private",
+  "lean": "leanprover/lean4:v4.36.0-rc2",
+  "mathlib": "048fffa1dbcd080d3058fab41d8c188168595c22",
+  "deferCloseout": true
+}

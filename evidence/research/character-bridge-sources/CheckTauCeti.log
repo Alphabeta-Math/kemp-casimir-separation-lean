@@ -1,0 +1,14 @@
+TauCeti.psumPart_eq_sum_spechtCharValue_smul_schurPoly.{u_1, u_2} {n : ℕ} {σ : Type u_1} [Fintype σ] (R : Type u_2)
+  [CommRing R] (ρ : n.Partition) :
+  MvPolynomial.psumPart σ R ρ = ∑ l, TauCeti.spechtCharValue l ρ • TauCeti.schurPoly σ R l
+TauCeti.spechtChar_cast {n : ℕ} (μ : n.Partition) (σ : Equiv.Perm (Fin n)) :
+  ↑(TauCeti.spechtChar μ σ) = (TauCeti.spechtModule μ).character σ
+TauCeti.spechtChar_one {n : ℕ} (μ : n.Partition) :
+  TauCeti.spechtChar μ 1 = ↑(Module.finrank ℚ ↑(TauCeti.spechtModule μ).V)
+TauCeti.spechtChar_one_pos {n : ℕ} (μ : n.Partition) : 0 < TauCeti.spechtChar μ 1
+TauCeti.spechtCharValue_eq_spechtChar {n : ℕ} (μ ν : n.Partition) {σ : Equiv.Perm (Fin n)}
+  (hσ : ConjClasses.mk σ = (TauCeti.partitionEquivConjClasses n) ν) :
+  TauCeti.spechtCharValue μ ν = TauCeti.spechtChar μ σ
+'TauCeti.psumPart_eq_sum_spechtCharValue_smul_schurPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.spechtChar_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.spechtChar_one_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
