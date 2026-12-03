@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-12-03T10:55:45.679930+00:00",
+  "timestamp_utc": "2026-12-03T11:13:16.956409+00:00",
   "step2_plan_items": 17,
   "step3_reviewed_translations": 17,
   "native_registered": [
@@ -122,6 +122,22 @@
       "receipt_sha256": "82f158acd65de652e1dcab2365d1648fa3f5fe5404e8ee0856159575236a1bd8",
       "olean_sha256": "60c7713045421fa0cec092c351270a59929637e9583aa08731cb84466327cc57",
       "axioms": "'SharpChargeSeparationAtSizeSix' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "CorrectedThirdCycleClassSumNormalization",
+      "source_sha256": "51ad6770c36ad959616a219e5865e95c77e7266fe58973b0b59d4d632768b2c5",
+      "native_compile_receipt": "evidence/CorrectedThirdCycleClassSumNormalization-compile.json",
+      "receipt_sha256": "ea5168a5134fe49b6394f6d1c48c97b79866372e28e0cd2f3ab236a43b5917d7",
+      "olean_sha256": "87d1a314e1a05515a7ec21ec2e96d0c6b1e0490c122dabcef21da828d68533c1",
+      "axioms": "'CorrectedThirdCycleClassSumNormalization' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "SharpChargeSeparationAtSizeEighty",
+      "source_sha256": "37561fd9f28b22257fa05c062b6a95efd280f4c12c964a18eca6e64616cf5899",
+      "native_compile_receipt": "evidence/SharpChargeSeparationAtSizeEighty-compile.json",
+      "receipt_sha256": "5080d4ddbd2ba394f556f994bdb56770277d6b17e914e67aa68b3426c1b7e23e",
+      "olean_sha256": "80e2b3589bab8f55e0e62848103b752ddc4243d5370899a1c621d00fe23c8441",
+      "axioms": "'SharpChargeSeparationAtSizeEighty' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     }
   ],
   "step4_complete": false,

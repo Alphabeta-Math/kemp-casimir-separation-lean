@@ -1,0 +1,7 @@
+'KempFrobenius.singleCycle_bead_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstDifferingChargeEqualsFirstDifferingShiftedMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempEighty.rational_lam_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempEighty.rational_mu_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempEighty.charge_lam_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempEighty.charge_mu_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpChargeSeparationAtSizeEighty' depends on axioms: [propext, Classical.choice, Quot.sound]

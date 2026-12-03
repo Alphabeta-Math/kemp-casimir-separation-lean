@@ -1,0 +1,2 @@
+import Proofs.CorrectedThirdCycleClassSumNormalization
+#print axioms CorrectedThirdCycleClassSumNormalization

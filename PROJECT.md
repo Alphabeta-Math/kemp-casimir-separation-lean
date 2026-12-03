@@ -1049,7 +1049,7 @@ Files: [reviewed translation](translations/SharpChargeSeparationAtSizeSix.json),
 
 ## SharpChargeSeparationAtSizeEighty: Sharpness for the size-80 source pair (unnumbered example)
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -1173,7 +1173,7 @@ Immediate internal dependencies: FrobeniusSingleCycleFormula, FirstDifferingChar
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: none declared (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: TauCetiPartitionRowLengths, TauCetiPartitionRowCount, MathlibSignVariationsCast (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
 Files: [reviewed translation](translations/SharpChargeSeparationAtSizeEighty.json), [proof](Proofs/SharpChargeSeparationAtSizeEighty.lean), [compilation evidence](evidence/SharpChargeSeparationAtSizeEighty-compile.json).
 
@@ -1246,7 +1246,7 @@ Files: [reviewed translation](translations/ExactArithmeticChecksThroughSizeThirt
 
 ## CorrectedThirdCycleClassSumNormalization: Correct third-cycle class-sum normalization (unnumbered correction)
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 

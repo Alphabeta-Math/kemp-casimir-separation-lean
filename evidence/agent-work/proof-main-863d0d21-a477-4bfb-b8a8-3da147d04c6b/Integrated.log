@@ -1,0 +1,2 @@
+'CorrectedThirdCycleClassSumNormalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempThirdCycle.threeExpression_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
