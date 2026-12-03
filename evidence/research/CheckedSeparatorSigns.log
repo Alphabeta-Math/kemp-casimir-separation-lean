@@ -1,0 +1,4 @@
+'KempSeparator.root_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempSeparator.sign_prod_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempSeparator.alternating_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempSeparator.neg_one_pow_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]

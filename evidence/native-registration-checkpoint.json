@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-12-03T10:02:16.634932+00:00",
+  "timestamp_utc": "2026-12-03T10:39:20.237802+00:00",
   "step2_plan_items": 17,
   "step3_reviewed_translations": 17,
   "native_registered": [
@@ -66,6 +66,14 @@
       "receipt_sha256": "ca2f10ef4a0fe3ff8a0f41893e8dd6fbf6bd9bcce5fc2a839ff37b2025ffa2cf",
       "olean_sha256": "04da69514d9f4d2d1fa61fcd26ca3193da2c958aa590867f7c4f2a48ac84f85f",
       "axioms": "'VariationContraction' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "FrobeniusSingleCycleFormula",
+      "source_sha256": "5907ee486efd8c0104b18683daef9391152a7151458c8ceabdbba18a846b0522",
+      "native_compile_receipt": "evidence/FrobeniusSingleCycleFormula-compile.json",
+      "receipt_sha256": "dc84c16cfccf42a5b0a6b0d99d696d1786f5a6a7627f1351bbabf3b7c157ff6a",
+      "olean_sha256": "3c8eb750865094204d5534bbb7456f01e59293e1895a50f2c60786d2831b0b6e",
+      "axioms": "'FrobeniusSingleCycleFormula' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     }
   ],
   "step4_complete": false,

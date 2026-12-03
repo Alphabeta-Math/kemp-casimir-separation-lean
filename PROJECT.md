@@ -486,7 +486,7 @@ Immediate internal dependencies: VariationContraction, PrefixEnvelopeIdentity, C
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: none declared (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: MathlibNonnegativeIntervalIntegral, MathlibSignedRootProductDegree (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
 Files: [reviewed translation](translations/SeparatingPolynomialForHingeDifference.json), [proof](Proofs/SeparatingPolynomialForHingeDifference.lean), [compilation evidence](evidence/SeparatingPolynomialForHingeDifference-compile.json).
 
@@ -609,7 +609,7 @@ Files: [reviewed translation](translations/HingeMomentIntegralIdentity.json), [p
 
 ## FrobeniusSingleCycleFormula: Classical Frobenius single-cycle formula (1)
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -698,7 +698,7 @@ Immediate internal dependencies: FiniteRankSchurBialternant.
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: TauCetiFrobeniusExpansion, TauCetiAlternantCoefficient, TauCetiComplexSpecht, TauCetiComplexCharacter, TauCetiComplexDimension, TauCetiComplexSimple, TauCetiCharacterAtClass, TauCetiCharacterDimension, TauCetiPositiveDimension, TauCetiSchurBialternant, MathlibSingleCycleClassCard, TauCetiClassPartitionParts, TauCetiStrictBetaNumbers, TauCetiBetaRecovery-35731eaec8ae, TauCetiBetaSortingUniqueness, TauCetiInjectiveAlternantCoefficient, TauCetiSchurVanishing (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: TauCetiFrobeniusExpansion, TauCetiAlternantCoefficient, TauCetiComplexSpecht, TauCetiComplexCharacter, TauCetiComplexDimension, TauCetiComplexSimple, TauCetiCharacterAtClass, TauCetiCharacterDimension, TauCetiPositiveDimension, TauCetiSchurBialternant, MathlibSingleCycleClassCard, TauCetiClassPartitionParts, TauCetiStrictBetaNumbers, TauCetiBetaRecovery-35731eaec8ae, TauCetiBetaSortingUniqueness, TauCetiInjectiveAlternantCoefficient, TauCetiSchurVanishing, MathlibFinitePowerCoefficient, MathlibGuardedMonomialCoefficient, MathlibMultinomialFactorialSpecification, TauCetiAlternantLeibnizExpansion, TauCetiBetaNumberTotal, MathlibMonicEvaluationDeterminant, MathlibVandermondeDeterminant, MathlibFallingFactorialEvaluation, MathlibLagrangeNodalInterpolation (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
 Files: [reviewed translation](translations/FrobeniusSingleCycleFormula.json), [proof](Proofs/FrobeniusSingleCycleFormula.lean), [compilation evidence](evidence/FrobeniusSingleCycleFormula-compile.json).
 
@@ -808,7 +808,7 @@ Immediate internal dependencies: FrobeniusSingleCycleFormula.
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: MathlibBinomialExpansion (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: MathlibBinomialExpansion, MathlibBinomialExpansion-a84dc5aa96fe, MathlibPowerSeriesDerivativeCoefficient (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
 Files: [reviewed translation](translations/FirstDifferingChargeEqualsFirstDifferingShiftedMoment.json), [proof](Proofs/FirstDifferingChargeEqualsFirstDifferingShiftedMoment.lean), [compilation evidence](evidence/FirstDifferingChargeEqualsFirstDifferingShiftedMoment-compile.json).
 

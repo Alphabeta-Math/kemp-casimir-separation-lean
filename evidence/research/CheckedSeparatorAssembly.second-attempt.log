@@ -1,0 +1,40 @@
+'KempSeparator.cutoff_sign_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+evidence/research/CheckedSeparatorAssembly.lean:557:43: error: Application type mismatch: The argument
+  fun i x => Polynomial.monic_X_sub_C (z i)
+has type
+  ∀ (i : Fin c) (x : ?m.429 i), (Polynomial.X - Polynomial.C (z i)).Monic
+of sort `Prop` but is expected to have type
+  Finset ?m.424
+of sort `Type ?u.267` in the application
+  @Polynomial.natDegree_prod_of_monic ?m.423 ?m.424 fun i x => Polynomial.monic_X_sub_C (z i)
+evidence/research/CheckedSeparatorAssembly.lean:565:61: error: unsolved goals
+H : ℝ → ℝ
+c : ℕ
+t : Fin (c + 1) → ℝ
+ht : StrictMono t
+hn : ∀ (i : Fin (c + 1)), H (t i) ≠ 0
+ha : ∀ (i : Fin c), sign (H (t i.castSucc)) ≠ sign (H (t i.succ))
+hmax : ∀ (m : ℕ), Witness H m → m ≤ c
+z : Fin c → ℝ
+hzmono : StrictMono z
+hz :
+  ∀ (i : Fin c),
+    t i.castSucc < z i ∧
+      z i < t i.succ ∧
+        H (z i) = 0 ∧
+          ∀ x ∈ Icc (t i.castSucc) (t i.succ),
+            H x ≠ 0 → (sign (H x) = sign (H (t i.castSucc)) ↔ x < z i) ∧ (sign (H x) = sign (H (t i.succ)) ↔ z i < x)
+eps : ℝ := if 0 < H (t 0) then (-1) ^ c else -(-1) ^ c
+p : Polynomial ℝ := ∏ i, (Polynomial.X - Polynomial.C (z i))
+q : Polynomial ℝ := Polynomial.C eps * p
+heps : eps = 1 ∨ eps = -1
+hepsne : eps ≠ 0
+hepsSign : sign eps = sign (H (t 0)) * (-1) ^ c
+hdeg : p.natDegree = c
+x : ℝ
+hnx : H x ≠ 0
+j : Fin (c + 1)
+hcut : ∀ (i : Fin c), z i < x ↔ ↑i < ↑j
+hne : ∀ (i : Fin c), x ≠ z i
+⊢ Polynomial.eval x (∏ i, (Polynomial.X - Polynomial.C (z i))) = ∏ i, (x - z i) ∨ eps = 0
+'KempSeparator.polynomial_for_roots' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

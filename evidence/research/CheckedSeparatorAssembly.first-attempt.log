@@ -1,0 +1,2 @@
+evidence/research/CheckedSeparatorAssembly.lean:493:54: error: `simp` made no progress
+'KempSeparator.cutoff_sign_match' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

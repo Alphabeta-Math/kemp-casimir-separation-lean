@@ -1,0 +1,38 @@
+'KempSeparator.cutoff_sign_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+evidence/research/CheckedSeparatorAssembly.lean:557:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (∏ i, ?m.434 i).natDegree
+in the target expression
+  (∏ i, (Polynomial.X - Polynomial.C (z i))).natDegree = c
+
+H : ℝ → ℝ
+c : ℕ
+t : Fin (c + 1) → ℝ
+ht : StrictMono t
+hn : ∀ (i : Fin (c + 1)), H (t i) ≠ 0
+ha : ∀ (i : Fin c), sign (H (t i.castSucc)) ≠ sign (H (t i.succ))
+hmax : ∀ (m : ℕ), Witness H m → m ≤ c
+z : Fin c → ℝ
+hzmono : StrictMono z
+hz :
+  ∀ (i : Fin c),
+    t i.castSucc < z i ∧
+      z i < t i.succ ∧
+        H (z i) = 0 ∧
+          ∀ x ∈ Icc (t i.castSucc) (t i.succ),
+            H x ≠ 0 → (sign (H x) = sign (H (t i.castSucc)) ↔ x < z i) ∧ (sign (H x) = sign (H (t i.succ)) ↔ z i < x)
+eps : ℝ := if 0 < H (t 0) then (-1) ^ c else -(-1) ^ c
+p : Polynomial ℝ := ∏ i, (Polynomial.X - Polynomial.C (z i))
+q : Polynomial ℝ := Polynomial.C eps * p
+heps : eps = 1 ∨ eps = -1
+hepsne : eps ≠ 0
+hepsSign : sign eps = sign (H (t 0)) * (-1) ^ c
+⊢ (∏ i, (Polynomial.X - Polynomial.C (z i))).natDegree = c
+evidence/research/CheckedSeparatorAssembly.lean:557:55: error: Application type mismatch: The argument
+  fun i x => Polynomial.monic_X_sub_C (z i)
+has type
+  ∀ (i : Fin c) (x : ?m.432 i), (Polynomial.X - Polynomial.C (z i)).Monic
+of sort `Prop` but is expected to have type
+  Fin c → Polynomial ?m.423
+of sort `Type (max 0 ?u.268)` in the application
+  Polynomial.natDegree_prod_of_monic Finset.univ fun i x => Polynomial.monic_X_sub_C (z i)
+'KempSeparator.polynomial_for_roots' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

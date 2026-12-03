@@ -377,6 +377,51 @@
         "Quot.sound"
       ],
       "native_workflow_proof_credit": false
+    },
+    {
+      "claim": "Root cutoff, product sign and alternating-sign parity identities",
+      "source": "evidence/research/CheckedSeparatorSigns.lean",
+      "source_sha256": "eaff74733832c0d0c71b8b9bcd44bfa213b414d0a200713f7202da1c54e7043b",
+      "log": "evidence/research/CheckedSeparatorSigns.log",
+      "log_sha256": "32b9543262015383998153b1f5b14834f18a6d6e4620f0a684958fbd32149eae",
+      "command": "lake env lean -j1 evidence/research/CheckedSeparatorSigns.lean",
+      "exit_code": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "native_workflow_proof_credit": false
+    },
+    {
+      "claim": "Pointwise polynomial sign match, exact signed product and natural degree",
+      "source": "evidence/research/CheckedSeparatorAssembly.lean",
+      "source_sha256": "668bbe2c2bc1ae8a76cf48aca6c5ee8f9b98bad4deac57e171848defcdb02dfb",
+      "log": "evidence/research/CheckedSeparatorAssembly.log",
+      "log_sha256": "42538d9cc907b997376d1279ad91ce972f03293d1894737f0f1cb5108319c5f9",
+      "command": "lake env lean -j1 evidence/research/CheckedSeparatorAssembly.lean",
+      "exit_code": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "native_workflow_proof_credit": false
+    },
+    {
+      "claim": "Full exact reviewed separating-polynomial endpoint with strict positive interval integral",
+      "source": "evidence/research/CheckedSeparatorConnection.lean",
+      "source_sha256": "808818c2e4156d658afbf48add1c77e3ebf9726a2066ad665843b1dfb1760ee2",
+      "log": "evidence/research/CheckedSeparatorConnection.log",
+      "log_sha256": "1a659c6885da7e93da1698c7a0eb0dc2707f07692ee4b0483567ca1aa63eec81",
+      "command": "lake env lean -j1 evidence/research/CheckedSeparatorConnection.lean",
+      "exit_code": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "native_workflow_proof_credit": false
     }
   ]
 }

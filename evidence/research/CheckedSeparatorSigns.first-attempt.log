@@ -1,0 +1,12 @@
+evidence/research/CheckedSeparatorSigns.lean:86:63: error: unsolved goals
+c : ℕ
+e : Fin (c + 1) → SignType
+hn : ∀ (i : Fin (c + 1)), e i ≠ 0
+ha : ∀ (i : Fin c), e i.castSucc ≠ e i.succ
+i : Fin c
+ih : e i.castSucc = (-1) ^ ↑i.castSucc * e 0
+⊢ -1 * ((-1) ^ ↑i.castSucc * e 0) = -1 * ((-1) ^ ↑i * e 0)
+'KempSeparator.root_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempSeparator.sign_prod_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempSeparator.alternating_power' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'KempSeparator.neg_one_pow_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
