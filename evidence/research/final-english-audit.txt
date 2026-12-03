@@ -100,3 +100,13 @@ The Xiao paragraph is appropriately limited to infrastructure: none of the four
 proofs silently depends on an unproved diagrammatic/Reidemeister derivation.
 The bounded novelty/status qualifications and English-versus-Lean boundary are
 honest. No further mathematical or source-faithfulness correction is required.
+
+FINAL REPLACEMENT CHECK
+
+After the parent applied the exact local replacement, inspected its TeX and
+rendered PDF text. The correction is present and accurate; the PDF still has
+six pages. The accepted final versions for freezing are:
+ TeX SHA256 e19304a079a0f9516722b477cb8dbd4748321a92dc191760424151989d526692
+ PDF SHA256 a202a0587c5d048dd6884b55b2e09ba23f96d7db33df6a2ee40854c3b34e362b
+Final verdict: ACCEPT. No outstanding replacement request remains. All four
+endpoints are preserved.

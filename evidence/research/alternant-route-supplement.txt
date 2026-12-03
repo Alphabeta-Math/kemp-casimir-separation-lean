@@ -1,0 +1,7 @@
+Additional supplier route inspected by root supervisor, 3 December 2026.
+
+Pinned TauCeti b2350004c40546f72a9ed4f47921b94b9517174e has compiled Schur/Bialternant.olean and Symmetric/Alternant.olean artifacts. Minimal CheckAlternantRoute.lean passed with exit0; its log records exact types and standard-only axiom output. No upstream build was invoked.
+
+Alternative to the source-only Murnaghan-Nakayama/HookLength modules: combine the compiled Frobenius identity p_rho=sum_lambda chi_lambda(rho) s_lambda with the compiled bialternant identity s_lambda*a_delta=a_beta. Extracting the coefficient x^beta_lambda identifies the actual Specht character. For rho=(k,1^(n-k)), expand p_k*p_1^(n-k)*a_delta: multinomial coefficients and the alternant give a finite signed factorial-determinant expression. The identity-cycle specialization gives the Vandermonde dimension formula; dividing gives the signed bead-ratio sum and hence the classical single-cycle Frobenius formula. This is a proposed formal route, not a proved bridge. Its remaining finite coefficient, determinant, and rational-function calculations need actual local Lean proofs and compiler/axiom checks. The coverage worker/coordinator should inspect exact signatures and choose between routes rather than assume either exists as a completed theorem.
+
+This supplement does not modify the frozen English endpoints, the native workflow plan, or any existing proof credit.

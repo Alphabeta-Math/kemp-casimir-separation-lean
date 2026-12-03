@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-03",
+  "inspection": "Pinned recursive path inventories only; this is screening, not a full source-content audit or proof of absence.",
+  "repositories": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "repo": "leanprover-community/physlib",
+        "pin": "1b49d81f276190985bdbfa272af364e2db43965d",
+        "truncated": false,
+        "files": 2393,
+        "matches": [
+          "Physlib/ClassicalMechanics/PointParticle/NewtonianSystem/MomentOfInertia.lean",
+          "Physlib/ClassicalMechanics/RigidBody/AngularMomentum.lean",
+          "Physlib/FluidDynamics/CauchyFlow/Momentum.lean",
+          "Physlib/FluidDynamics/FluidFlow/Momentum.lean",
+          "Physlib/Mathematics/ForMathlib/SchurTriangulation.lean",
+          "Physlib/ProbabilisticTheory/CStarAlgebra/Moment.lean",
+          "Physlib/QuantumMechanics/HilbertSpaces/SpaceD/MomentumStates.lean",
+          "Physlib/QuantumMechanics/Operators/OneDimension/Momentum.lean",
+          "Physlib/QuantumMechanics/Operators/SpaceD/AngularMomentum.lean",
+          "Physlib/QuantumMechanics/Operators/SpaceD/AngularMomentum/DimThree.lean",
+          "Physlib/QuantumMechanics/Operators/SpaceD/Momentum.lean",
+          "Physlib/Units/WithDim/Momentum.lean",
+          "PhyslibAlpha/ClassicalMechanics/CentralForce/AngularMomentum.lean",
+          "PhyslibAlpha/ClassicalMechanics/MomentMap/Basic.lean",
+          "PhyslibAlpha/ClassicalMechanics/MomentMap/Cohomology.lean",
+          "PhyslibAlpha/ClassicalMechanics/MomentMap/GalileanMass.lean",
+          "PhyslibAlpha/ClassicalMechanics/MomentMap/GalileanMassCocycle.lean",
+          "PhyslibAlpha/Mathematics/RepresentationTheory/Sl2/Schur.lean",
+          "PhyslibAlpha/ProbabilisticTheory/Representation/MomentumSectors.lean",
+          "PhyslibAlpha/ProbabilisticTheory/Representation/Schur.lean",
+          "PhyslibAlpha/QuantumMechanics/AngularMomentum/Addition.lean",
+          "PhyslibAlpha/QuantumMechanics/AngularMomentum/Basic.lean",
+          "PhyslibAlpha/QuantumMechanics/AngularMomentum/ClebschGordanCircuit.lean",
+          "PhyslibAlpha/QuantumMechanics/AngularMomentum/ClebschGordanCoefficients.lean",
+          "PhyslibAlpha/QuantumMechanics/AngularMomentum/ClebschGordanFormula.lean",
+          "PhyslibAlpha/QuantumMechanics/AngularMomentum/CouplingSchemes.lean",
+          "PhyslibAlpha/QuantumMechanics/AngularMomentum/MultipoleSumRule.lean",
+          "PhyslibAlpha/QuantumMechanics/AngularMomentum/NineJ.lean",
+          "PhyslibAlpha/QuantumMechanics/AngularMomentum/NormalizedBasis.lean",
+          "PhyslibAlpha/QuantumMechanics/AngularMomentum/ProjectionTheorem.lean",
+          "PhyslibAlpha/QuantumMechanics/AngularMomentum/SelectionRules.lean",
+          "PhyslibAlpha/QuantumMechanics/AngularMomentum/SixJ.lean",
+          "PhyslibAlpha/QuantumMechanics/AngularMomentum/SixJSymmetry.lean",
+          "PhyslibAlpha/QuantumMechanics/AngularMomentum/SpinHalf.lean",
+          "PhyslibAlpha/QuantumMechanics/AngularMomentum/SpinOrbit.lean",
+          "PhyslibAlpha/QuantumMechanics/AngularMomentum/ThreeJRational.lean",
+          "PhyslibAlpha/QuantumMechanics/AngularMomentum/Wigner3j.lean",
+          "PhyslibAlpha/QuantumMechanics/AngularMomentum/Wigner3jRational.lean",
+          "PhyslibAlpha/QuantumMechanics/AngularMomentum/WignerEckart.lean",
+          "PhyslibAlpha/QuantumMechanics/AngularMomentum/WignerEckartIrreducible.lean",
+          "PhyslibAlpha/QuantumMechanics/AngularMomentum/WignerEckartNormalized.lean"
+        ]
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "repo": "hilbert6/hilbert6",
+        "pin": "b1bc02f634726961ebab1aafb8e6b5daa2e9bb62",
+        "truncated": false,
+        "files": 553,
+        "matches": []
+      }
+    }
+  ]
+}

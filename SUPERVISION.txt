@@ -1,0 +1,15 @@
+Owner objective: resolve Kemp Conjecture1 with up to three GPT-6.1 Sol/high research assistants; produce English PDF; run native Lean workflow Steps2–4; save dedicated WSL/GitHub repo. mathlib, physicslib, and owner string-diagram Lean proofs authorized.
+
+Repository: /home/lazyinspirit/Projects/kemp-casimir-separation-lean
+Remote: https://github.com/Alphabeta-Math/kemp-casimir-separation-lean (private)
+English source: paper/kemp-casimir-separation.pdf and .tex; six pages; all four named results accepted in independent English audit. Frozen hashes in evidence/research/english-source-freeze.json. Novelty search bounded; author July2026 slides still call the precise bound a conjecture.
+
+Native inventory completed: state.json.articleResults includes13 entries, covering four named results, supporting identities, sharp examples, finite-testing report and source correction. Native plan/coverage worker currently running via kemp-casimir-lean-plan.service; log evidence/native-plan-controller.log. The native engine owns all state transitions. Inspect state and exact evidence; do not invent proof credit.
+
+Next: wait for native plan to finish, inspect source-faithful scope and acyclic dependencies, then run tools/run-workflow.sh (run) as a systemd service with logs in evidence/native-run-controller.log. This invokes the bounded native driver, one proof team, one compiler, maxthree actual Codex processes, GPT-6.1 Sol/high via project-local wrapper. It retains the same native proof coordinator across Step4. Stop before Step5 using deferCloseout=true, already in state input. Commit/push checkpoints and the requested completed result. Do not claim full workflow complete when only Step4 is complete.
+
+Key formal risk: actual Specht-character-to-shifted-moment bridge must be proved, not assumed or replaced with an abstract charge parameter. Relevant installed TauCeti b2350004c40546f72a9ed4f47921b94b9517174e supplies compiled FrobeniusCharacteristic, Specht.Character, Schur.Bialternant and Alternant. Source-only MurnaghanNakayama/HookLength modules are not compiled; avoid upstream rebuilds. Root's alternant-route-supplement.txt proposes a route using already compiled modules.
+
+Checked local support (not native theorem credit): CheckedAffineKernel.lean, CheckedHingeIntegral.lean, CheckAlternantRoute.lean, logs and hashes in checked-support-receipts.json. Hinge integral had mechanical compilation failures retained in numbered attempt logs, followed by successful standard-axiom-only check.
+
+Existing workflow-engines checkout has unrelated pre-existing modifications in Lean driver files. Leave them untouched. Driver source hashes and HEAD recorded in evidence/workflow-engine-provenance.txt. All new project work belongs here.

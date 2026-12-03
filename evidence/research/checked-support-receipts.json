@@ -1,0 +1,52 @@
+{
+  "lean": "leanprover/lean4:v4.36.0-rc2",
+  "mathlib": "048fffa1dbcd080d3058fab41d8c188168595c22",
+  "status": "checked support only; native registration and endpoint connection still required",
+  "checks": [
+    {
+      "claim": "Two opposite affine-envelope samples force ordered indices",
+      "source": "evidence/research/CheckedAffineKernel.lean",
+      "source_sha256": "76337c5f8a101279b71747a0a4a1387fa6cf2dc0b978d74a9c9851cc98a10cdb",
+      "log": "evidence/research/CheckedAffineKernel.log",
+      "log_sha256": "a6210791b96a8b6ca4a112ff787ec0450ad177d5c4144e624ad506cdc2266b22",
+      "command": "lake env lean -j1 evidence/research/CheckedAffineKernel.lean",
+      "exit_code": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "native_workflow_proof_credit": false
+    },
+    {
+      "claim": "Positive-part moment integral identity",
+      "source": "evidence/research/CheckedHingeIntegral.lean",
+      "source_sha256": "ff5c86757496b65baae1a2464a58138f0a0934cdb81f5214567287d9bbdd3125",
+      "log": "evidence/research/CheckedHingeIntegral.log",
+      "log_sha256": "eea0f055d4133a4a0f71db885b05e6c69614dc929f0a7a29fa07e1d36d8134cf",
+      "command": "lake env lean -j1 evidence/research/CheckedHingeIntegral.lean",
+      "exit_code": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "native_workflow_proof_credit": false
+    },
+    {
+      "claim": "Exact installed TauCeti Frobenius and bialternant declaration/axiom checks",
+      "source": "evidence/research/CheckAlternantRoute.lean",
+      "source_sha256": "d2d92cabbd488eed8f824ac08bd1dc932ac724860158b46e433bb056e774091e",
+      "log": "evidence/research/CheckAlternantRoute.log",
+      "log_sha256": "1dcf642b0fcb6da4e3ef3747119c9ea473afbd22098f5d587030b2a750a2f465",
+      "command": "lake env lean -j1 evidence/research/CheckAlternantRoute.lean",
+      "exit_code": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "native_workflow_proof_credit": false
+    }
+  ]
+}

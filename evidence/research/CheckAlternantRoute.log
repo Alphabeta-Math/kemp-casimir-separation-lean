@@ -1,0 +1,22 @@
+TauCeti.psumPart_eq_sum_spechtCharValue_smul_schurPoly.{u_1, u_2} {n : ℕ} {σ : Type u_1} [Fintype σ] (R : Type u_2)
+  [CommRing R] (ρ : n.Partition) :
+  MvPolynomial.psumPart σ R ρ = ∑ l, TauCeti.spechtCharValue l ρ • TauCeti.schurPoly σ R l
+TauCeti.schurPoly_mul_alternant.{u_1, u_2} {R : Type u_1} [CommRing R] {σ : Type u_2} [Fintype σ] {n : ℕ}
+  (μ : n.Partition) (hμ : (YoungDiagram.ofPartition μ).colLen 0 ≤ Fintype.card σ) :
+  TauCeti.schurPoly σ R μ *
+      (MvPolynomial.rename ⇑(Fintype.equivFin σ).symm)
+        (TauCeti.alternant (Fin (Fintype.card σ)) R fun j => Fintype.card σ - 1 - ↑j) =
+    (MvPolynomial.rename ⇑(Fintype.equivFin σ).symm)
+      (TauCeti.alternant (Fin (Fintype.card σ)) R fun j => (YoungDiagram.ofPartition μ).betaNumber (Fintype.card σ) ↑j)
+TauCeti.diagramSchurPoly_mul_alternant.{u_1} {R : Type u_1} [CommRing R] (N : ℕ) (μ : YoungDiagram)
+  (hμ : μ.colLen 0 ≤ N) :
+  (TauCeti.diagramSchurPoly N R μ * TauCeti.alternant (Fin N) R fun j => N - 1 - ↑j) =
+    TauCeti.alternant (Fin N) R fun j => μ.betaNumber N ↑j
+TauCeti.coeff_alternant.{u_1, u_2} {σ : Type u_1} [Fintype σ] [DecidableEq σ] {R : Type u_2} [CommRing R] (α : σ → ℕ)
+  (d : σ →₀ ℕ) : (TauCeti.alternant σ R α).coeff d = ∑ τ with ⇑d ∘ ⇑τ = α, ↑↑(Equiv.Perm.sign τ)
+TauCeti.coeff_alternant_of_injective.{u_1, u_2} {σ : Type u_1} [Fintype σ] [DecidableEq σ] {R : Type u_2} [CommRing R]
+  {α : σ → ℕ} (hα : Function.Injective α) (τ : Equiv.Perm σ) :
+  (TauCeti.alternant σ R α).coeff (Finsupp.equivFunOnFinite.symm (α ∘ ⇑τ)) = ↑↑(Equiv.Perm.sign τ)
+'TauCeti.schurPoly_mul_alternant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.psumPart_eq_sum_spechtCharValue_smul_schurPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.coeff_alternant' depends on axioms: [propext, Classical.choice, Quot.sound]

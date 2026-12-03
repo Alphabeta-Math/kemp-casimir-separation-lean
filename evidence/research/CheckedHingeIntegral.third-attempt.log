@@ -1,0 +1,15 @@
+evidence/research/CheckedHingeIntegral.lean:34:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (x : ℝ) in 0..x, ((fun x => ?m.483) * id ^ r) x - (id ^ (r + 1)) x ∂?m.525
+in the target expression
+  ∫ (t : ℝ) in 0..x, x * t ^ r - t ^ (r + 1) = x ^ (r + 2) / ((↑r + 1) * (↑r + 2))
+
+r : ℕ
+x M : ℝ
+hx : 0 ≤ x
+hxM : x ≤ M
+hc : Continuous fun t => t ^ r * max (x - t) 0
+hzero : ∫ (t : ℝ) in x..M, t ^ r * max (x - t) 0 = 0
+hleft : ∫ (t : ℝ) in 0..x, t ^ r * max (x - t) 0 = ∫ (t : ℝ) in 0..x, x * t ^ r - t ^ (r + 1)
+hsplit : ∫ (t : ℝ) in 0..x, x * t ^ r - t ^ (r + 1) = ∫ (x_1 : ℝ) in 0..M, x_1 ^ r * max (x - x_1) 0
+⊢ ∫ (t : ℝ) in 0..x, x * t ^ r - t ^ (r + 1) = x ^ (r + 2) / ((↑r + 1) * (↑r + 2))
+'KempDraft.hinge_power_integral' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

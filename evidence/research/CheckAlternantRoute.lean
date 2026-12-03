@@ -1,0 +1,10 @@
+import TauCeti.RepresentationTheory.Symmetric.FrobeniusCharacteristic
+import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Bialternant
+#check TauCeti.psumPart_eq_sum_spechtCharValue_smul_schurPoly
+#check TauCeti.schurPoly_mul_alternant
+#check TauCeti.diagramSchurPoly_mul_alternant
+#check TauCeti.coeff_alternant
+#check TauCeti.coeff_alternant_of_injective
+#print axioms TauCeti.schurPoly_mul_alternant
+#print axioms TauCeti.psumPart_eq_sum_spechtCharValue_smul_schurPoly
+#print axioms TauCeti.coeff_alternant

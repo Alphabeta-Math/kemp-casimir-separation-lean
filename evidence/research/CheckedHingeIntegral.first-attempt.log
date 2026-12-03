@@ -1,0 +1,37 @@
+evidence/research/CheckedHingeIntegral.lean:19:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  max (x - t) 0
+in the target expression
+  (fun x_1 => x_1 ^ r * max (x - x_1) 0) t = (fun x => 0) t
+
+r : ℕ
+x M : ℝ
+hx : 0 ≤ x
+hxM : x ≤ M
+hc : Continuous fun t => t ^ r * max (x - t) 0
+t : ℝ
+ht : t ∈ Set.Icc x M
+⊢ (fun x_1 => x_1 ^ r * max (x - x_1) 0) t = (fun x => 0) t
+evidence/research/CheckedHingeIntegral.lean:26:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  max (x - t) 0
+in the target expression
+  (fun x_1 => x_1 ^ r * max (x - x_1) 0) t = (fun x_1 => x * x_1 ^ r - x_1 ^ (r + 1)) t
+
+r : ℕ
+x M : ℝ
+hx : 0 ≤ x
+hxM : x ≤ M
+hc : Continuous fun t => t ^ r * max (x - t) 0
+hzero : ∫ (t : ℝ) in x..M, t ^ r * max (x - t) 0 = 0
+t : ℝ
+ht : t ∈ Set.Icc 0 x
+⊢ (fun x_1 => x_1 ^ r * max (x - x_1) 0) t = (fun x_1 => x * x_1 ^ r - x_1 ^ (r + 1)) t
+evidence/research/CheckedHingeIntegral.lean:12:55: error: unsolved goals
+r : ℕ
+x M : ℝ
+hx : 0 ≤ x
+hxM : x ≤ M
+hc : Continuous fun t => t ^ r * max (x - t) 0
+hzero : ∫ (t : ℝ) in x..M, t ^ r * max (x - t) 0 = 0
+hleft : ∫ (t : ℝ) in 0..x, t ^ r * max (x - t) 0 = ∫ (t : ℝ) in 0..x, x * t ^ r - t ^ (r + 1)
+⊢ ∫ (t : ℝ) in 0..M, t ^ r * max (x - t) 0 = x ^ (r + 2) / ((↑r + 1) * (↑r + 2))
+'KempDraft.hinge_power_integral' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

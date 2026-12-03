@@ -1,0 +1,13 @@
+evidence/research/CheckedHingeIntegral.lean:35:4: error: Type mismatch
+  Continuous.intervalIntegrable ?m.497
+has type
+  ∀ (a b : ℝ), IntervalIntegrable (fun t => x * t ^ r) ?m.500 a b
+but is expected to have type
+  IntervalIntegrable (fun t => x * t ^ r) volume 0 x
+evidence/research/CheckedHingeIntegral.lean:37:4: error: Type mismatch
+  Continuous.intervalIntegrable ?m.557
+has type
+  ∀ (a b : ℝ), IntervalIntegrable (fun t => t ^ (r + 1)) ?m.560 a b
+but is expected to have type
+  IntervalIntegrable (fun t => t ^ (r + 1)) volume 0 x
+'KempDraft.hinge_power_integral' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
