@@ -23,8 +23,7 @@ items = state["plan"]["items"]
 ids = {item["id"] for item in items}
 assert ids <= state["proved"].keys(), "Native endpoint proofs remain"
 assert graph["verified"] is True, "Continuing coordinator has not verified Step 4"
-assert graph["inputHash"] == state["proofGraph"]["inputHash"]
-assert graph["routingHash"] == state["proofGraph"]["routingHash"]
+assert graph == state["proofGraph"], "The final graph and driver state differ"
 assert not graph["graph"]["holds"], "Native coordinator holds remain"
 assert state["input"]["deferCloseout"] is True
 assert state["complete"] is False, "Step 5 must remain deferred"

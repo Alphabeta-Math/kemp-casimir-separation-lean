@@ -1,0 +1,19 @@
+Kemp half-BPS charge separation — native Lean Steps 2–4
+
+Reported at 2026-12-03T11:16:03.881091+00:00
+All 17 planned endpoints are compiled and axiom checked. The continuing native coordinator has verified their actual compiled links.
+Step 2 coverage/planning and Step 3 independent endpoint reviews are complete. Step 4 proofs and compiled-link audit are complete. Step 5 was deliberately deferred at the owner's request; state.complete=false records that distinction.
+
+The four named English results are registered: variation contraction; real-list moment separation; first differing charge equals first differing shifted moment; and Kemp's charge-separation bound. The character theorem uses actual complex Specht class-sum traces, with a proved Frobenius formula. It assumes no abstract character–moment bridge.
+
+English paper: paper/kemp-casimir-separation.pdf (six pages). Its source and independent English audit remain at the frozen reviewed hashes. The source-freeze file's formalization status is historical, at freezing time.
+Machine-readable current proof, artifact and receipt hashes: verification-summary.json.
+Native dependency audit: proof-graph.json. External pins and actual uses: EXTERNAL_PROOFS.md.
+
+Allowed proof axioms are only propext, Classical.choice and Quot.sound. No sorry, admit or new axiom supplies a registered endpoint. Finite arithmetic is kernel checked. The 341967682 pair count and the bounded mathematical predicate are proved; historical execution of the separate Python experiments is retained as experimental evidence, not certified by a Lean execution theorem.
+
+Status and novelty: the exact target is Kemp, arXiv:2305.06768v2, Conjecture 1 (3.7), with the charge-index convention recorded in the paper. The author's July 2026 slides still mark it as a conjecture/future proof goal. The bounded source search found no later resolution; worldwide priority or an unpublished solution cannot be excluded by that search. This remains an AI-assisted private research draft.
+
+Relation to the owner's theory: Ian Xiao's Young-parabolic/string-diagram paper and Lean repository were assessed and cited as relevant infrastructure. No indispensable diagrammatic dependency is claimed. The decisive new argument is the real-list variation/moment theorem. mathlib and pinned TauCeti declarations are actual formal suppliers; physics-library screening and source-only owner declarations are not mislabeled as imported proofs.
+
+Source corrections and dismissed leads are fully recorded in paper/source-status-and-corrections.txt. Confirmed findings include Kemp's missing third-cycle constant (for (2,1), content-square sum 2 but actual T3=-1), the count/index terminology issue, and the SAIP slide-15 coefficient transcription. The incidental Weingarten normalization finding and dismissed sign-convention concern are retained with their exact sources and dispositions.

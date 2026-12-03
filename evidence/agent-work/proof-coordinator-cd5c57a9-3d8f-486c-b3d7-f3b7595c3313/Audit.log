@@ -1,0 +1,233 @@
+PrefixEnvelopeIdentity : ∀ (d : ℕ) (a b : Fin d → ℝ),
+  Antitone a →
+    Antitone b →
+      ∀ (t : ℝ),
+        (∑ i, max (a i - t) 0 = Finset.univ.sup' ⋯ fun j => {i | ↑i < ↑j}.sum a - ↑↑j * t) ∧
+          ∑ i, max (b i - t) 0 = Finset.univ.sup' ⋯ fun j => {i | ↑i < ↑j}.sum b - ↑↑j * t
+'PrefixEnvelopeIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitIntervalPowerIntegral : ∀ (m : ℕ),
+  MeasureTheory.IntegrableOn (fun x => x ^ m) (Set.Icc 0 1) MeasureTheory.volume ∧
+    ∫ (x : ℝ) in 0..1, x ^ m = 1 / ↑(m + 1) ∧ 0 < ↑(m + 1)
+'UnitIntervalPowerIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+ContinuousNonnegativeZeroIntegral : ∀ (a b : ℝ) (f : ℝ → ℝ),
+  a < b →
+    ContinuousOn f (Set.Icc a b) →
+      (∀ x ∈ Set.Icc a b, 0 ≤ f x) → intervalIntegral f a b MeasureTheory.volume = 0 → ∀ x ∈ Set.Icc a b, f x = 0
+'ContinuousNonnegativeZeroIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+RealBinomialTheorem : ∀ (x y : ℝ) (n : ℕ), (x + y) ^ n = ∑ k ∈ Finset.range (n + 1), ↑(n.choose k) * x ^ k * y ^ (n - k)
+'RealBinomialTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteRankSchurBialternant : (n : ℕ) →
+  (lam : n.Partition) →
+    (N : ℕ) →
+      (numerator : MvPolynomial (Fin N) ℤ) ×
+        (denominator : MvPolynomial (Fin N) ℤ) ×
+          { s //
+            numerator =
+                (Matrix.of fun i j =>
+                    MvPolynomial.X i ^ ((YoungDiagram.ofPartition lam).rowLen ↑j + (N - 1 - ↑j))).det ∧
+              denominator = (Matrix.of fun i j => MvPolynomial.X i ^ (N - 1 - ↑j)).det ∧
+                denominator ≠ 0 ∧
+                  ((YoungDiagram.ofPartition lam).colLen 0 ≤ N →
+                      (algebraMap (MvPolynomial (Fin N) ℤ) (FractionRing (MvPolynomial (Fin N) ℤ))) s =
+                        (algebraMap (MvPolynomial (Fin N) ℤ) (FractionRing (MvPolynomial (Fin N) ℤ))) numerator /
+                          (algebraMap (MvPolynomial (Fin N) ℤ) (FractionRing (MvPolynomial (Fin N) ℤ))) denominator) ∧
+                    (N < (YoungDiagram.ofPartition lam).colLen 0 → s = 0) ∧ (N = 0 → numerator = 1 ∧ denominator = 1) }
+'FiniteRankSchurBialternant' depends on axioms: [propext, Classical.choice, Quot.sound]
+OppositeSamplesMaximizerOrdering : ∀ (d : ℕ) (a b : Fin d → ℝ),
+  Antitone a →
+    Antitone b →
+      have A := fun j => {i | ↑i < ↑j}.sum a;
+      have B := fun j => {i | ↑i < ↑j}.sum b;
+      have F_a := fun x => ∑ i, max (a i - x) 0;
+      have F_b := fun x => ∑ i, max (b i - x) 0;
+      have H := fun x => F_a x - F_b x;
+      ∀ (t u : ℝ),
+        u < t →
+          ∀ (j k : Fin (d + 1)),
+            (0 < H t →
+                H u < 0 → A j - ↑↑j * t = F_a t → B k - ↑↑k * u = F_b u → 0 < A j - B j ∧ A k - B k < 0 ∧ j < k) ∧
+              (H t < 0 →
+                0 < H u → B j - ↑↑j * t = F_b t → A k - ↑↑k * u = F_a u → A j - B j < 0 ∧ 0 < A k - B k ∧ j < k)
+'OppositeSamplesMaximizerOrdering' depends on axioms: [propext, Classical.choice, Quot.sound]
+HingeMomentIntegralIdentity : (∀ (M x : ℝ) (r : ℕ),
+    0 ≤ x → x ≤ M → ∫ (t : ℝ) in 0..M, t ^ r * max (x - t) 0 = x ^ (r + 2) / (↑(r + 1) * ↑(r + 2))) ∧
+  ∀ (d : ℕ) (a b : Fin d → ℝ),
+    Antitone a →
+      Antitone b →
+        a ≠ b →
+          Finset.univ.sum a = Finset.univ.sum b →
+            have P := fun v m => ∑ i, v i ^ m;
+            have s := (List.ofFn fun j => {i | ↑i < ↑j}.sum a - {i | ↑i < ↑j}.sum b).signVariations;
+            have H := fun t => ∑ i, max (a i - t) 0 - ∑ i, max (b i - t) 0;
+            ∀ (M : ℝ),
+              (∀ (i : Fin d), 0 ≤ a i ∧ 0 ≤ b i) →
+                (∀ (i : Fin d), a i ≤ M ∧ b i ≤ M) →
+                  (∃ i, a i = M ∨ b i = M) →
+                    (∀ (m : ℕ), 2 ≤ m → m ≤ s + 2 → P a m = P b m) →
+                      ∀ r ≤ s,
+                        ∫ (t : ℝ) in 0..M, t ^ r * H t = (P a (r + 2) - P b (r + 2)) / (↑(r + 1) * ↑(r + 2)) ∧
+                          (P a (r + 2) - P b (r + 2)) / (↑(r + 1) * ↑(r + 2)) = 0
+'HingeMomentIntegralIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+VariationContraction : ∀ (d : ℕ) (a b : Fin d → ℝ),
+  Antitone a →
+    Antitone b →
+      have A := fun j => {i | ↑i < ↑j}.sum a;
+      have B := fun j => {i | ↑i < ↑j}.sum b;
+      have H := fun t => ∑ i, max (a i - t) 0 - ∑ i, max (b i - t) 0;
+      have s := (List.ofFn fun j => A j - B j).signVariations;
+      ∀ (samples : List ℝ), List.Pairwise (fun x y => x < y) samples → (List.map H samples).signVariations ≤ s
+'VariationContraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+FrobeniusSingleCycleFormula : ∀ (n : ℕ) (lam : n.Partition) (d : ℕ),
+  (YoungDiagram.ofPartition lam).colLen 0 ≤ d →
+    ∀ (k : ℕ),
+      2 ≤ k →
+        k ≤ n →
+          let S := TauCeti.spechtModuleℂ lam;
+          have cycleClass := {σ | σ.cycleType = {k}};
+          have T := ∑ σ ∈ cycleClass, S.ρ σ;
+          have t := (LinearMap.trace ℂ ↑S.V) T / ↑(Module.finrank ℂ ↑S.V);
+          have a := fun i => ↑((YoungDiagram.ofPartition lam).rowLen ↑i) - ↑(↑i + 1);
+          have z := (HahnSeries.single (-1)) 1;
+          have F := fun x => ∏ i, (x - HahnSeries.C (a i)) / (x + HahnSeries.C ↑(↑i + 1));
+          t = -(1 / ↑k ^ 2) * ((∏ h ∈ Finset.range k, (z - HahnSeries.C ↑h)) * F (z - HahnSeries.C ↑k) / F z).coeff 1
+'FrobeniusSingleCycleFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+SeparatingPolynomialForHingeDifference : ∀ (d : ℕ) (a b : Fin d → ℝ),
+  Antitone a →
+    Antitone b →
+      a ≠ b →
+        Finset.univ.sum a = Finset.univ.sum b →
+          have P := fun v m => ∑ i, v i ^ m;
+          have s := (List.ofFn fun j => {i | ↑i < ↑j}.sum a - {i | ↑i < ↑j}.sum b).signVariations;
+          have H := fun t => ∑ i, max (a i - t) 0 - ∑ i, max (b i - t) 0;
+          ∀ (M : ℝ),
+            (∀ (i : Fin d), 0 ≤ a i ∧ 0 ≤ b i) →
+              (∀ (i : Fin d), a i ≤ M ∧ b i ≤ M) →
+                (∃ i, a i = M ∨ b i = M) →
+                  (∀ (m : ℕ), 2 ≤ m → m ≤ s + 2 → P a m = P b m) →
+                    ∃ c z ε q,
+                      c ≤ s ∧
+                        StrictMono z ∧
+                          (∀ (i : Fin c), H (z i) = 0) ∧
+                            (ε = 1 ∨ ε = -1) ∧
+                              q = Polynomial.C ε * ∏ i, (Polynomial.X - Polynomial.C (z i)) ∧
+                                q.natDegree = c ∧
+                                  (∀ (t : ℝ), 0 ≤ Polynomial.eval t q * H t) ∧
+                                    (∀ (t : ℝ), H t ≠ 0 → 0 < Polynomial.eval t q * H t) ∧
+                                      0 < ∫ (t : ℝ) in 0..M, Polynomial.eval t q * H t
+'SeparatingPolynomialForHingeDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+MomentSeparation : ∀ (d : ℕ) (a b : Fin d → ℝ),
+  Antitone a →
+    Antitone b →
+      a ≠ b →
+        Finset.univ.sum a = Finset.univ.sum b →
+          have A := fun j => {i | ↑i < ↑j}.sum a;
+          have B := fun j => {i | ↑i < ↑j}.sum b;
+          have P := fun v m => ∑ i, v i ^ m;
+          have s := (List.ofFn fun j => A j - B j).signVariations;
+          ∃ m, 2 ≤ m ∧ m ≤ s + 2 ∧ P a m ≠ P b m
+'MomentSeparation' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExactArithmeticChecksThroughSizeThirtyFive : ∑ n ∈ Finset.Icc 2 35, (Fintype.card n.Partition).choose 2 = 341967682 ∧
+  ∀ (n : ℕ),
+    2 ≤ n →
+      n ≤ 35 →
+        ∀ (lam mu : n.Partition),
+          lam ≠ mu →
+            have d := ((YoungDiagram.ofPartition lam).colLen 0).max ((YoungDiagram.ofPartition mu).colLen 0);
+            have a := fun i => ↑((YoungDiagram.ofPartition lam).rowLen ↑i) - ↑(↑i + 1);
+            have b := fun i => ↑((YoungDiagram.ofPartition mu).rowLen ↑i) - ↑(↑i + 1);
+            have D := fun j => ∑ i with ↑i < ↑j, (a i - b i);
+            have s := (List.ofFn D).signVariations;
+            have P := fun v r => ∑ i, v i ^ r;
+            ∃ m, 2 ≤ m ∧ m ≤ s + 2 ∧ P a m ≠ P b m
+'ExactArithmeticChecksThroughSizeThirtyFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstDifferingChargeEqualsFirstDifferingShiftedMoment : ∀ (n : ℕ) (lam mu : n.Partition) (d : ℕ),
+  (YoungDiagram.ofPartition lam).colLen 0 ≤ d →
+    (YoungDiagram.ofPartition mu).colLen 0 ≤ d →
+      have a := fun i => ↑((YoungDiagram.ofPartition lam).rowLen ↑i) - ↑(↑i + 1);
+      have b := fun i => ↑((YoungDiagram.ofPartition mu).rowLen ↑i) - ↑(↑i + 1);
+      have P := fun v r => ∑ i, v i ^ r;
+      have t := fun nu k =>
+        let S := TauCeti.spechtModuleℂ nu;
+        have cycleClass := {σ | σ.cycleType = {k}};
+        have T := ∑ σ ∈ cycleClass, S.ρ σ;
+        (LinearMap.trace ℂ ↑S.V) T / ↑(Module.finrank ℂ ↑S.V);
+      ∀ (m : ℕ),
+        2 ≤ m →
+          m ≤ n →
+            (∀ r < m, P a r = P b r) →
+              P a m ≠ P b m →
+                (∀ (k : ℕ), 2 ≤ k → k < m → t lam k = t mu k) ∧
+                  t lam m - t mu m = ↑((P a m - P b m) / ↑m) ∧ t lam m - t mu m ≠ 0
+'FirstDifferingChargeEqualsFirstDifferingShiftedMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+KempChargeSeparationBound : ∀ (n : ℕ) (lam mu : n.Partition),
+  lam ≠ mu →
+    have rows := fun nu => (YoungDiagram.ofPartition nu).colLen 0;
+    have d := max (rows lam) (rows mu);
+    have s :=
+      (List.ofFn fun j =>
+          ∑ i with ↑i < ↑j,
+            (↑((YoungDiagram.ofPartition lam).rowLen ↑i) - ↑((YoungDiagram.ofPartition mu).rowLen ↑i))).signVariations;
+    have t := fun nu k =>
+      let S := TauCeti.spechtModuleℂ nu;
+      have cycleClass := {σ | σ.cycleType = {k}};
+      have T := ∑ σ ∈ cycleClass, S.ρ σ;
+      (LinearMap.trace ℂ ↑S.V) T / ↑(Module.finrank ℂ ↑S.V);
+    have bound :=
+      (∃ k, 2 ≤ k ∧ k ≤ s + 2 ∧ k ≤ n ∧ t lam k ≠ t mu k) ∧
+        ∀ (k_deg : ℕ),
+          1 ≤ k_deg →
+            k_deg + 1 ≤ n →
+              (∀ (k : ℕ), 2 ≤ k → k ≤ k_deg → t lam k = t mu k) → t lam (k_deg + 1) ≠ t mu (k_deg + 1) → k_deg ≤ s + 1;
+    bound ∧ ∀ (N : ℕ), rows lam ≤ N → rows mu ≤ N → bound
+'KempChargeSeparationBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharpChargeSeparationAtSizeSix : have lam := Nat.Partition.ofSums 6 {4, 1, 1} ⋯;
+have mu := Nat.Partition.ofSums 6 {3, 3} ⋯;
+have row := fun nu i => ↑((YoungDiagram.ofPartition nu).rowLen ↑i);
+have a := fun i => row lam i - ↑(↑i + 1);
+have b := fun i => row mu i - ↑(↑i + 1);
+have P := fun v r => ∑ i, v i ^ r;
+have D := List.ofFn fun j => ∑ i with ↑i < ↑j, (row lam i - row mu i);
+have s := D.signVariations;
+have t := fun nu k =>
+  let S := TauCeti.spechtModuleℂ nu;
+  have cycleClass := {σ | σ.cycleType = {k}};
+  have T := ∑ σ ∈ cycleClass, S.ρ σ;
+  (LinearMap.trace ℂ ↑S.V) T / ↑(Module.finrank ℂ ↑S.V);
+D.tail = [1, -1, 0] ∧
+  s = 1 ∧
+    P a 2 = P b 2 ∧
+      P a 3 - P b 3 = 36 ∧
+        (∀ (k : ℕ), 2 ≤ k → k < 3 → t lam k = t mu k) ∧ t lam 3 = 4 ∧ t mu 3 = -8 ∧ t lam 3 ≠ t mu 3 ∧ s + 2 = 3
+'SharpChargeSeparationAtSizeSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+CorrectedThirdCycleClassSumNormalization : ∀ (n : ℕ) (lam : n.Partition),
+  3 ≤ n →
+    let S := TauCeti.spechtModuleℂ lam;
+    have cycleClass := {σ | σ.cycleType = {3}};
+    have T := ∑ σ ∈ cycleClass, S.ρ σ;
+    have t := (LinearMap.trace ℂ ↑S.V) T / ↑(Module.finrank ℂ ↑S.V);
+    t = ∑ c ∈ (YoungDiagram.ofPartition lam).cells, (↑c.2 - ↑c.1) ^ 2 - ↑(n.choose 2)
+'CorrectedThirdCycleClassSumNormalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharpChargeSeparationAtSizeEighty : let rowsLam := [16, 12, 12, 8, 4, 4, 4, 4, 3, 3, 3, 3, 1, 1, 1, 1];
+let rowsMu := [15, 15, 9, 7, 6, 6, 4, 3, 3, 2, 2, 2, 2, 2, 2];
+have lam := Nat.Partition.ofSums 80 ↑rowsLam ⋯;
+have mu := Nat.Partition.ofSums 80 ↑rowsMu ⋯;
+have a := fun i => ↑((YoungDiagram.ofPartition lam).rowLen ↑i) - ↑(↑i + 1);
+have b := fun i => ↑((YoungDiagram.ofPartition mu).rowLen ↑i) - ↑(↑i + 1);
+have P := fun v r => ∑ i, v i ^ r;
+have s :=
+  (List.ofFn fun j =>
+      ∑ i with ↑i < ↑j,
+        (↑((YoungDiagram.ofPartition lam).rowLen ↑i) - ↑((YoungDiagram.ofPartition mu).rowLen ↑i))).signVariations;
+have t := fun nu k =>
+  let S := TauCeti.spechtModuleℂ nu;
+  have cycleClass := {σ | σ.cycleType = {k}};
+  have T := ∑ σ ∈ cycleClass, S.ρ σ;
+  (LinearMap.trace ℂ ↑S.V) T / ↑(Module.finrank ℂ ↑S.V);
+rowsLam.sum = 80 ∧
+  rowsMu.sum = 80 ∧
+    s = 5 ∧
+      (∀ r ≤ 6, P a r = P b r) ∧
+        P a 7 - P b 7 = 38102400 ∧
+          (∀ (k : ℕ), 2 ≤ k → k < 7 → t lam k = t mu k) ∧
+            t lam 7 = 872000 ∧ t mu 7 = -4571200 ∧ t lam 7 - t mu 7 = 38102400 / 7 ∧ t lam 7 ≠ t mu 7 ∧ 7 = s + 2
+'SharpChargeSeparationAtSizeEighty' depends on axioms: [propext, Classical.choice, Quot.sound]

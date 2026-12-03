@@ -11,19 +11,13 @@ graph TD
   OppositeSamplesMaximizerOrdering["OppositeSamplesMaximizerOrdering"]
   PrefixEnvelopeIdentity --> OppositeSamplesMaximizerOrdering
   MomentSeparation["MomentSeparation"]
-  VariationContraction --> MomentSeparation
-  PrefixEnvelopeIdentity --> MomentSeparation
   SeparatingPolynomialForHingeDifference --> MomentSeparation
   HingeMomentIntegralIdentity --> MomentSeparation
   RealBinomialTheorem --> MomentSeparation
   SeparatingPolynomialForHingeDifference["SeparatingPolynomialForHingeDifference"]
   VariationContraction --> SeparatingPolynomialForHingeDifference
-  PrefixEnvelopeIdentity --> SeparatingPolynomialForHingeDifference
-  ContinuousNonnegativeZeroIntegral --> SeparatingPolynomialForHingeDifference
   HingeMomentIntegralIdentity["HingeMomentIntegralIdentity"]
-  UnitIntervalPowerIntegral --> HingeMomentIntegralIdentity
   FrobeniusSingleCycleFormula["FrobeniusSingleCycleFormula"]
-  FiniteRankSchurBialternant --> FrobeniusSingleCycleFormula
   FirstDifferingChargeEqualsFirstDifferingShiftedMoment["FirstDifferingChargeEqualsFirstDifferingShiftedMoment"]
   FrobeniusSingleCycleFormula --> FirstDifferingChargeEqualsFirstDifferingShiftedMoment
   KempChargeSeparationBound["KempChargeSeparationBound"]

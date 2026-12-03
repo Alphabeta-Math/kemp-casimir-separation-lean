@@ -1,0 +1,256 @@
+{
+  "reported_at_utc": "2026-12-03T11:16:03.881091+00:00",
+  "native_steps_2_to_4_complete": true,
+  "step_5_deferred": true,
+  "native_full_workflow_complete": false,
+  "reviewed_translations": 17,
+  "registered_endpoints": 17,
+  "continuing_coordinator_verified": true,
+  "proof_graph_sha256": "71fcbdb3ce4fcd137d10a9928f2f0c35fe681bc3a6efb7df4c47667cc6e4972b",
+  "state_sha256": "1d2925219f7c7a69a0e3807ef02e819f55bd556f305427f7e87ebee3f46a32a9",
+  "lean": "leanprover/lean4:v4.36.0-rc2",
+  "mathlib": "048fffa1dbcd080d3058fab41d8c188168595c22",
+  "english_pdf_sha256": "a202a0587c5d048dd6884b55b2e09ba23f96d7db33df6a2ee40854c3b34e362b",
+  "english_tex_sha256": "e19304a079a0f9516722b477cb8dbd4748321a92dc191760424151989d526692",
+  "source_status_and_corrections": "paper/source-status-and-corrections.txt",
+  "records": [
+    {
+      "id": "VariationContraction",
+      "main": true,
+      "source": "Proofs/VariationContraction.lean",
+      "source_sha256": "a073c41585b0d3979e5d36cd47169e2a0dcf8dc3bf76a3846cf6e134cc5f3eb6",
+      "receipt": "evidence/VariationContraction-compile.json",
+      "receipt_sha256": "ca2f10ef4a0fe3ff8a0f41893e8dd6fbf6bd9bcce5fc2a839ff37b2025ffa2cf",
+      "olean_sha256": "04da69514d9f4d2d1fa61fcd26ca3193da2c958aa590867f7c4f2a48ac84f85f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "PrefixEnvelopeIdentity",
+      "main": true,
+      "source": "Proofs/PrefixEnvelopeIdentity.lean",
+      "source_sha256": "834472481a3315edd95149ba2985ef2d77b66e298aeef9ed4c639bfb104a7ccd",
+      "receipt": "evidence/PrefixEnvelopeIdentity-compile.json",
+      "receipt_sha256": "ea49e5e3015ec0652b3997c187c75ef62c34dd3b060a107aa82b7294a61207f5",
+      "olean_sha256": "e35039fd7c06deba30eea96a655583f03c9e4318d733c909cfa188f2217e1744",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "OppositeSamplesMaximizerOrdering",
+      "main": true,
+      "source": "Proofs/OppositeSamplesMaximizerOrdering.lean",
+      "source_sha256": "932fbb8bd05b7b3fbb6f4e0b48cc6eb14298570114ed412030ad5f0fbea83f38",
+      "receipt": "evidence/OppositeSamplesMaximizerOrdering-compile.json",
+      "receipt_sha256": "91998b256c8bb7182cc895ba8aa61ec8ccd27d5bd77bea5673861e8687ffe41a",
+      "olean_sha256": "415e95ac1470573986bb1d1a9b761a3aac164268ff287fa0adf1302a66f9d952",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "MomentSeparation",
+      "main": true,
+      "source": "Proofs/MomentSeparation.lean",
+      "source_sha256": "bf1f4dc082b9f287d55eef41bf824811645d074bc07f3a7475761ef2ad02c4b3",
+      "receipt": "evidence/MomentSeparation-compile.json",
+      "receipt_sha256": "42a6f6dcfd0e5acb6e46564800d1510d14360266fa4861d85ac28719f14ab409",
+      "olean_sha256": "e5134a67a451134e49f8a6e842a6f8058043850d3fb51588871a7fef1efe6511",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "SeparatingPolynomialForHingeDifference",
+      "main": true,
+      "source": "Proofs/SeparatingPolynomialForHingeDifference.lean",
+      "source_sha256": "a0d063e14064633ec398a8f473e0d3d9ab1bbeacd79a07501cb62268ddb38854",
+      "receipt": "evidence/SeparatingPolynomialForHingeDifference-compile.json",
+      "receipt_sha256": "6fbde7c658138a4b6d79f514db0b82563624b007e2e1173e559238418e855ceb",
+      "olean_sha256": "08c27d23c7f5ae0810d6d6c469daf61106e1a62fef8f03c30bfd2427aebad36d",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "HingeMomentIntegralIdentity",
+      "main": true,
+      "source": "Proofs/HingeMomentIntegralIdentity.lean",
+      "source_sha256": "443433aff77ad5d34f73752dabe6315a9cfcb8d633ef605b313d980c3e044c83",
+      "receipt": "evidence/HingeMomentIntegralIdentity-compile.json",
+      "receipt_sha256": "ac87140d4f52f9b0e91cd911120fe2398fb0af15c116bf287cf1a743358980cc",
+      "olean_sha256": "28b6f77240fd0f9a6ccdbad98ba0f87dc69de0ea001d68f359720755016cf380",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "FrobeniusSingleCycleFormula",
+      "main": true,
+      "source": "Proofs/FrobeniusSingleCycleFormula.lean",
+      "source_sha256": "5907ee486efd8c0104b18683daef9391152a7151458c8ceabdbba18a846b0522",
+      "receipt": "evidence/FrobeniusSingleCycleFormula-compile.json",
+      "receipt_sha256": "dc84c16cfccf42a5b0a6b0d99d696d1786f5a6a7627f1351bbabf3b7c157ff6a",
+      "olean_sha256": "3c8eb750865094204d5534bbb7456f01e59293e1895a50f2c60786d2831b0b6e",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "FirstDifferingChargeEqualsFirstDifferingShiftedMoment",
+      "main": true,
+      "source": "Proofs/FirstDifferingChargeEqualsFirstDifferingShiftedMoment.lean",
+      "source_sha256": "ce86922bc13d137b1cc0ec05b74af0d6f7e39905f65345b5b0a7766e22343cee",
+      "receipt": "evidence/FirstDifferingChargeEqualsFirstDifferingShiftedMoment-compile.json",
+      "receipt_sha256": "68e4f2d802cc063b3796e180422b0d5270edb2351b27ea75a238e7a3267610e2",
+      "olean_sha256": "8d21c4d8f2e5a2e0ba4badf1ae8e9827e49188b54bac091fc12ee19a3c397308",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "KempChargeSeparationBound",
+      "main": true,
+      "source": "Proofs/KempChargeSeparationBound.lean",
+      "source_sha256": "9cebd129828ea08796f5d634a5f22c94bcaa9dfdabe9ee93b9576bc667ad4005",
+      "receipt": "evidence/KempChargeSeparationBound-compile.json",
+      "receipt_sha256": "fef100e4226b0954923600c227ee1bb1c07b01ae0913a57eb396c88bcb6f78f4",
+      "olean_sha256": "c759f34d740cc2110a8aa82ea27797cd5c40ef42e7a5c6c7874b4e7aacffff14",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "SharpChargeSeparationAtSizeSix",
+      "main": true,
+      "source": "Proofs/SharpChargeSeparationAtSizeSix.lean",
+      "source_sha256": "837007c39104832545a0ec095cc2ca5e6a65bbce7c95d89c3e001a4dd5321062",
+      "receipt": "evidence/SharpChargeSeparationAtSizeSix-compile.json",
+      "receipt_sha256": "82f158acd65de652e1dcab2365d1648fa3f5fe5404e8ee0856159575236a1bd8",
+      "olean_sha256": "60c7713045421fa0cec092c351270a59929637e9583aa08731cb84466327cc57",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "SharpChargeSeparationAtSizeEighty",
+      "main": true,
+      "source": "Proofs/SharpChargeSeparationAtSizeEighty.lean",
+      "source_sha256": "37561fd9f28b22257fa05c062b6a95efd280f4c12c964a18eca6e64616cf5899",
+      "receipt": "evidence/SharpChargeSeparationAtSizeEighty-compile.json",
+      "receipt_sha256": "5080d4ddbd2ba394f556f994bdb56770277d6b17e914e67aa68b3426c1b7e23e",
+      "olean_sha256": "80e2b3589bab8f55e0e62848103b752ddc4243d5370899a1c621d00fe23c8441",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "ExactArithmeticChecksThroughSizeThirtyFive",
+      "main": true,
+      "source": "Proofs/ExactArithmeticChecksThroughSizeThirtyFive.lean",
+      "source_sha256": "ec09c5afa865a53a22e1237ccd23f0882c0f724ad92e0e4e4691a1a7c7b0c62b",
+      "receipt": "evidence/ExactArithmeticChecksThroughSizeThirtyFive-compile.json",
+      "receipt_sha256": "376776415cefc620361058da011465e8b11a84bb019676169d2fe67b17a27894",
+      "olean_sha256": "888edab0a694287524c09f6faaf2ecc8532c88905a85da5551bde7f779353af4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "CorrectedThirdCycleClassSumNormalization",
+      "main": true,
+      "source": "Proofs/CorrectedThirdCycleClassSumNormalization.lean",
+      "source_sha256": "51ad6770c36ad959616a219e5865e95c77e7266fe58973b0b59d4d632768b2c5",
+      "receipt": "evidence/CorrectedThirdCycleClassSumNormalization-compile.json",
+      "receipt_sha256": "ea5168a5134fe49b6394f6d1c48c97b79866372e28e0cd2f3ab236a43b5917d7",
+      "olean_sha256": "87d1a314e1a05515a7ec21ec2e96d0c6b1e0490c122dabcef21da828d68533c1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "RealBinomialTheorem",
+      "main": false,
+      "source": "Proofs/RealBinomialTheorem.lean",
+      "source_sha256": "cc3990d22ca05d501e881864f57e955eb323b7cdd051d6fb13046f91c1df3e46",
+      "receipt": "evidence/RealBinomialTheorem-compile.json",
+      "receipt_sha256": "eccb512a0c9c7d0275426caace63834a6cbea7f60269664fca5ffb9dfb2ad7b3",
+      "olean_sha256": "9be5edc33bbc1b7465eaa79c5d66d295d4e766eff6e7c65fcc5d71bf9dd9e8b3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "UnitIntervalPowerIntegral",
+      "main": false,
+      "source": "Proofs/UnitIntervalPowerIntegral.lean",
+      "source_sha256": "b589dd5d85a26e29fc663b7951986620caf167d1013919cab6fa73e5485beac8",
+      "receipt": "evidence/UnitIntervalPowerIntegral-compile.json",
+      "receipt_sha256": "bd4cfa5c4f08a4a950a6306481c57db8f01ef067c06b2714582d2a4f3ea757f7",
+      "olean_sha256": "52b83d3f742b13ee5e562efc8c13b74f841c9573763589c3a20327ab6aed3309",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "ContinuousNonnegativeZeroIntegral",
+      "main": false,
+      "source": "Proofs/ContinuousNonnegativeZeroIntegral.lean",
+      "source_sha256": "ac5037ffa31d9b4b8bf839679d1f87b9e5107ceecb47b0015376b0bef1d254d4",
+      "receipt": "evidence/ContinuousNonnegativeZeroIntegral-compile.json",
+      "receipt_sha256": "15697e37100abd987a7bbb65e5bd1cf39ef17109a154b2a14ed7a83c3193fd60",
+      "olean_sha256": "583fd56cdcf5bea21ece68f17d9d943ff6bcfa4e7679859a215cb115efa319c0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "FiniteRankSchurBialternant",
+      "main": false,
+      "source": "Proofs/FiniteRankSchurBialternant.lean",
+      "source_sha256": "c084c43a231d0f9a2a9ddf2e927c72fd815152e9450a2273bd5af7144353a4ce",
+      "receipt": "evidence/FiniteRankSchurBialternant-compile.json",
+      "receipt_sha256": "0c2743951336b8e7478c7b2dad295b57f68404f5cba9a119eee88248e6c5552f",
+      "olean_sha256": "5640e6fe2293df625ba028450b95faa6d2a48b689621f8bcdaaa918ec9aecba6",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ]
+}

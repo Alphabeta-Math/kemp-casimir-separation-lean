@@ -1,0 +1,9 @@
+{
+  "timestamp_utc": "2026-12-03T11:19:09.131738+00:00",
+  "affected_file": "evidence/connection-request-ca49ff1b6de4fe448505a9b1ba3ec4406887cef8302e893e18c286f731683258.json",
+  "cause": "Root checkpoint index loop reused the file-path variable and wrote its index over one native admission receipt. This was metadata-only; no Lean source, compiled proof, compiler/axiom receipt, native state or final graph was changed.",
+  "restoration": "Exact original bytes from git ec67903:evidence/connection-request-ca49ff1b6de4fe448505a9b1ba3ec4406887cef8302e893e18c286f731683258.json",
+  "restored_sha256": "e0a2258798b6de9d9891c27ef61e81ddb8d8c0eb25c7738c662aa97b99c3b454",
+  "overwritten_snapshot": "evidence/research/bookkeeping-overwritten-index-snapshot.json",
+  "overwritten_sha256": "8455dfcf658cecdc5736ff9329a9a67f1415e31213a96bbbe72a82149b1a0471"
+}

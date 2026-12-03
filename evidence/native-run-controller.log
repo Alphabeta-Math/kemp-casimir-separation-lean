@@ -885,3 +885,6 @@ lean-workflow: 2026-12-03T11:11:20.186Z running proof-coordinator
 lean-workflow: 2026-12-03T11:11:50.187Z running proof-coordinator
 lean-workflow: 2026-12-03T11:12:20.187Z running proof-coordinator
 lean-workflow: 2026-12-03T11:12:50.189Z running proof-coordinator
+lean-workflow: 2026-12-03T11:13:20.190Z running proof-coordinator
+lean-workflow: 2026-12-03T11:13:21.031Z finish proof-coordinator
+All planned proofs compiled; closeout deferred until the related formalization finishes.
