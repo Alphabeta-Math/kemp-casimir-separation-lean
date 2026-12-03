@@ -1,0 +1,9 @@
+{
+  "id": "UnitIntervalPowerIntegral",
+  "reason": "Exact reviewed endpoint follows from continuous natural powers being integrable on compact intervals and installed Mathlib integral_pow, specialized to zero and one. The support check does not assign native proof credit.",
+  "proof": "by\n  intro m\n  refine \u27e8(continuous_id.pow m).integrableOn_Icc, ?_, ?_\u27e9\n  \u00b7 simpa using (integral_pow (a := (0 : Real)) (b := (1 : Real)) (n := m))\n  \u00b7 positivity",
+  "mathlibImports": [
+    "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+    "Mathlib.Tactic"
+  ]
+}

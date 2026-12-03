@@ -1,0 +1,9 @@
+{
+  "type": "∀ (m : Nat), MeasureTheory.IntegrableOn (fun (x : Real) => x ^ m) (Set.Icc (0 : Real) (1 : Real)) MeasureTheory.volume ∧ intervalIntegral (fun (x : Real) => x ^ m) (0 : Real) (1 : Real) MeasureTheory.volume = (1 : Real) / ((m + 1 : Nat) : Real) ∧ (0 : Real) < ((m + 1 : Nat) : Real)",
+  "value": null,
+  "source": "portal",
+  "sourceReason": "Alphabeta Math, item ex-polynomial-integrals-by-the-ftc, Example, first paragraph and display: https://alphabetamath.cc/item/ex-polynomial-integrals-by-the-ftc. Since item.article is null, this translates the exact supplied item.portal statement; the assertion is a theorem despite the portal's Example label. Direct portal access returned HTTP 403, so independent page verification was unavailable. The local copy of input.defectReport, paper/source-status-and-corrections.txt, was read completely; its corrections do not affect this endpoint. No owner amendment applies. Integrability is stated on the closed unit interval, the denominator is the canonical natural cast, and its positivity is retained. Mathlib's volume interval integral agrees with the classical integral for this continuous polynomial. The complete statement was checked with a proof through the required shared compilation slot using existing compiled Mathlib outputs.",
+  "artifacts": [
+    "/home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/agent-work/translator-93529ca2-2ce7-40b5-bd3b-f5234f23c623/Check.lean"
+  ]
+}

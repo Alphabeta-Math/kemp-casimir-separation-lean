@@ -1,0 +1,2 @@
+evidence/research/CheckedHingeConnection.lean:91:17: error(lean.unknownIdentifier): Unknown constant `List.signVariations`
+'checked_hinge_connection' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,15 @@
+OppositeSamplesMaximizerOrdering (d : ℕ) (a b : Fin d → ℝ) :
+  Antitone a →
+    Antitone b →
+      let A := fun j => {i | ↑i < ↑j}.sum a;
+      let B := fun j => {i | ↑i < ↑j}.sum b;
+      let F_a := fun x => ∑ i, max (a i - x) 0;
+      let F_b := fun x => ∑ i, max (b i - x) 0;
+      let H := fun x => F_a x - F_b x;
+      ∀ (t u : ℝ),
+        u < t →
+          ∀ (j k : Fin (d + 1)),
+            (0 < H t →
+                H u < 0 → A j - ↑↑j * t = F_a t → B k - ↑↑k * u = F_b u → 0 < A j - B j ∧ A k - B k < 0 ∧ j < k) ∧
+              (H t < 0 →
+                0 < H u → B j - ↑↑j * t = F_b t → A k - ↑↑k * u = F_a u → A j - B j < 0 ∧ 0 < A k - B k ∧ j < k)

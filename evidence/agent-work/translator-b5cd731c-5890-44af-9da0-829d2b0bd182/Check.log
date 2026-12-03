@@ -1,0 +1,9 @@
+def CorrectedThirdCycleClassSumNormalization : Prop :=
+∀ (n : ℕ) (lam : n.Partition),
+  3 ≤ n →
+    let S := TauCeti.spechtModuleℂ lam;
+    have cycleClass := {σ | σ.cycleType = {3}};
+    have T := ∑ σ ∈ cycleClass, S.ρ σ;
+    have t := (LinearMap.trace ℂ ↑S.V) T / ↑(Module.finrank ℂ ↑S.V);
+    t = ∑ c ∈ (YoungDiagram.ofPartition lam).cells, (↑c.2 - ↑c.1) ^ 2 - ↑(n.choose 2)
+'CorrectedThirdCycleClassSumNormalization' depends on axioms: [propext, Classical.choice, Quot.sound]

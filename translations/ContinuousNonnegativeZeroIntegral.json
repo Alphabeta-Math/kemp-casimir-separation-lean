@@ -1,0 +1,10 @@
+{
+  "type": "∀ (a b : Real) (f : Real → Real),\n      a < b →\n      ContinuousOn f (Set.Icc a b) →\n      (∀ x : Real, x ∈ Set.Icc a b → (0 : Real) ≤ f x) →\n      intervalIntegral f a b MeasureTheory.volume = (0 : Real) →\n      ∀ x : Real, x ∈ Set.Icc a b → f x = (0 : Real)",
+  "value": null,
+  "source": "portal",
+  "sourceReason": "Alphabeta Math, item thm-nonnegative-continuous-with-zero-integral-vanishes, Statement, first paragraph and displays (https://alphabetamath.cc/item/thm-nonnegative-continuous-with-zero-integral-vanishes). Selected because item.article is null; this translates the exact supplied item.portal statement. Every hypothesis and the closed-interval conclusion, including endpoints, is retained. The interval-domain function is represented by a real function with assumptions only on Set.Icc a b; its values outside that interval are unrestricted and immaterial. intervalIntegral uses Lebesgue volume and agrees with the classical integral here by continuity on the compact interval. Checked the local copy of input.defectReport, paper/source-status-and-corrections.txt: its character-normalization, cycle-index terminology and transcription corrections do not affect this endpoint. input.request makes no material owner amendment to this analytic statement. Reading limit: portal wording is the supplied exact statement, without a fresh live-portal retrieval; related TeX section 3 and the retained English audit were consulted only as context, without a fresh full-PDF review. The exact type and a minimal proof under the internal ID ContinuousNonnegativeZeroIntegral passed the specified shared-slot compiler using existing Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic outputs; axioms were only propext, Classical.choice and Quot.sound.",
+  "artifacts": [
+    "/home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/agent-work/translator-1976a4d9-13ab-48c3-94d8-e2a93a12bfe5/CheckTranslation.lean",
+    "/home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/agent-work/translator-1976a4d9-13ab-48c3-94d8-e2a93a12bfe5/proposal.json"
+  ]
+}

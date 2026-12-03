@@ -107,6 +107,96 @@
         "Quot.sound"
       ],
       "native_workflow_proof_credit": false
+    },
+    {
+      "claim": "Exact reviewed unit-interval power integral endpoint",
+      "source": "evidence/research/CheckedUnitIntegralConnection.lean",
+      "source_sha256": "ac533821fdd087d9d4c9fc583423f74de1549a7b9838599a6348bc19f75e32e3",
+      "log": "evidence/research/CheckedUnitIntegralConnection.log",
+      "log_sha256": "1b377e2049ca95ad2f8f91a63d1f43b45c0115e49e365c678b22c904e071e92b",
+      "command": "lake env lean -j1 evidence/research/CheckedUnitIntegralConnection.lean",
+      "exit_code": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "native_workflow_proof_credit": false
+    },
+    {
+      "claim": "Exact reviewed continuous nonnegative zero-integral endpoint; reuses native translator proof",
+      "source": "evidence/research/CheckedZeroIntegralConnection.lean",
+      "source_sha256": "18483ed24bf5f5369bbcf94f96e57aae21f61a050e96f144f902a08abcbcb669",
+      "log": "evidence/research/CheckedZeroIntegralConnection.log",
+      "log_sha256": "d17a767f50de175271167215914666b422db032d7c2bd3c5c32f8c9b953b5747",
+      "command": "lake env lean -j1 evidence/research/CheckedZeroIntegralConnection.lean",
+      "exit_code": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "native_workflow_proof_credit": false
+    },
+    {
+      "claim": "Exact reviewed opposite-sample maximizing-index comparison for both orientations",
+      "source": "evidence/research/CheckedOppositeConnection.lean",
+      "source_sha256": "919aa550c2ec583c89e5f6d6dfd5fd67d057bff047310510d0e99ba183bd0f41",
+      "log": "evidence/research/CheckedOppositeConnection.log",
+      "log_sha256": "99d382d73143acb4a79620e54c399fcb438049c84c3e54fbcffcc21786d9e887",
+      "command": "lake env lean -j1 evidence/research/CheckedOppositeConnection.lean",
+      "exit_code": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "native_workflow_proof_credit": false
+    },
+    {
+      "claim": "Exact reviewed scalar and finite-sum hinge moment integral endpoint",
+      "source": "evidence/research/CheckedHingeConnection.lean",
+      "source_sha256": "118c684613fb8180803bc8b83d03f8515244d8424c5f0b461a885390079c3f16",
+      "log": "evidence/research/CheckedHingeConnection.log",
+      "log_sha256": "fa13a18c12fa7f4899e7fc71cab29d2d506602778476eec439f003d69bb4fb13",
+      "command": "lake env lean -j1 evidence/research/CheckedHingeConnection.lean",
+      "exit_code": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "native_workflow_proof_credit": false
+    },
+    {
+      "claim": "Alternating-sample to prefix-sublist sign-variation bound, zero removal and reversal",
+      "source": "evidence/research/CheckedVariationKernel.lean",
+      "source_sha256": "961f56de4a37ebc3240a0030c059ba798c9aec6444b6001380230cd7fb6c60f7",
+      "log": "evidence/research/CheckedVariationKernel.log",
+      "log_sha256": "5745cb2a9cdede160f1e8ba71a893b244c4989945688beabc301245f15a3ca26",
+      "command": "lake env lean -j1 evidence/research/CheckedVariationKernel.lean",
+      "exit_code": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "native_workflow_proof_credit": false
+    },
+    {
+      "claim": "Full exact reviewed VariationContraction endpoint, replicating English Proposition1",
+      "source": "evidence/research/CheckedVariationConnection.lean",
+      "source_sha256": "162fab83a1054c5fc62000d72ffa48b841e3afaceafd88901774b4ded1095af5",
+      "log": "evidence/research/CheckedVariationConnection.log",
+      "log_sha256": "b86cc19ed7d0f80421935c152dc64cc6a0d27be11bc970bfa6e166b7986c824b",
+      "command": "lake env lean -j1 evidence/research/CheckedVariationConnection.lean",
+      "exit_code": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "native_workflow_proof_credit": false
     }
   ]
 }

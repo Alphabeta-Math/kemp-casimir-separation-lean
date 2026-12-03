@@ -1,0 +1,158 @@
+evidence/research/CheckedVariationConnection.lean:354:21: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+evidence/research/CheckedVariationConnection.lean:354:32: error(lean.unknownIdentifier): Unknown constant `SignType.sign_pos`
+evidence/research/CheckedVariationConnection.lean:354:54: error(lean.unknownIdentifier): Unknown constant `SignType.sign_pos`
+evidence/research/CheckedVariationConnection.lean:354:6: error: Tactic `assumption` failed
+
+case pos
+d : ℕ
+a b : Fin d → ℝ
+ha : Antitone a
+hb : Antitone b
+A : Fin (d + 1) → ℝ := fun j => {i | ↑i < ↑j}.sum a
+B : Fin (d + 1) → ℝ := fun j => {i | ↑i < ↑j}.sum b
+H : ℝ → ℝ := fun t => ∑ i, max (a i - t) 0 - ∑ i, max (b i - t) 0
+s : ℕ := (List.ofFn fun j => A j - B j).signVariations
+samples : List ℝ
+hs : List.Pairwise (fun x y => x < y) samples
+Fa : ℝ → ℝ := fun t => ∑ i, max (a i - t) 0
+Fb : ℝ → ℝ := fun t => ∑ i, max (b i - t) 0
+hexA : ∀ (t : ℝ), ∃ j, A j - ↑↑j * t = Fa t
+hexB : ∀ (t : ℝ), ∃ j, B j - ↑↑j * t = Fb t
+JA : ℝ → Fin (d + 1) := fun t => Classical.choose ⋯
+JB : ℝ → Fin (d + 1) := fun t => Classical.choose ⋯
+hJA : ∀ (t : ℝ), A (JA t) - ↑↑(JA t) * t = Fa t
+hJB : ∀ (t : ℝ), B (JB t) - ↑↑(JB t) * t = Fb t
+J : ℝ → Fin (d + 1) := fun t => if 0 < H t then JA t else JB t
+hboundA : ∀ (r : Fin (d + 1)) (t : ℝ), A r - ↑↑r * t ≤ Fa t
+hboundB : ∀ (r : Fin (d + 1)) (t : ℝ), B r - ↑↑r * t ≤ Fb t
+t : ℝ
+ht : H t ≠ 0
+hp : 0 < H t
+harg : A (JA t) - ↑↑(JA t) * t = Fa t
+hbnd : B (JA t) - ↑↑(JA t) * t ≤ Fb t
+hd : 0 < A (JA t) - B (JA t)
+⊢ sign (A (JA t) - B (JA t)) = sign (H t)
+evidence/research/CheckedVariationConnection.lean:361:21: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+evidence/research/CheckedVariationConnection.lean:361:32: error(lean.unknownIdentifier): Unknown constant `SignType.sign_neg`
+evidence/research/CheckedVariationConnection.lean:361:54: error(lean.unknownIdentifier): Unknown constant `SignType.sign_neg`
+evidence/research/CheckedVariationConnection.lean:361:6: error: Tactic `assumption` failed
+
+case neg
+d : ℕ
+a b : Fin d → ℝ
+ha : Antitone a
+hb : Antitone b
+A : Fin (d + 1) → ℝ := fun j => {i | ↑i < ↑j}.sum a
+B : Fin (d + 1) → ℝ := fun j => {i | ↑i < ↑j}.sum b
+H : ℝ → ℝ := fun t => ∑ i, max (a i - t) 0 - ∑ i, max (b i - t) 0
+s : ℕ := (List.ofFn fun j => A j - B j).signVariations
+samples : List ℝ
+hs : List.Pairwise (fun x y => x < y) samples
+Fa : ℝ → ℝ := fun t => ∑ i, max (a i - t) 0
+Fb : ℝ → ℝ := fun t => ∑ i, max (b i - t) 0
+hexA : ∀ (t : ℝ), ∃ j, A j - ↑↑j * t = Fa t
+hexB : ∀ (t : ℝ), ∃ j, B j - ↑↑j * t = Fb t
+JA : ℝ → Fin (d + 1) := fun t => Classical.choose ⋯
+JB : ℝ → Fin (d + 1) := fun t => Classical.choose ⋯
+hJA : ∀ (t : ℝ), A (JA t) - ↑↑(JA t) * t = Fa t
+hJB : ∀ (t : ℝ), B (JB t) - ↑↑(JB t) * t = Fb t
+J : ℝ → Fin (d + 1) := fun t => if 0 < H t then JA t else JB t
+hboundA : ∀ (r : Fin (d + 1)) (t : ℝ), A r - ↑↑r * t ≤ Fa t
+hboundB : ∀ (r : Fin (d + 1)) (t : ℝ), B r - ↑↑r * t ≤ Fb t
+t : ℝ
+ht : H t ≠ 0
+hp : ¬0 < H t
+hn : H t < 0
+harg : B (JB t) - ↑↑(JB t) * t = Fb t
+hbnd : A (JB t) - ↑↑(JB t) * t ≤ Fa t
+hd : A (JB t) - B (JB t) < 0
+⊢ sign (A (JB t) - B (JB t)) = sign (H t)
+evidence/research/CheckedVariationConnection.lean:367:38: error(lean.unknownIdentifier): Unknown constant `SignType.sign_pos`
+evidence/research/CheckedVariationConnection.lean:367:31: error: unsolved goals
+d : ℕ
+a b : Fin d → ℝ
+ha : Antitone a
+hb : Antitone b
+A : Fin (d + 1) → ℝ := fun j => {i | ↑i < ↑j}.sum a
+B : Fin (d + 1) → ℝ := fun j => {i | ↑i < ↑j}.sum b
+H : ℝ → ℝ := fun t => ∑ i, max (a i - t) 0 - ∑ i, max (b i - t) 0
+s : ℕ := (List.ofFn fun j => A j - B j).signVariations
+samples : List ℝ
+hs : List.Pairwise (fun x y => x < y) samples
+Fa : ℝ → ℝ := fun t => ∑ i, max (a i - t) 0
+Fb : ℝ → ℝ := fun t => ∑ i, max (b i - t) 0
+hexA : ∀ (t : ℝ), ∃ j, A j - ↑↑j * t = Fa t
+hexB : ∀ (t : ℝ), ∃ j, B j - ↑↑j * t = Fb t
+JA : ℝ → Fin (d + 1) := fun t => Classical.choose ⋯
+JB : ℝ → Fin (d + 1) := fun t => Classical.choose ⋯
+hJA : ∀ (t : ℝ), A (JA t) - ↑↑(JA t) * t = Fa t
+hJB : ∀ (t : ℝ), B (JB t) - ↑↑(JB t) * t = Fb t
+J : ℝ → Fin (d + 1) := fun t => if 0 < H t then JA t else JB t
+hboundA : ∀ (r : Fin (d + 1)) (t : ℝ), A r - ↑↑r * t ≤ Fa t
+hboundB : ∀ (r : Fin (d + 1)) (t : ℝ), B r - ↑↑r * t ≤ Fb t
+hmatch : ∀ (t : ℝ), H t ≠ 0 → sign (A (J t) - B (J t)) = sign (H t)
+t u : ℝ
+hut : u < t
+ht : H t ≠ 0
+hu : H u ≠ 0
+hne : sign (H t) ≠ sign (H u)
+htp : 0 < H t
+hup : 0 < H u
+⊢ sign (H t) = sign (H u)
+evidence/research/CheckedVariationConnection.lean:371:23: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+evidence/research/CheckedVariationConnection.lean:371:35: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+evidence/research/CheckedVariationConnection.lean:376:23: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+evidence/research/CheckedVariationConnection.lean:376:35: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+evidence/research/CheckedVariationConnection.lean:378:38: error(lean.unknownIdentifier): Unknown constant `SignType.sign_neg`
+evidence/research/CheckedVariationConnection.lean:378:31: error: unsolved goals
+d : ℕ
+a b : Fin d → ℝ
+ha : Antitone a
+hb : Antitone b
+A : Fin (d + 1) → ℝ := fun j => {i | ↑i < ↑j}.sum a
+B : Fin (d + 1) → ℝ := fun j => {i | ↑i < ↑j}.sum b
+H : ℝ → ℝ := fun t => ∑ i, max (a i - t) 0 - ∑ i, max (b i - t) 0
+s : ℕ := (List.ofFn fun j => A j - B j).signVariations
+samples : List ℝ
+hs : List.Pairwise (fun x y => x < y) samples
+Fa : ℝ → ℝ := fun t => ∑ i, max (a i - t) 0
+Fb : ℝ → ℝ := fun t => ∑ i, max (b i - t) 0
+hexA : ∀ (t : ℝ), ∃ j, A j - ↑↑j * t = Fa t
+hexB : ∀ (t : ℝ), ∃ j, B j - ↑↑j * t = Fb t
+JA : ℝ → Fin (d + 1) := fun t => Classical.choose ⋯
+JB : ℝ → Fin (d + 1) := fun t => Classical.choose ⋯
+hJA : ∀ (t : ℝ), A (JA t) - ↑↑(JA t) * t = Fa t
+hJB : ∀ (t : ℝ), B (JB t) - ↑↑(JB t) * t = Fb t
+J : ℝ → Fin (d + 1) := fun t => if 0 < H t then JA t else JB t
+hboundA : ∀ (r : Fin (d + 1)) (t : ℝ), A r - ↑↑r * t ≤ Fa t
+hboundB : ∀ (r : Fin (d + 1)) (t : ℝ), B r - ↑↑r * t ≤ Fb t
+hmatch : ∀ (t : ℝ), H t ≠ 0 → sign (A (J t) - B (J t)) = sign (H t)
+t u : ℝ
+hut : u < t
+ht : H t ≠ 0
+hu : H u ≠ 0
+hne : sign (H t) ≠ sign (H u)
+htp : ¬0 < H t
+htn : H t < 0
+hup : ¬0 < H u
+hun : H u < 0
+⊢ sign (H t) = sign (H u)
+'checked_variation_connection' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

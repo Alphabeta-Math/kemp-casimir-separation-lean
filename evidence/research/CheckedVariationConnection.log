@@ -1,0 +1,13 @@
+evidence/research/CheckedVariationConnection.lean:354:6: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp only [J, ite_eq_left hp, sign_pos hd, sign_pos hp]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+evidence/research/CheckedVariationConnection.lean:361:6: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp only [J, ite_eq_right hp, sign_neg hd, sign_neg hn]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'checked_variation_connection' depends on axioms: [propext, Classical.choice, Quot.sound]
