@@ -10,8 +10,8 @@
   "state_sha256": "1d2925219f7c7a69a0e3807ef02e819f55bd556f305427f7e87ebee3f46a32a9",
   "lean": "leanprover/lean4:v4.36.0-rc2",
   "mathlib": "048fffa1dbcd080d3058fab41d8c188168595c22",
-  "english_pdf_sha256": "0f6338be1b53e88cc952d19b61a71d51a9ef402fc3b400d708978c197a095f17",
-  "english_tex_sha256": "78e1e4e679ea8fd8138c938050a91cbfc311ed9e8f78cededcce7ccbc858e980",
+  "english_pdf_sha256": "b10a37fad649d7a177ef1be4831e7a348d8e0a8e3a56ab70221bdbaa9389ab74",
+  "english_tex_sha256": "fa1cc028e69e4831a3e14d42522acd20e773e0180f796cd970107ef950f631cb",
   "source_status_and_corrections": "paper/source-status-and-corrections.txt",
   "records": [
     {
@@ -261,5 +261,14 @@
     "mathematical_bodies_changed": false,
     "lean_sources_changed": false,
     "native_proof_and_artifact_records": "Unchanged; the English file hashes below identify the current editorial revision."
+  },
+  "english_citation_revision": {
+    "recorded_at_utc": "2026-12-03T12:45:58.148707+00:00",
+    "receipt": "publication/ai-usage-disclaimer/citation-revision.json",
+    "previous_english_pdf_sha256": "0f6338be1b53e88cc952d19b61a71d51a9ef402fc3b400d708978c197a095f17",
+    "previous_english_tex_sha256": "78e1e4e679ea8fd8138c938050a91cbfc311ed9e8f78cededcce7ccbc858e980",
+    "change": "Add disclaimer citation, replace aiXiv reference with owner GitHub repository, remove Scope and provenance paragraph.",
+    "mathematical_statements_and_proofs_changed": false,
+    "lean_sources_changed": false
   }
 }

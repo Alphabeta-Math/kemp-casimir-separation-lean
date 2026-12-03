@@ -6,7 +6,7 @@ Step 2 coverage/planning and Step 3 independent endpoint reviews are complete. S
 
 The four named English results are registered: variation contraction; real-list moment separation; first differing charge equals first differing shifted moment; and Kemp's charge-separation bound. The character theorem uses actual complex Specht class-sum traces, with a proved Frobenius formula. It assumes no abstract character–moment bridge.
 
-English paper: paper/kemp-casimir-separation.pdf. The current editorial revision adds the requested AI usage disclaimer and ticked verification label, with the mathematical body unchanged. publication/ai-usage-disclaimer/revision.json maps the revised PDF/TeX hashes to the reviewed snapshot. Earlier source-freeze and English-audit hashes remain historical records.
+English paper: paper/kemp-casimir-separation.pdf. The current editorial revision adds the requested AI usage disclaimer and ticked verification label, with the mathematical body unchanged. publication/ai-usage-disclaimer/citation-revision.json maps the revised PDF/TeX hashes to the reviewed snapshot. Earlier source-freeze and English-audit hashes remain historical records.
 Machine-readable current proof, artifact and receipt hashes: verification-summary.json.
 Native dependency audit: proof-graph.json. External pins and actual uses: EXTERNAL_PROOFS.md.
 

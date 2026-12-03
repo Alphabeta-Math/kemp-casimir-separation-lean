@@ -2,7 +2,7 @@
 
 ## AI usage disclaimer
 
-All proof ideas are generated with the assistance of Codex and GPT-6.1 Sol, using theories developed in Bimodule String Diagrams and the Generalized Mackey Decomposition.
+All proof ideas are generated with the assistance of Codex and GPT-6.1 Sol, using theories developed in [Bimodule String Diagrams and the Generalized Mackey Decomposition](https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean).
 
 **✓ Lean verified**: native Steps 2–4; all 17 endpoints; Step 5 remains deferred.
 
@@ -74,4 +74,4 @@ Run `lake update`, `lake exe cache get`, then `lake build`. The workflow additio
 
 ## English disclosure revision
 
-The [editorial revision receipt](publication/ai-usage-disclaimer/revision.json) records the current PDF and source hashes. The mathematical body and all tracked Lean sources are unchanged. Earlier freeze and publication receipts identify their historical snapshots.
+The [editorial revision receipt](publication/ai-usage-disclaimer/citation-revision.json) records the current PDF and source hashes. The mathematical body and all tracked Lean sources are unchanged. Earlier freeze and publication receipts identify their historical snapshots.
