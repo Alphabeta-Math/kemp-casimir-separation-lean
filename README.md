@@ -1,6 +1,8 @@
 # Cumulative-row sign changes and half-BPS charge separation
 
-Private research draft of an argument for Kemp’s Conjecture 1 on half-BPS charge separation. The English proof is in [paper/kemp-casimir-separation.pdf](paper/kemp-casimir-separation.pdf), with [editable TeX](paper/kemp-casimir-separation.tex). Independent proof, exact counterexample searches, source corrections, and Lean-supplier checks are retained in [evidence/research](evidence/research).
+AI-assisted research draft of an argument for Kemp’s Conjecture 1 on half-BPS charge separation. The English proof is in [paper/kemp-casimir-separation.pdf](paper/kemp-casimir-separation.pdf), with [editable TeX](paper/kemp-casimir-separation.tex). Independent proof, exact counterexample searches, source corrections, and Lean-supplier checks are retained in [evidence/research](evidence/research).
+
+The public article, English PDF, TeX, and selected Lean sources and verification records are available at [getcurious.cc](https://getcurious.cc/articles/math-kemp-casimir-separation). The GitHub research repository remains private. See the [publication receipt](evidence/getcurious-publication.json) for the deployed site commit and live-file hashes. The original frozen PDF retains its drafting-era status wording.
 
 The requested native Lean workflow Steps 2–4 are complete: all 17 endpoints compiled and passed the axiom audit, and the continuing coordinator verified their compiled dependency links. `deferCloseout` deliberately stops before Step 5; the full-workflow `state.complete` flag therefore remains false.
 

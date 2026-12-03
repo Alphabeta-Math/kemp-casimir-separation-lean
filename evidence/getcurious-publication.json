@@ -1,0 +1,78 @@
+{
+  "verified_at_utc": "2026-12-03T11:33:12.255993+00:00",
+  "site_repository": "https://github.com/Alphabeta-Math/getcurious",
+  "site_commit": "bdd172ea2686da02114b2d06bd254edc6e82bee6",
+  "research_source_snapshot": "c74d21425c33690f7a900acac3f294405b06a44e",
+  "cloudflare_check": {
+    "id": 144220353709,
+    "name": "Cloudflare Pages",
+    "status": "completed",
+    "conclusion": "success",
+    "details_url": "https://dash.cloudflare.com/?to=/614c120e77bc4a7e375a309430847d83/pages/view/getcurious/fd46eeed-1d63-47a1-8b88-bd48433107ce",
+    "completed_at": "2026-12-03T11:32:42Z"
+  },
+  "live_files": [
+    {
+      "url": "https://getcurious.cc/articles/math-kemp-casimir-separation",
+      "bytes": 11523,
+      "sha256": "e9795ec4ef89c9b07abfec28228a3b7478534fc1c7a32084167789f61bd11761",
+      "matches_published_local_file": true
+    },
+    {
+      "url": "https://getcurious.cc/downloads/kemp-casimir-separation.pdf",
+      "bytes": 227149,
+      "sha256": "a202a0587c5d048dd6884b55b2e09ba23f96d7db33df6a2ee40854c3b34e362b",
+      "matches_published_local_file": true
+    },
+    {
+      "url": "https://getcurious.cc/downloads/source/kemp-casimir-separation.tex",
+      "bytes": 15986,
+      "sha256": "e19304a079a0f9516722b477cb8dbd4748321a92dc191760424151989d526692",
+      "matches_published_local_file": true
+    },
+    {
+      "url": "https://getcurious.cc/downloads/kemp-casimir-separation-lean.tar.gz",
+      "bytes": 240456,
+      "sha256": "5115c6e3fac60625e131edcaf96dae21162b36c20bf405877e616ac49ac67f17",
+      "matches_published_local_file": true
+    },
+    {
+      "url": "https://getcurious.cc/downloads/kemp-casimir-separation-verification.txt",
+      "bytes": 2905,
+      "sha256": "80f7c3a68886202229b352ac3c923d2b4af67d0b4f21b012ae956153bd4c8f07",
+      "matches_published_local_file": true
+    },
+    {
+      "url": "https://getcurious.cc/downloads/kemp-casimir-separation-verification.json",
+      "bytes": 10706,
+      "sha256": "dda8f5646756899fd3ea106b902d456eed23e24fb0c3d6271fb5f96759f0076b",
+      "matches_published_local_file": true
+    },
+    {
+      "url": "https://getcurious.cc/downloads/kemp-casimir-separation-source-status.txt",
+      "bytes": 3179,
+      "sha256": "db299e819c804a029e7c01e2d3d55b016af0c5279340aeb8dd39e4eaba6d85ed",
+      "matches_published_local_file": true
+    },
+    {
+      "url": "https://getcurious.cc/data/articles.json",
+      "bytes": 25909,
+      "sha256": "32a234efe7c76d02ce3dd9d92bec24eae65970e0a770ade9db75d02db8ac4a02",
+      "matches_published_local_file": true
+    },
+    {
+      "url": "https://getcurious.cc/sitemap.xml",
+      "bytes": 12363,
+      "sha256": "4d976deef41b6f9bab1378a1ca0e7b2f0a10e2fbd065e3f47deb8c5c6d64b57f",
+      "matches_published_local_file": true
+    },
+    {
+      "url": "https://getcurious.cc/feed.xml",
+      "bytes": 32251,
+      "sha256": "8b07ab893adfc0f487f496e9e173906342a5c9acfd0130ad0b3c01883189c4f5",
+      "matches_published_local_file": true
+    }
+  ],
+  "research_repository_visibility": "private; unchanged",
+  "scope": "Public AI-assisted research draft, English PDF/TeX, selected Lean sources and verification records; native Steps 2\u20134 complete and Step 5 deferred."
+}
