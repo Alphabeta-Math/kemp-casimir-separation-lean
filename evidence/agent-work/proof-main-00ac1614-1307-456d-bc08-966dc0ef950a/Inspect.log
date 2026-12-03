@@ -1,0 +1,39 @@
+FrobeniusSingleCycleFormula (n : ℕ) (lam : n.Partition) (d : ℕ) :
+  (YoungDiagram.ofPartition lam).colLen 0 ≤ d →
+    ∀ (k : ℕ),
+      2 ≤ k →
+        k ≤ n →
+          let S := TauCeti.spechtModuleℂ lam;
+          have cycleClass := {σ | σ.cycleType = {k}};
+          have T := ∑ σ ∈ cycleClass, S.ρ σ;
+          have t := (LinearMap.trace ℂ ↑S.V) T / ↑(Module.finrank ℂ ↑S.V);
+          have a := fun i => ↑((YoungDiagram.ofPartition lam).rowLen ↑i) - ↑(↑i + 1);
+          have z := (HahnSeries.single (-1)) 1;
+          have F := fun x => ∏ i, (x - HahnSeries.C (a i)) / (x + HahnSeries.C ↑(↑i + 1));
+          t = -(1 / ↑k ^ 2) * ((∏ h ∈ Finset.range k, (z - HahnSeries.C ↑h)) * F (z - HahnSeries.C ↑k) / F z).coeff 1
+PowerSeries.coeff_mul.{u_1} {R : Type u_1} [Semiring R] (n : ℕ) (φ ψ : PowerSeries R) :
+  (PowerSeries.coeff n) (φ * ψ) =
+    ∑ p ∈ Finset.HasAntidiagonal.antidiagonal n, (PowerSeries.coeff p.1) φ * (PowerSeries.coeff p.2) ψ
+PowerSeries.coeff_zero_eq_constantCoeff.{u_1} {R : Type u_1} [Semiring R] :
+  ⇑(PowerSeries.coeff 0) = ⇑PowerSeries.constantCoeff
+PowerSeries.coeff_one.{u_1} {R : Type u_1} [Semiring R] (n : ℕ) : (PowerSeries.coeff n) 1 = if n = 0 then 1 else 0
+Inspect.lean:9:7: error(lean.unknownIdentifier): Unknown constant `PowerSeries.coeff_sub`
+PowerSeries.constantCoeff_one.{u_1} {R : Type u_1} [Semiring R] : PowerSeries.constantCoeff 1 = 1
+Finset.sum_mul.{u_1, u_4} {ι : Type u_1} {R : Type u_4} [NonUnitalNonAssocSemiring R] (s : Finset ι) (f : ι → R)
+  (a : R) : (∑ i ∈ s, f i) * a = ∑ i ∈ s, f i * a
+Finset.mul_sum.{u_1, u_4} {ι : Type u_1} {R : Type u_4} [NonUnitalNonAssocSemiring R] (s : Finset ι) (f : ι → R)
+  (a : R) : a * ∑ i ∈ s, f i = ∑ i ∈ s, a * f i
+Finset.sum_sub_distrib.{u_1, u_5} {ι : Type u_1} {G : Type u_5} {s : Finset ι} [SubtractionCommMonoid G] (f g : ι → G) :
+  ∑ x ∈ s, (f x - g x) = ∑ x ∈ s, f x - ∑ x ∈ s, g x
+Finset.sum_comm.{u_3, u_4, u_5} {α : Type u_3} {β : Type u_4} {γ : Type u_5} [AddCommMonoid β] {s : Finset γ}
+  {t : Finset α} {f : γ → α → β} : ∑ x ∈ s, ∑ y ∈ t, f x y = ∑ y ∈ t, ∑ x ∈ s, f x y
+Finset.sum_range_succ.{u_4} {M : Type u_4} [AddCommMonoid M] (f : ℕ → M) (n : ℕ) :
+  ∑ x ∈ Finset.range (n + 1), f x = ∑ x ∈ Finset.range n, f x + f n
+Nat.choose_succ_self_right (n : ℕ) : (n + 1).choose n = n + 1
+Nat.choose_succ_self (n : ℕ) : n.choose n.succ = 0
+Nat.choose_self (n : ℕ) : n.choose n = 1
+Finset.mem_antidiagonal.{u_1} {α : Type u_1} [AddCommMonoid α] [PartialOrder α] [IsOrderedCancelAddMonoid α]
+  {s t : Set α} {hs : s.IsPWO} {ht : t.IsPWO} {a : α} {x : α × α} :
+  x ∈ Finset.antidiagonal hs ht a ↔ x.1 ∈ s ∧ x.2 ∈ t ∧ x.1 + x.2 = a
+Nat.add_left_cancel {n m k : ℕ} : n + m = n + k → m = k
+'FrobeniusSingleCycleFormula' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,18 @@
+FirstCoefficient.lean:255:0: warning: automatically included section variable(s) unused in theorem `KempMomentBridge.logDerivative_prefix_eq`:
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FirstCoefficient.lean:265:0: warning: automatically included section variable(s) unused in theorem `KempMomentBridge.logDerivative_first_difference`:
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'KempMomentBridge.logDerivative_prefix_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempMomentBridge.logDerivative_first_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempMomentBridge.normalizedRatio_coeff_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempMomentBridge.fallingFactor_coeff_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempMomentBridge.fallingFactor_lower_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempMomentBridge.fallingFactor_first_index' depends on axioms: [propext, Classical.choice, Quot.sound]

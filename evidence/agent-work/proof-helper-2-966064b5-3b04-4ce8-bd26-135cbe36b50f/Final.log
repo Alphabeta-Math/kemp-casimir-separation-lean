@@ -1,0 +1,73 @@
+'KempMomentBridge.logDerivative_prefix_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempMomentBridge.logDerivative_first_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempMomentBridge.normalizedRatio_coeff_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempMomentBridge.fallingFactor_coeff_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempMomentBridge.fallingFactor_lower_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempMomentBridge.fallingFactor_first_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+KempMomentBridge.normalizedRatio_coeff_comparison : ∀ (a b : Fin ?m.2 → ℚ) (c : ℚ) (m : ℕ),
+  (∀ r < m, KempMomentBridge.moment a r = KempMomentBridge.moment b r) →
+    PowerSeries.derivative (KempMomentBridge.normalizedRatio a c) =
+        KempMomentBridge.normalizedRatio a c *
+          (KempMomentBridge.rowLogDerivative a c + KempMomentBridge.paddingLogDerivative ?m.2 c) →
+      PowerSeries.derivative (KempMomentBridge.normalizedRatio b c) =
+          KempMomentBridge.normalizedRatio b c *
+            (KempMomentBridge.rowLogDerivative b c + KempMomentBridge.paddingLogDerivative ?m.2 c) →
+        (∀ j ≤ m,
+            (PowerSeries.coeff j) (KempMomentBridge.normalizedRatio a c - KempMomentBridge.normalizedRatio b c) = 0) ∧
+          (PowerSeries.coeff (m + 1)) (KempMomentBridge.normalizedRatio a c - KempMomentBridge.normalizedRatio b c) =
+            -c * (KempMomentBridge.moment a m - KempMomentBridge.moment b m)
+KempMomentBridge.normalizedRatio_coeff_comparison : ∀ (a b : Fin ?m.2 → ℂ) (c : ℂ) (m : ℕ),
+  (∀ r < m, KempMomentBridge.moment a r = KempMomentBridge.moment b r) →
+    PowerSeries.derivative (KempMomentBridge.normalizedRatio a c) =
+        KempMomentBridge.normalizedRatio a c *
+          (KempMomentBridge.rowLogDerivative a c + KempMomentBridge.paddingLogDerivative ?m.2 c) →
+      PowerSeries.derivative (KempMomentBridge.normalizedRatio b c) =
+          KempMomentBridge.normalizedRatio b c *
+            (KempMomentBridge.rowLogDerivative b c + KempMomentBridge.paddingLogDerivative ?m.2 c) →
+        (∀ j ≤ m,
+            (PowerSeries.coeff j) (KempMomentBridge.normalizedRatio a c - KempMomentBridge.normalizedRatio b c) = 0) ∧
+          (PowerSeries.coeff (m + 1)) (KempMomentBridge.normalizedRatio a c - KempMomentBridge.normalizedRatio b c) =
+            -c * (KempMomentBridge.moment a m - KempMomentBridge.moment b m)
+KempMomentBridge.fallingFactor_lower_index : ∀ (a b : Fin ?m.2 → ℚ) (k m : ℕ),
+  2 ≤ k →
+    k < m →
+      (∀ r < m, KempMomentBridge.moment a r = KempMomentBridge.moment b r) →
+        PowerSeries.derivative (KempMomentBridge.normalizedRatio a ↑k) =
+            KempMomentBridge.normalizedRatio a ↑k *
+              (KempMomentBridge.rowLogDerivative a ↑k + KempMomentBridge.paddingLogDerivative ?m.2 ↑k) →
+          PowerSeries.derivative (KempMomentBridge.normalizedRatio b ↑k) =
+              KempMomentBridge.normalizedRatio b ↑k *
+                (KempMomentBridge.rowLogDerivative b ↑k + KempMomentBridge.paddingLogDerivative ?m.2 ↑k) →
+            (PowerSeries.coeff (k + 1))
+                (KempMomentBridge.fallingFactorSeries k *
+                  (KempMomentBridge.normalizedRatio a ↑k - KempMomentBridge.normalizedRatio b ↑k)) =
+              0
+KempMomentBridge.fallingFactor_first_index : ∀ (a b : Fin ?m.2 → ℂ) (m : ℕ),
+  (∀ r < m, KempMomentBridge.moment a r = KempMomentBridge.moment b r) →
+    PowerSeries.derivative (KempMomentBridge.normalizedRatio a ↑m) =
+        KempMomentBridge.normalizedRatio a ↑m *
+          (KempMomentBridge.rowLogDerivative a ↑m + KempMomentBridge.paddingLogDerivative ?m.2 ↑m) →
+      PowerSeries.derivative (KempMomentBridge.normalizedRatio b ↑m) =
+          KempMomentBridge.normalizedRatio b ↑m *
+            (KempMomentBridge.rowLogDerivative b ↑m + KempMomentBridge.paddingLogDerivative ?m.2 ↑m) →
+        (PowerSeries.coeff (m + 1))
+            (KempMomentBridge.fallingFactorSeries m *
+              (KempMomentBridge.normalizedRatio a ↑m - KempMomentBridge.normalizedRatio b ↑m)) =
+          -↑m * (KempMomentBridge.moment a m - KempMomentBridge.moment b m)
+FrobeniusSingleCycleFormula (n : ℕ) (lam : n.Partition) (d : ℕ) :
+  (YoungDiagram.ofPartition lam).colLen 0 ≤ d →
+    ∀ (k : ℕ),
+      2 ≤ k →
+        k ≤ n →
+          let S := TauCeti.spechtModuleℂ lam;
+          have cycleClass := {σ | σ.cycleType = {k}};
+          have T := ∑ σ ∈ cycleClass, S.ρ σ;
+          have t := (LinearMap.trace ℂ ↑S.V) T / ↑(Module.finrank ℂ ↑S.V);
+          have a := fun i => ↑((YoungDiagram.ofPartition lam).rowLen ↑i) - ↑(↑i + 1);
+          have z := (HahnSeries.single (-1)) 1;
+          have F := fun x => ∏ i, (x - HahnSeries.C (a i)) / (x + HahnSeries.C ↑(↑i + 1));
+          t = -(1 / ↑k ^ 2) * ((∏ h ∈ Finset.range k, (z - HahnSeries.C ↑h)) * F (z - HahnSeries.C ↑k) / F z).coeff 1
+'FrobeniusSingleCycleFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'add_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSeries.coeff_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerSeries.coeff_mul' depends on axioms: [propext, Classical.choice, Quot.sound]

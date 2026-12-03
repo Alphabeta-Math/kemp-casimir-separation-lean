@@ -1,0 +1,66 @@
+Full.lean:1379:54: warning: This simp argument is unused:
+  hz
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [invFactorialEntry, reciprocalFactorial, hs, he, one_div]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Full.lean:1381:54: warning: This simp argument is unused:
+  hz
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [invFactorialEntry, reciprocalFactorial, hs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Full.lean:1402:10: warning: This simp argument is unused:
+  Finsupp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hri, Ne.symm hri]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Full.lean:1402:37: warning: This simp argument is unused:
+  Ne.symm hri
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finsupp.single_apply, hri]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Full.lean:1414:6: error: don't know how to synthesize implicit argument `n`
+  @Matrix.det (Fin (?m.54 lam hlam hk hkn)) (instDecidableEqFin (?m.54 lam hlam hk hkn))
+    (Fin.fintype (?m.54 lam hlam hk hkn)) ℂ Complex.commRing
+    (coefficientFactorialMatrix fun j => (YoungDiagram.ofPartition lam).betaNumber d ↑j)
+context:
+n k d : ℕ
+lam : n.Partition
+hlam : (YoungDiagram.ofPartition lam).colLen 0 ≤ d
+hk : 2 ≤ k
+hkn : k ≤ n
+⊢ Type
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+Full.lean:1414:7: error: don't know how to synthesize implicit argument `d`
+  @coefficientFactorialMatrix ℂ Complex.instField (?m.54 lam hlam hk hkn) fun j =>
+    (YoungDiagram.ofPartition lam).betaNumber d ↑j
+context:
+n k d : ℕ
+lam : n.Partition
+hlam : (YoungDiagram.ofPartition lam).colLen 0 ≤ d
+hk : 2 ≤ k
+hkn : k ≤ n
+⊢ ℕ
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+Full.lean:1415:13: error(lean.inferBinderTypeFailed): Failed to infer type of binder `j`
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+Full.lean:1491:2: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Full.lean:1491:6: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Full.lean:1491:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'FrobeniusSingleCycleFormula' depends on axioms: [propext, Classical.choice, Quot.sound]

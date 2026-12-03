@@ -1,0 +1,11 @@
+Fin.sum_univ_eq_sum_range.{u_1} {α : Type u_1} [AddCommMonoid α] (f : ℕ → α) (n : ℕ) :
+  ∑ i, f ↑i = ∑ i ∈ Finset.range n, f i
+Fin.sum_univ_eq_sum_range.{u_1} {α : Type u_1} [AddCommMonoid α] (f : ℕ → α) (n : ℕ) :
+  ∑ i, f ↑i = ∑ i ∈ Finset.range n, f i
+Finset.sum_range.{u_2} {M : Type u_2} [AddCommMonoid M] {n : ℕ} (f : ℕ → M) : ∑ i ∈ Finset.range n, f i = ∑ i, f ↑i
+Finset.sum_fin_eq_sum_range.{u_2} {β : Type u_2} [AddCommMonoid β] {n : ℕ} (c : Fin n → β) :
+  ∑ i, c i = ∑ i ∈ Finset.range n, if h : i < n then c ⟨i, h⟩ else 0
+Finset.mul_sum.{u_1, u_4} {ι : Type u_1} {R : Type u_4} [NonUnitalNonAssocSemiring R] (s : Finset ι) (f : ι → R)
+  (a : R) : a * ∑ i ∈ s, f i = ∑ i ∈ s, a * f i
+PowerSeries.coeff_succ_X_mul.{u_1} {R : Type u_1} [Semiring R] (n : ℕ) (φ : PowerSeries R) :
+  (PowerSeries.coeff (n + 1)) (PowerSeries.X * φ) = (PowerSeries.coeff n) φ

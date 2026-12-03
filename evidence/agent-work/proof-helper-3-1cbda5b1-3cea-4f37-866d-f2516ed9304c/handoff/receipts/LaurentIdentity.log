@@ -1,0 +1,5 @@
+'KempThirdCycle.coe_inv_of_constantCoeff_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempThirdCycle.linearUnit_isUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempThirdCycle.paired_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempThirdCycle.threeExpression_as_powerSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempThirdCycle.threeExpression_coefficient_as_powerSeries' depends on axioms: [propext, Classical.choice, Quot.sound]

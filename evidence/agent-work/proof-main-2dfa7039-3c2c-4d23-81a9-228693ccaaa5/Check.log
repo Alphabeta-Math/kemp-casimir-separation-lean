@@ -1,0 +1,13 @@
+Check.lean:247:4: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp only [KempEighty.row_lam]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Check.lean:251:4: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp only [KempEighty.row_mu]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'SharpChargeSeparationAtSizeEighty' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,7 @@
+'KempMomentBridge.ofReal_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempMomentBridge.ofReal_rows_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempMomentBridge.complex_moment_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempMomentBridge.actualCharge_frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempMomentBridge.actualCharge_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempMomentBridge.ofReal_moment_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempMomentBridge.assemble_of_laurent_differences' depends on axioms: [propext, Classical.choice, Quot.sound]

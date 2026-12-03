@@ -1,0 +1,2 @@
+'KempMomentBridge.coeff_inv_linearFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempMomentBridge.derivative_normalizedRatio' depends on axioms: [propext, Classical.choice, Quot.sound]

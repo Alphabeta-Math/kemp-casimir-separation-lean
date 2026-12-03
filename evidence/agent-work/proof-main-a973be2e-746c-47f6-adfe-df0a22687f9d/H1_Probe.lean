@@ -1,0 +1,11 @@
+import Mathlib.LinearAlgebra.Vandermonde
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
+#check Finset.sdiff_singleton_eq_erase
+#check Fin.revPerm
+#check Equiv.Perm.prod_Ioi_comp_eq_sign_mul_prod
+#check Matrix.det_submatrix_equiv_self
+#check Finset.prod_Ioi_succ
+#check Finset.prod_image
+#check Finset.prod_bij
+#check Fin.prod_univ_succ

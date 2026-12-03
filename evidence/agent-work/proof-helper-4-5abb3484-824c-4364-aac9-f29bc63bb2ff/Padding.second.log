@@ -1,0 +1,3 @@
+'KempFrobenius.paddingZ_sub_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.paddingZ_add_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.padding_range_cross' depends on axioms: [propext, Classical.choice, Quot.sound]

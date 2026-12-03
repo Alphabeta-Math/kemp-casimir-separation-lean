@@ -1,0 +1,21 @@
+import Proofs.FrobeniusSingleCycleFormula
+import Mathlib.RingTheory.PowerSeries.Derivative
+import Mathlib.RingTheory.PowerSeries.Inverse
+import Mathlib.Data.Nat.Choose.Sum
+#check FrobeniusSingleCycleFormula
+#check PowerSeries.coeff_mul
+#check PowerSeries.coeff_zero_eq_constantCoeff
+#check PowerSeries.coeff_one
+#check PowerSeries.coeff_sub
+#check PowerSeries.constantCoeff_one
+#check Finset.sum_mul
+#check Finset.mul_sum
+#check Finset.sum_sub_distrib
+#check Finset.sum_comm
+#check Finset.sum_range_succ
+#check Nat.choose_succ_self_right
+#check Nat.choose_succ_self
+#check Nat.choose_self
+#check Finset.mem_antidiagonal
+#check Nat.add_left_cancel
+#print axioms FrobeniusSingleCycleFormula

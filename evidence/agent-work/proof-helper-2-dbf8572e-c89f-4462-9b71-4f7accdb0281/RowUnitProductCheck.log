@@ -1,0 +1,8 @@
+'KempThirdCycle.shifted_powerSeries_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempThirdCycle.normalization_of_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempThirdCycle.coefficient_to_corrected_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrobeniusSingleCycleFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempThirdCycle.mul_coefficients_through_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempThirdCycle.finite_product_coefficients_through_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempThirdCycle.fin_product_coefficients_through_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempThirdCycle.rowUnitProduct_coefficients_through_four' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,26 @@
+VariationContraction (d : ℕ) (a b : Fin d → ℝ) :
+  Antitone a →
+    Antitone b →
+      have A := fun j => {i | ↑i < ↑j}.sum a;
+      have B := fun j => {i | ↑i < ↑j}.sum b;
+      have H := fun t => ∑ i, max (a i - t) 0 - ∑ i, max (b i - t) 0;
+      have s := (List.ofFn fun j => A j - B j).signVariations;
+      ∀ (samples : List ℝ), List.Pairwise (fun x y => x < y) samples → (List.map H samples).signVariations ≤ s
+KempVariation.signVariations_of_sign_chain (v : List ℝ) (hn : ∀ x ∈ v, x ≠ 0)
+  (hc : List.IsChain (fun x1 x2 => x1 ≠ x2) (List.map (⇑sign) v)) : v.signVariations = v.length - 1
+'VariationContraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempVariation.signVariations_of_sign_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempSeparator.Witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempSeparator.witness_variations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempSeparator.maximal_samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempSeparator.witness_of_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempSeparator.chain_insert_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempSeparator.witness_insert_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempSeparator.tuple_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempSeparator.witness_prepend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempSeparator.witness_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempSeparator.maximal_exterior_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempSeparator.no_backtrack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempSeparatorReceipt.native_connection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempSeparatorReceipt.zero_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempSeparatorReceipt.singleton_count' depends on axioms: [propext, Classical.choice, Quot.sound]

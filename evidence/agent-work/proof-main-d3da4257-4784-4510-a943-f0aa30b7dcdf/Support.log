@@ -1,0 +1,272 @@
+Support.lean:31:51: error: Tactic `decide` failed to reduce
+  @decide ((lam.parts.sort fun x1 x2 => x1 ≥ x2) = [4, 1, 1])
+    (instDecidableEqList (lam.parts.sort fun x1 x2 => x1 ≥ x2) [4, 1, 1])
+to `true` or `false`.
+
+After unfolding the instance `instDecidableEqList`, reduction got stuck at
+  match lam.parts.sort fun x1 x2 => x1 ≥ x2 with
+  | [] =>
+    match [4, 1, 1] with
+    | [] => isTrue ⋯
+    | head :: tail => isFalse ⋯
+  | a :: as =>
+    match [4, 1, 1] with
+    | [] => isFalse ⋯
+    | b :: bs =>
+      match decEq a b with
+      | { decide := true, reflects_decide := hab } =>
+        match as.hasDecEq bs with
+        | { decide := true, reflects_decide := habs } => isTrue ⋯
+        | { decide := false, reflects_decide := nabs } => isFalse ⋯
+      | { decide := false, reflects_decide := nab } => isFalse ⋯
+Support.lean:36:48: error: Tactic `decide` failed to reduce
+  @decide ((mu.parts.sort fun x1 x2 => x1 ≥ x2) = [3, 3])
+    (instDecidableEqList (mu.parts.sort fun x1 x2 => x1 ≥ x2) [3, 3])
+to `true` or `false`.
+
+After unfolding the instance `instDecidableEqList`, reduction got stuck at
+  match mu.parts.sort fun x1 x2 => x1 ≥ x2 with
+  | [] =>
+    match [3, 3] with
+    | [] => isTrue ⋯
+    | head :: tail => isFalse ⋯
+  | a :: as =>
+    match [3, 3] with
+    | [] => isFalse ⋯
+    | b :: bs =>
+      match decEq a b with
+      | { decide := true, reflects_decide := hab } =>
+        match as.hasDecEq bs with
+        | { decide := true, reflects_decide := habs } => isTrue ⋯
+        | { decide := false, reflects_decide := nabs } => isFalse ⋯
+      | { decide := false, reflects_decide := nab } => isFalse ⋯
+Support.lean:50:35: error: unsolved goals
+case «0»
+⊢ ↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[0]?.getD 0) - 1 = 3
+
+case «1»
+⊢ ↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[1]?.getD 0) - 2 = -1
+
+case «2»
+⊢ ↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[2]?.getD 0) - 3 = -2
+Support.lean:52:34: error: unsolved goals
+case «0»
+⊢ ↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[0]?.getD 0) - 1 = 2
+
+case «1»
+⊢ ↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[1]?.getD 0) - 2 = 1
+
+case «2»
+⊢ (mu.parts.sort fun x1 x2 => x2 ≤ x1)[2]?.getD 0 = 0
+Support.lean:64:66: error: unsolved goals
+case «3»
+v : Fin 3 → ℝ
+⊢ v 0 + (v 1 + v 2) = v 0 + v 1 + v 2
+Support.lean:79:33: error(lean.unknownIdentifier): Unknown constant `List.signVariations.go`
+Support.lean:94:2: error: ring failed, ring expressions not equal
+h :
+  3 * charge lam 3 =
+    (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[0]?.getD 0) + 2) *
+            (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[0]?.getD 0) + 2 - 1) *
+          ↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[0]?.getD 0) *
+        ((∏ x ∈ Finset.univ.erase 0,
+            (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[0]?.getD 0) - 1 -
+                (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1)) -
+              3)) /
+          ∏ x ∈ Finset.univ.erase 0,
+            (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[0]?.getD 0) - 1 -
+              (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1)))) +
+      ((↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[1]?.getD 0) + 1) * ↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[1]?.getD 0) *
+            (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[1]?.getD 0) + 1 - 2) *
+          ((∏ x ∈ Finset.univ.erase 1,
+              (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[1]?.getD 0) - 2 -
+                  (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1)) -
+                3)) /
+            ∏ x ∈ Finset.univ.erase 1,
+              (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[1]?.getD 0) - 2 -
+                (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1)))) +
+        ↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[2]?.getD 0) *
+              (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[2]?.getD 0) - 1) *
+            (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[2]?.getD 0) - 2) *
+          ((∏ x ∈ Finset.univ.erase 2,
+              (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[2]?.getD 0) - 3 -
+                  (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1)) -
+                3)) /
+            ∏ x ∈ Finset.univ.erase 2,
+              (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[2]?.getD 0) - 3 -
+                (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1)))))
+⊢ -4 +
+                    (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[0]?.getD 0) *
+                          ∏ x ∈ Finset.univ.erase 0,
+                            (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[0]?.getD 0) - 1 -
+                                (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1)) -
+                              3)) *
+                        (∏ x ∈ Finset.univ.erase 0,
+                            (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[0]?.getD 0) - 1 -
+                              (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1))))⁻¹ *
+                      (2 / 3) +
+                  (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[0]?.getD 0) ^ 2 *
+                      ∏ x ∈ Finset.univ.erase 0,
+                        (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[0]?.getD 0) - 1 -
+                            (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1)) -
+                          3)) *
+                    (∏ x ∈ Finset.univ.erase 0,
+                        (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[0]?.getD 0) - 1 -
+                          (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1))))⁻¹ +
+                (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[0]?.getD 0) ^ 3 *
+                      ∏ x ∈ Finset.univ.erase 0,
+                        (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[0]?.getD 0) - 1 -
+                            (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1)) -
+                          3)) *
+                    (∏ x ∈ Finset.univ.erase 0,
+                        (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[0]?.getD 0) - 1 -
+                          (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1))))⁻¹ *
+                  (1 / 3) +
+              (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[1]?.getD 0) *
+                    ∏ x ∈ Finset.univ.erase 1,
+                      (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[1]?.getD 0) - 2 -
+                          (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1)) -
+                        3)) *
+                  (∏ x ∈ Finset.univ.erase 1,
+                      (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[1]?.getD 0) - 2 -
+                        (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1))))⁻¹ *
+                (-1 / 3) +
+            (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[1]?.getD 0) ^ 3 *
+                  ∏ x ∈ Finset.univ.erase 1,
+                    (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[1]?.getD 0) - 2 -
+                        (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1)) -
+                      3)) *
+                (∏ x ∈ Finset.univ.erase 1,
+                    (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[1]?.getD 0) - 2 -
+                      (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1))))⁻¹ *
+              (1 / 3) +
+          (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[2]?.getD 0) *
+                ∏ x ∈ Finset.univ.erase 2,
+                  (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[2]?.getD 0) - 3 -
+                      (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1)) -
+                    3)) *
+              (∏ x ∈ Finset.univ.erase 2,
+                  (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[2]?.getD 0) - 3 -
+                    (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1))))⁻¹ *
+            (2 / 3) -
+        (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[2]?.getD 0) ^ 2 *
+            ∏ x ∈ Finset.univ.erase 2,
+              (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[2]?.getD 0) - 3 -
+                  (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1)) -
+                3)) *
+          (∏ x ∈ Finset.univ.erase 2,
+              (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[2]?.getD 0) - 3 -
+                (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1))))⁻¹ +
+      (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[2]?.getD 0) ^ 3 *
+            ∏ x ∈ Finset.univ.erase 2,
+              (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[2]?.getD 0) - 3 -
+                  (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1)) -
+                3)) *
+          (∏ x ∈ Finset.univ.erase 2,
+              (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[2]?.getD 0) - 3 -
+                (↑((lam.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1))))⁻¹ *
+        (1 / 3) =
+    0
+Support.lean:103:2: error: ring failed, ring expressions not equal
+h :
+  3 * charge mu 3 =
+    (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[0]?.getD 0) + 2) *
+            (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[0]?.getD 0) + 2 - 1) *
+          ↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[0]?.getD 0) *
+        ((∏ x ∈ Finset.univ.erase 0,
+            (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[0]?.getD 0) - 1 -
+                (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1)) -
+              3)) /
+          ∏ x ∈ Finset.univ.erase 0,
+            (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[0]?.getD 0) - 1 -
+              (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1)))) +
+      ((↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[1]?.getD 0) + 1) * ↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[1]?.getD 0) *
+            (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[1]?.getD 0) + 1 - 2) *
+          ((∏ x ∈ Finset.univ.erase 1,
+              (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[1]?.getD 0) - 2 -
+                  (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1)) -
+                3)) /
+            ∏ x ∈ Finset.univ.erase 1,
+              (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[1]?.getD 0) - 2 -
+                (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1)))) +
+        ↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[2]?.getD 0) * (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[2]?.getD 0) - 1) *
+            (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[2]?.getD 0) - 2) *
+          ((∏ x ∈ Finset.univ.erase 2,
+              (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[2]?.getD 0) - 3 -
+                  (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1)) -
+                3)) /
+            ∏ x ∈ Finset.univ.erase 2,
+              (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[2]?.getD 0) - 3 -
+                (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1)))))
+⊢ 8 +
+                    (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[0]?.getD 0) *
+                          ∏ x ∈ Finset.univ.erase 0,
+                            (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[0]?.getD 0) - 1 -
+                                (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1)) -
+                              3)) *
+                        (∏ x ∈ Finset.univ.erase 0,
+                            (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[0]?.getD 0) - 1 -
+                              (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1))))⁻¹ *
+                      (2 / 3) +
+                  (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[0]?.getD 0) ^ 2 *
+                      ∏ x ∈ Finset.univ.erase 0,
+                        (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[0]?.getD 0) - 1 -
+                            (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1)) -
+                          3)) *
+                    (∏ x ∈ Finset.univ.erase 0,
+                        (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[0]?.getD 0) - 1 -
+                          (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1))))⁻¹ +
+                (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[0]?.getD 0) ^ 3 *
+                      ∏ x ∈ Finset.univ.erase 0,
+                        (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[0]?.getD 0) - 1 -
+                            (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1)) -
+                          3)) *
+                    (∏ x ∈ Finset.univ.erase 0,
+                        (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[0]?.getD 0) - 1 -
+                          (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1))))⁻¹ *
+                  (1 / 3) +
+              (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[1]?.getD 0) *
+                    ∏ x ∈ Finset.univ.erase 1,
+                      (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[1]?.getD 0) - 2 -
+                          (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1)) -
+                        3)) *
+                  (∏ x ∈ Finset.univ.erase 1,
+                      (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[1]?.getD 0) - 2 -
+                        (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1))))⁻¹ *
+                (-1 / 3) +
+            (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[1]?.getD 0) ^ 3 *
+                  ∏ x ∈ Finset.univ.erase 1,
+                    (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[1]?.getD 0) - 2 -
+                        (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1)) -
+                      3)) *
+                (∏ x ∈ Finset.univ.erase 1,
+                    (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[1]?.getD 0) - 2 -
+                      (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1))))⁻¹ *
+              (1 / 3) +
+          (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[2]?.getD 0) *
+                ∏ x ∈ Finset.univ.erase 2,
+                  (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[2]?.getD 0) - 3 -
+                      (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1)) -
+                    3)) *
+              (∏ x ∈ Finset.univ.erase 2,
+                  (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[2]?.getD 0) - 3 -
+                    (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1))))⁻¹ *
+            (2 / 3) -
+        (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[2]?.getD 0) ^ 2 *
+            ∏ x ∈ Finset.univ.erase 2,
+              (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[2]?.getD 0) - 3 -
+                  (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1)) -
+                3)) *
+          (∏ x ∈ Finset.univ.erase 2,
+              (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[2]?.getD 0) - 3 -
+                (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1))))⁻¹ +
+      (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[2]?.getD 0) ^ 3 *
+            ∏ x ∈ Finset.univ.erase 2,
+              (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[2]?.getD 0) - 3 -
+                  (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1)) -
+                3)) *
+          (∏ x ∈ Finset.univ.erase 2,
+              (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[2]?.getD 0) - 3 -
+                (↑((mu.parts.sort fun x1 x2 => x2 ≤ x1)[↑x]?.getD 0) - (↑↑x + 1))))⁻¹ *
+        (1 / 3) =
+    0

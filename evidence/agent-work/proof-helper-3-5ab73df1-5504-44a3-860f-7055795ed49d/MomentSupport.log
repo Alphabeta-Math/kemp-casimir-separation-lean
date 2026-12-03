@@ -1,0 +1,5 @@
+'KempEighty.rational_moments_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempEighty.rational_moment_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempEighty.moment_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempEighty.real_moments_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempEighty.real_moment_seven' depends on axioms: [propext, Classical.choice, Quot.sound]

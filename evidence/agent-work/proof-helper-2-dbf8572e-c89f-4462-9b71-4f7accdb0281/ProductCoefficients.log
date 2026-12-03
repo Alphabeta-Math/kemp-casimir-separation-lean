@@ -1,0 +1,3 @@
+'KempThirdCycle.mul_coefficients_through_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempThirdCycle.finite_product_coefficients_through_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempThirdCycle.fin_product_coefficients_through_four' depends on axioms: [propext, Classical.choice, Quot.sound]

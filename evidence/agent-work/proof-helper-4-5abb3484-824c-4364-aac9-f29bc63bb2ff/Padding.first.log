@@ -1,0 +1,67 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Padding.lean:50:31: error: unsolved goals
+R : Type u_1
+inst✝ : CommRing R
+x : R
+k d : ℕ
+ih :
+  (∏ h ∈ Finset.range k, (x - ↑h)) * ∏ i ∈ Finset.range d, (x - ↑k + ↑(i + 1)) =
+    (∏ h ∈ Finset.range k, (x + ↑d - ↑h)) * ∏ i ∈ Finset.range d, (x + ↑(i + 1))
+hs :
+  (∏ h ∈ Finset.range k, (x + ↑d - ↑h)) * (x + ↑d + 1) = (∏ h ∈ Finset.range k, (x + ↑d + 1 - ↑h)) * (x + ↑d + 1 - ↑k)
+⊢ (x * ∏ h ∈ Finset.range k, (x - ↑h)) * ∏ x_1 ∈ Finset.range d, (1 + x - ↑k + ↑x_1) -
+          (∏ h ∈ Finset.range k, (x - ↑h)) * ↑k * ∏ x_1 ∈ Finset.range d, (1 + x - ↑k + ↑x_1) +
+        (∏ h ∈ Finset.range k, (x - ↑h)) * ∏ x_1 ∈ Finset.range d, (1 + x - ↑k + ↑x_1) +
+      ((∏ h ∈ Finset.range k, (x - ↑h)) * ∏ x_1 ∈ Finset.range d, (1 + x - ↑k + ↑x_1)) * ↑d =
+    (x * ∏ h ∈ Finset.range k, (x - ↑h)) * ∏ x_1 ∈ Finset.range d, (x - ↑k + ↑(1 + x_1)) -
+          (∏ h ∈ Finset.range k, (x - ↑h)) * ↑k * ∏ x_1 ∈ Finset.range d, (x - ↑k + ↑(1 + x_1)) +
+        (∏ h ∈ Finset.range k, (x - ↑h)) * ↑d * ∏ x_1 ∈ Finset.range d, (x - ↑k + ↑(1 + x_1)) +
+      (∏ h ∈ Finset.range k, (x - ↑h)) * ∏ x_1 ∈ Finset.range d, (x - ↑k + ↑(1 + x_1))
+Padding.lean:55:68: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (∏ h ∈ Finset.range k, (x + ↑d + 1 - ↑h)) * (x + ↑d + 1 - ↑k)
+in the target expression
+  (∏ h ∈ Finset.range k, (x + ↑d - ↑h)) * (x + ↑d + 1 - ↑k) * ∏ i ∈ Finset.range d, (x + ↑(i + 1)) =
+    (∏ h ∈ Finset.range k, (x + ↑d + 1 - ↑h)) * (x + ↑d + 1) * ∏ i ∈ Finset.range d, (x + ↑(i + 1))
+
+R : Type u_1
+inst✝ : CommRing R
+x : R
+k d : ℕ
+ih :
+  (∏ h ∈ Finset.range k, (x - ↑h)) * ∏ i ∈ Finset.range d, (x - ↑k + ↑(i + 1)) =
+    (∏ h ∈ Finset.range k, (x + ↑d - ↑h)) * ∏ i ∈ Finset.range d, (x + ↑(i + 1))
+hs :
+  (∏ h ∈ Finset.range k, (x + ↑d - ↑h)) * (x + ↑d + 1) = (∏ h ∈ Finset.range k, (x + ↑d + 1 - ↑h)) * (x + ↑d + 1 - ↑k)
+⊢ (∏ h ∈ Finset.range k, (x + ↑d - ↑h)) * (x + ↑d + 1 - ↑k) * ∏ i ∈ Finset.range d, (x + ↑(i + 1)) =
+    (∏ h ∈ Finset.range k, (x + ↑d + 1 - ↑h)) * (x + ↑d + 1) * ∏ i ∈ Finset.range d, (x + ↑(i + 1))
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Padding.lean:56:15: error: unsolved goals
+R : Type u_1
+inst✝ : CommRing R
+x : R
+k d : ℕ
+ih :
+  (∏ h ∈ Finset.range k, (x - ↑h)) * ∏ i ∈ Finset.range d, (x - ↑k + ↑(i + 1)) =
+    (∏ h ∈ Finset.range k, (x + ↑d - ↑h)) * ∏ i ∈ Finset.range d, (x + ↑(i + 1))
+hs :
+  (∏ h ∈ Finset.range k, (x + ↑d - ↑h)) * (x + ↑d + 1) = (∏ h ∈ Finset.range k, (x + ↑d + 1 - ↑h)) * (x + ↑d + 1 - ↑k)
+hp : ∏ h ∈ Finset.range k, (x + ↑d + 1 - ↑h) = ∏ h ∈ Finset.range k, (x + (↑d + 1) - ↑h)
+⊢ (x * ∏ x_1 ∈ Finset.range k, (1 + x + ↑d - ↑x_1)) * ∏ x_1 ∈ Finset.range d, (x + ↑(1 + x_1)) +
+        (↑d * ∏ x_1 ∈ Finset.range k, (1 + x + ↑d - ↑x_1)) * ∏ x_1 ∈ Finset.range d, (x + ↑(1 + x_1)) +
+      (∏ x_1 ∈ Finset.range k, (1 + x + ↑d - ↑x_1)) * ∏ x_1 ∈ Finset.range d, (x + ↑(1 + x_1)) =
+    (x * ∏ x_1 ∈ Finset.range k, (1 + x + ↑d - ↑x_1)) * ∏ x_1 ∈ Finset.range d, (1 + x + ↑x_1) +
+        (↑d * ∏ x_1 ∈ Finset.range k, (1 + x + ↑d - ↑x_1)) * ∏ x_1 ∈ Finset.range d, (1 + x + ↑x_1) +
+      (∏ x_1 ∈ Finset.range k, (1 + x + ↑d - ↑x_1)) * ∏ x_1 ∈ Finset.range d, (1 + x + ↑x_1)
+'KempFrobenius.paddingZ_sub_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.paddingZ_add_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.padding_range_cross' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

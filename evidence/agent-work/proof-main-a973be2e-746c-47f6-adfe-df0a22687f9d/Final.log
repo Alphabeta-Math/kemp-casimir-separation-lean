@@ -1,0 +1,8 @@
+'FrobeniusSingleCycleFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.normalized_character_determinant_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.singleCycle_bead_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.singleCycle_character_factorial_determinants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.identity_character_factorial_determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.movedCoefficientFactorialMatrix_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.shiftedRows_originalF_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.partial_fractions_infinity' depends on axioms: [propext, Classical.choice, Quot.sound]

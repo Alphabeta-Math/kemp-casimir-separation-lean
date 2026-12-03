@@ -1,0 +1,3 @@
+'KempSeparator.gap_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempSeparator.sign_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempSeparator.separator_roots' depends on axioms: [propext, Classical.choice, Quot.sound]

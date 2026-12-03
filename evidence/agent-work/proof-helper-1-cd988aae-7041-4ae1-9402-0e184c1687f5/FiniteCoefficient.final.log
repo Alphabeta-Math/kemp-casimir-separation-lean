@@ -1,0 +1,37 @@
+'KempFrobenius.coeff_psum_one_pow_mul_monomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.coeff_singleCycle_alternant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.coeff_rename_singleCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.coeff_rename_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.singleCycle_character_factorial_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.identity_class_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.identity_character_factorial_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.factorialTerm_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.beta_stair_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.beta_singleCycle_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.singleCycle_character_signed_factorials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.identity_character_signed_factorials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.det_eq_signed_row_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.singleCycle_character_factorial_determinants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.identity_character_factorial_determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+MvPolynomial.coeff_sum_X_pow_of_fintype.{u_1, u_2} {R : Type u_1} {σ : Type u_2} [CommSemiring R] [Fintype σ]
+  (d : σ →₀ ℕ) (n : ℕ) :
+  ((∑ i, MvPolynomial.X i) ^ n).coeff d = ↑(if (d.sum fun x m => m) = n then d.multinomial else 0)
+MvPolynomial.coeff_mul_monomial'.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (m s : σ →₀ ℕ) (r : R)
+  (p : MvPolynomial σ R) : (p * (MvPolynomial.monomial s) r).coeff m = if s ≤ m then p.coeff (m - s) * r else 0
+Nat.multinomial_spec.{u_1} {α : Type u_1} (s : Finset α) (f : α → ℕ) :
+  (∏ i ∈ s, (f i).factorial) * Nat.multinomial s f = (∑ i ∈ s, f i).factorial
+Finsupp.multinomial_eq_of_support_subset.{u_1} {α : Type u_1} {f : α →₀ ℕ} {s : Finset α} (h : f.support ⊆ s) :
+  f.multinomial = Nat.multinomial s ⇑f
+TauCeti.alternant_eq_sum.{u_1, u_2} {σ : Type u_1} [Fintype σ] [DecidableEq σ] {R : Type u_2} [CommRing R] (α : σ → ℕ) :
+  TauCeti.alternant σ R α = ∑ τ, Equiv.Perm.sign τ • ∏ i, MvPolynomial.X (τ i) ^ α i
+YoungDiagram.sum_betaNumber (μ : YoungDiagram) {r : ℕ} (hμ : μ.colLen 0 ≤ r) :
+  ∑ j, μ.betaNumber r ↑j = μ.card + ∑ j, (r - 1 - ↑j)
+MvPolynomial.rename_psum.{u_2, u_5, u_6} {τ : Type u_2} (σ : Type u_5) (R : Type u_6) [CommSemiring R] [Fintype σ]
+  [Fintype τ] (n : ℕ) (e : σ ≃ τ) : (MvPolynomial.rename ⇑e) (MvPolynomial.psum σ R n) = MvPolynomial.psum τ R n
+MvPolynomial.coeff_rename_mapDomain.{u_1, u_2, u_4} {σ : Type u_1} {τ : Type u_2} {R : Type u_4} [CommSemiring R]
+  (f : σ → τ) (hf : Function.Injective f) (φ : MvPolynomial σ R) (d : σ →₀ ℕ) :
+  ((MvPolynomial.rename f) φ).coeff (Finsupp.mapDomain f d) = φ.coeff d
+'MvPolynomial.coeff_sum_X_pow_of_fintype' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nat.multinomial_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.alternant_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YoungDiagram.sum_betaNumber' depends on axioms: [propext, Classical.choice, Quot.sound]

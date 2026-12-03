@@ -1,0 +1,11 @@
+Padding.lean:58:31: warning: Variable name `hD` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hD
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Padding.lean:94:4: error: `simp` made no progress
+'KempFrobenius.paddingZ_sub_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.paddingZ_add_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.padding_range_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.padding_laurent_cancel' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

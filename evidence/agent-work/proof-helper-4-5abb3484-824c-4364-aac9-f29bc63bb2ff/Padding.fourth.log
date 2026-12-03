@@ -1,0 +1,26 @@
+Padding.lean:58:31: warning: Variable name `hD` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hD
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Padding.lean:95:4: error: `simp` made no progress
+d : ℕ
+a : Fin d → ℂ
+k : ℕ
+z : LaurentSeries ℂ := (HahnSeries.single (-1)) 1
+P : LaurentSeries ℂ := ∏ h ∈ Finset.range k, (z - HahnSeries.C ↑h)
+Q : LaurentSeries ℂ := ∏ h ∈ Finset.range k, (z + HahnSeries.C (↑d - ↑h))
+A : LaurentSeries ℂ := ∏ i, (z - HahnSeries.C (a i + ↑k))
+B : LaurentSeries ℂ := ∏ i, (z - HahnSeries.C ↑k + HahnSeries.C ↑(↑i + 1))
+C : LaurentSeries ℂ := ∏ i, (z - HahnSeries.C (a i))
+D : LaurentSeries ℂ := ∏ i, (z + HahnSeries.C ↑(↑i + 1))
+hB : B ≠ 0
+hC : C ≠ 0
+hD : D ≠ 0
+⊢ (∏ x ∈ Finset.range k, (z - ↑x)) * ∏ x, (z + HahnSeries.C (↑↑x + 1)) =
+    (∏ x ∈ Finset.range k, (z + (↑d - ↑x))) * ∏ x, (z - ↑k + HahnSeries.C (↑↑x + 1))
+'KempFrobenius.paddingZ_sub_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.paddingZ_add_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.padding_range_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.padding_laurent_cancel' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

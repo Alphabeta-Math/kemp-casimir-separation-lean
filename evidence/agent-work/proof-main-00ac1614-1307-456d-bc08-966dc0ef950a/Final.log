@@ -1,0 +1,42 @@
+FrobeniusSingleCycleFormula (n : ℕ) (lam : n.Partition) (d : ℕ) :
+  (YoungDiagram.ofPartition lam).colLen 0 ≤ d →
+    ∀ (k : ℕ),
+      2 ≤ k →
+        k ≤ n →
+          let S := TauCeti.spechtModuleℂ lam;
+          have cycleClass := {σ | σ.cycleType = {k}};
+          have T := ∑ σ ∈ cycleClass, S.ρ σ;
+          have t := (LinearMap.trace ℂ ↑S.V) T / ↑(Module.finrank ℂ ↑S.V);
+          have a := fun i => ↑((YoungDiagram.ofPartition lam).rowLen ↑i) - ↑(↑i + 1);
+          have z := (HahnSeries.single (-1)) 1;
+          have F := fun x => ∏ i, (x - HahnSeries.C (a i)) / (x + HahnSeries.C ↑(↑i + 1));
+          t = -(1 / ↑k ^ 2) * ((∏ h ∈ Finset.range k, (z - HahnSeries.C ↑h)) * F (z - HahnSeries.C ↑k) / F z).coeff 1
+'FrobeniusSingleCycleFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+KempMomentBridge.differential_prefix.{u_1} {K : Type u_1} [Field K] [CharZero K] (f g Lf Lg : PowerSeries K) (m : ℕ)
+  (hf : PowerSeries.constantCoeff f = 1) (hg : PowerSeries.constantCoeff g = 1)
+  (hdf : PowerSeries.derivative f = f * Lf) (hdg : PowerSeries.derivative g = g * Lg)
+  (hL : ∀ j < m, (PowerSeries.coeff j) Lf = (PowerSeries.coeff j) Lg) (j : ℕ) :
+  j ≤ m → (PowerSeries.coeff j) f = (PowerSeries.coeff j) g
+KempMomentBridge.differential_first_difference_div.{u_1} {K : Type u_1} [Field K] [CharZero K]
+  (f g Lf Lg : PowerSeries K) (m : ℕ) (hf : PowerSeries.constantCoeff f = 1) (hg : PowerSeries.constantCoeff g = 1)
+  (hdf : PowerSeries.derivative f = f * Lf) (hdg : PowerSeries.derivative g = g * Lg)
+  (hL : ∀ j < m, (PowerSeries.coeff j) Lf = (PowerSeries.coeff j) Lg) :
+  (PowerSeries.coeff (m + 1)) f - (PowerSeries.coeff (m + 1)) g =
+    ((PowerSeries.coeff m) Lf - (PowerSeries.coeff m) Lg) / ↑(m + 1)
+'KempMomentBridge.shifted_power_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempMomentBridge.shifted_moment_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempMomentBridge.shifted_moment_difference_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempMomentBridge.shifted_moment_first_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempMomentBridge.coeff_mul_eq_of_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempMomentBridge.coeff_mul_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempMomentBridge.coeff_mul_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempMomentBridge.differential_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempMomentBridge.differential_first_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempMomentBridge.differential_first_difference_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempMomentBridge.constantCoeff_linearFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempMomentBridge.constantCoeff_rowRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempMomentBridge.constantCoeff_paddingRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempMomentBridge.constantCoeff_normalizedRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempMomentBridge.constantCoeff_fallingFactorSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempMomentBridge.coeff_rowLogDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempMomentBridge.coeff_paddingLogDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]

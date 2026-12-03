@@ -1,0 +1,23 @@
+'KempThirdCycle.shifted_powerSeries_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempThirdCycle.normalization_of_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempThirdCycle.coefficient_to_corrected_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrobeniusSingleCycleFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+RowUnitProductCheck.lean:177:32: error: numerals are data in Lean, but the expected type is a proposition
+  Set.IsPWO ?m.152 : Prop
+RowUnitProductCheck.lean:177:36: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Singleton (?m.160 × ?m.162) (Set.IsPWO ?m.153 → ?m.148 → Finset (?m.148 × ?m.148))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+'KempThirdCycle.mul_coefficients_through_four' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'KempThirdCycle.finite_product_coefficients_through_four' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KempThirdCycle.fin_product_coefficients_through_four' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KempThirdCycle.rowUnitProduct_coefficients_through_four' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

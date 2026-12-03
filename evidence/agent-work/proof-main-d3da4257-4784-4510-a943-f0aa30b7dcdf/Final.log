@@ -1,0 +1,3 @@
+'SharpChargeSeparationAtSizeSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempSix.charge_lam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempSix.charge_mu' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,10 @@
+'SeparatingPolynomialForHingeDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VariationContraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixEnvelopeIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuousNonnegativeZeroIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempRecovery.hinge_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempSeparator.separating_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+intervalIntegral.integral_nonneg {f : ℝ → ℝ} {a b : ℝ} {μ : MeasureTheory.Measure ℝ} (hab : a ≤ b)
+  (hf : ∀ u ∈ Icc a b, 0 ≤ f u) : 0 ≤ ∫ (u : ℝ) in a..b, f u ∂μ
+Polynomial.natDegree_finsetProd_X_sub_C_eq_card.{u, u_1} {R : Type u} [CommRing R] [Nontrivial R] {α : Type u_1}
+  (s : Finset α) (f : α → R) : (∏ a ∈ s, (Polynomial.X - Polynomial.C (f a))).natDegree = s.card

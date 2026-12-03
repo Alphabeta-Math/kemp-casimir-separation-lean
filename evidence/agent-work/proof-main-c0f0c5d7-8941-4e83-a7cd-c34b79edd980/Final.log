@@ -1,0 +1,2 @@
+'FirstDifferingChargeEqualsFirstDifferingShiftedMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrobeniusSingleCycleFormula' depends on axioms: [propext, Classical.choice, Quot.sound]

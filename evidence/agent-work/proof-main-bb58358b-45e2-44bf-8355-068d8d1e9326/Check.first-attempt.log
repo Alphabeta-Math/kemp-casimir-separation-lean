@@ -1,0 +1,10 @@
+'KempSeparator.separating_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+Check.lean:794:36: error: Application type mismatch: The argument
+  Eq.symm hvanish
+has type
+  0 = Polynomial.eval x q * H x
+but is expected to have type
+  Polynomial.eval x q * H x = 0
+in the application
+  ne_of_gt (hpositive x hx) (Eq.symm hvanish)
+'SeparatingPolynomialForHingeDifference' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
