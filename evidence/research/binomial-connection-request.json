@@ -1,0 +1,9 @@
+{
+  "id": "RealBinomialTheorem",
+  "reason": "Exact specialization of planned MathlibBinomialExpansion / add_pow at mathlib048fffa1dbcd080d3058fab41d8c188168595c22, reordering the three commutative factors. Source type already accepted by both native endpoint reviewers. Root checks remain separate from native registration.",
+  "proof": "by\n  intro x y n\n  simpa only [mul_assoc, mul_left_comm, mul_comm] using (add_pow x y n)",
+  "mathlibImports": [
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Data.Nat.Choose.Sum"
+  ]
+}

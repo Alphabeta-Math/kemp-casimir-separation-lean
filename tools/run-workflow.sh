@@ -2,6 +2,7 @@
 set -euo pipefail
 project_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 engine_dir=${KEMP_WORKFLOW_ENGINE_DIR:-/home/lazyinspirit/Projects/workflow-engines}
+export PATH="/home/lazyinspirit/.elan/bin:/home/lazyinspirit/.local/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
 export CODEX_BIN="$project_dir/tools/codex-worker.py"
 export LEAN_WORKFLOW_COMPILE_JOBS=1
 export LEAN_WORKFLOW_PROOF_TEAMS=1

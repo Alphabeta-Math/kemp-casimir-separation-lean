@@ -107,8 +107,27 @@ No Alphabeta Math source recorded.
 
 ### Lean statement
 
+Translation source: article. https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/raw/main/paper/kemp-casimir-separation.pdf#page=2; Article endpoint: §2, proof of Proposition 1, step 1, “Prefix envelopes,” p. 2, with §1 conventions and Proposition 1 standing hypotheses. Read the local six-page PDF, complete TeX, source-status-and-corrections.txt at input.defectReport, and relevant research audits. The report identifies no defect in this identity; no correction or portal substitution is needed. The two conjuncts retain the identities for both weakly decreasing lists of common length d. Fin d indexes article entries 1 through d by i+1; filtering Fin.val i < Fin.val j gives exactly the first j entries. Fin (d+1) includes every prefix j=0,...,d, so Finset.sup' is the nonempty finite maximum, including d=0. Max.max x 0 is the article positive part; Antitone means weak decrease, allowing ties. No equal-sum, distinctness, positivity, or nonempty-list hypothesis is added. H and s are contextual definitions unused in this identity. No material owner amendment affects this endpoint, and no source-access limitation or missing correction was encountered. The exact type was successfully elaborated as PrefixEnvelopeIdentity using existing compiled Mathlib and the required shared compilation slot; this checks the translation, not a proof of the theorem. [Defect report](https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/blob/main/paper/source-status-and-corrections.txt).
+
 ```lean
--- pending
+theorem PrefixEnvelopeIdentity : ∀ (d : Nat) (a b : Fin d → Real),
+  Antitone a → Antitone b → ∀ (t : Real),
+  (Finset.sum (Finset.univ : Finset (Fin d))
+      (fun i : Fin d => Max.max (a i - t) (0 : Real)) =
+    Finset.sup' (Finset.univ : Finset (Fin (d + 1))) Finset.univ_nonempty
+      (fun j : Fin (d + 1) =>
+        Finset.sum
+          (Finset.filter (fun i : Fin d => Fin.val i < Fin.val j)
+            (Finset.univ : Finset (Fin d))) a -
+        (Fin.val j : Real) * t)) ∧
+  (Finset.sum (Finset.univ : Finset (Fin d))
+      (fun i : Fin d => Max.max (b i - t) (0 : Real)) =
+    Finset.sup' (Finset.univ : Finset (Fin (d + 1))) Finset.univ_nonempty
+      (fun j : Fin (d + 1) =>
+        Finset.sum
+          (Finset.filter (fun i : Fin d => Fin.val i < Fin.val j)
+            (Finset.univ : Finset (Fin d))) b -
+        (Fin.val j : Real) * t))
 ```
 
 Immediate internal dependencies: none.
@@ -117,7 +136,7 @@ Existing repository dependencies: none.
 
 Immediate external dependencies: none declared (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
-Files: [proof](Proofs/PrefixEnvelopeIdentity.lean), [compilation evidence](evidence/PrefixEnvelopeIdentity-compile.json).
+Files: [reviewed translation](translations/PrefixEnvelopeIdentity.json), [proof](Proofs/PrefixEnvelopeIdentity.lean), [compilation evidence](evidence/PrefixEnvelopeIdentity-compile.json).
 
 ## OppositeSamplesMaximizerOrdering: Two opposite samples (unnumbered maximizing-index result)
 
@@ -925,8 +944,10 @@ For all $x,y\in\mathbb R$ and every $n\in\mathbb N$, $(x+y)^n=\sum_{k<n+1}\iota\
 
 ### Lean statement
 
+Translation source: portal. Alphabeta Math item thm-binomial-theorem, Statement and Facts & Assumptions [L2], https://alphabetamath.cc/item/thm-binomial-theorem. The selected item's article is null, so its supplied portal statement is authoritative. Natural powers preserve a^0 = 1, including a = 0; the natural-to-real cast represents ι; the range sum covers precisely k = 0,...,n with the usual recursive finite-sum meaning. The local paper/source-status-and-corrections.txt was read in full: its charge-normalization and cycle-index corrections do not affect this endpoint. No owner amendment applies. Reading limit: the portal statement was read from context.json without independently retrieving the live page. The exact type was verified as RealBinomialTheorem using existing compiled Mathlib and the required shared compilation slot. [Defect report](https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/blob/main/paper/source-status-and-corrections.txt).
+
 ```lean
--- pending
+theorem RealBinomialTheorem : ∀ (x y : Real) (n : Nat), (x + y) ^ n = Finset.sum (Finset.range (n + 1)) (fun k : Nat => (Nat.choose n k : Real) * x ^ k * y ^ (n - k))
 ```
 
 Immediate internal dependencies: none.
@@ -935,7 +956,7 @@ Existing repository dependencies: none.
 
 Immediate external dependencies: MathlibBinomialExpansion (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
-Files: [proof](Proofs/RealBinomialTheorem.lean), [compilation evidence](evidence/RealBinomialTheorem-compile.json).
+Files: [reviewed translation](translations/RealBinomialTheorem.json), [proof](Proofs/RealBinomialTheorem.lean), [compilation evidence](evidence/RealBinomialTheorem-compile.json).
 
 ## UnitIntervalPowerIntegral: Integral of a natural power on the unit interval
 

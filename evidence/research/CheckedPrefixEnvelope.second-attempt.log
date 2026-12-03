@@ -1,0 +1,9 @@
+evidence/research/CheckedPrefixEnvelope.lean:81:46: error: Application type mismatch: The argument
+  fun k x => hupper k
+has type
+  ∀ (k : Fin (d + 1)) (x : ?m.410 k), C k ≤ ∑ i, max (a i - t) 0
+of sort `Prop` but is expected to have type
+  Fin (d + 1) → ?m.401
+of sort `Type (max 0 ?u.218)` in the application
+  @Finset.sup'_le ?m.401 (Fin (d + 1)) ?m.403 Finset.univ Finset.univ_nonempty fun k x => hupper k
+'KempDraft.prefix_envelope' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

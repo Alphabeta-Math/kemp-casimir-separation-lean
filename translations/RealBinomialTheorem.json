@@ -1,0 +1,9 @@
+{
+  "type": "∀ (x y : Real) (n : Nat), (x + y) ^ n = Finset.sum (Finset.range (n + 1)) (fun k : Nat => (Nat.choose n k : Real) * x ^ k * y ^ (n - k))",
+  "value": null,
+  "source": "portal",
+  "sourceReason": "Alphabeta Math item thm-binomial-theorem, Statement and Facts & Assumptions [L2], https://alphabetamath.cc/item/thm-binomial-theorem. The selected item's article is null, so its supplied portal statement is authoritative. Natural powers preserve a^0 = 1, including a = 0; the natural-to-real cast represents ι; the range sum covers precisely k = 0,...,n with the usual recursive finite-sum meaning. The local paper/source-status-and-corrections.txt was read in full: its charge-normalization and cycle-index corrections do not affect this endpoint. No owner amendment applies. Reading limit: the portal statement was read from context.json without independently retrieving the live page. The exact type was verified as RealBinomialTheorem using existing compiled Mathlib and the required shared compilation slot.",
+  "artifacts": [
+    "/home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/agent-work/translator-481adb4c-df6c-44e9-a9d0-7cc4e93bf2c9/Check.lean"
+  ]
+}

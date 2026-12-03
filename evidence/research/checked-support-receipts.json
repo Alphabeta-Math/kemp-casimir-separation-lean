@@ -47,6 +47,66 @@
         "Quot.sound"
       ],
       "native_workflow_proof_credit": false
+    },
+    {
+      "claim": "Removing entries cannot increase zero-omitting sign variations",
+      "source": "evidence/research/CheckedVariationSublist.lean",
+      "source_sha256": "d1d58fb5391fb9e3a9aa421349ad586c8370a661cfea0c86a4b9b3acb2ff21c6",
+      "log": "evidence/research/CheckedVariationSublist.log",
+      "log_sha256": "7e410409c65ec47b1cae8651adfc0cc20be7076699703deeae151ce758f38999",
+      "command": "lake env lean -j1 evidence/research/CheckedVariationSublist.lean",
+      "exit_code": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "native_workflow_proof_credit": false
+    },
+    {
+      "claim": "Full weakly decreasing real-list prefix-envelope identity",
+      "source": "evidence/research/CheckedPrefixEnvelope.lean",
+      "source_sha256": "f2b7953da69e6176a613097813b207d6b749d703a7f82dbf4222fc3ac096a9f5",
+      "log": "evidence/research/CheckedPrefixEnvelope.log",
+      "log_sha256": "f3586f33d265cc719159fca496292f291b66b07b5c66738de79b65b9b69e8f9b",
+      "command": "lake env lean -j1 evidence/research/CheckedPrefixEnvelope.lean",
+      "exit_code": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "native_workflow_proof_credit": false
+    },
+    {
+      "claim": "Exact reviewed binomial endpoint connection",
+      "source": "evidence/research/CheckedBinomialConnection.lean",
+      "source_sha256": "2025eb0f72a96e88ba3abcf315bf0f3079c0acb0a697098bb04522e59dfe47e1",
+      "log": "evidence/research/CheckedBinomialConnection.log",
+      "log_sha256": "663c37e6d276835df7bdb2246ca55dd40bcfbf9880b8555046fe6ebd8cba2708",
+      "command": "lake env lean -j1 evidence/research/CheckedBinomialConnection.lean",
+      "exit_code": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "native_workflow_proof_credit": false
+    },
+    {
+      "claim": "Exact reviewed two-list prefix-envelope endpoint connection",
+      "source": "evidence/research/CheckedPrefixConnection.lean",
+      "source_sha256": "ea947430fbdaa7e60b81d6f7bf419fe772aa6a111fc9ce1e8fc03c0c856c9774",
+      "log": "evidence/research/CheckedPrefixConnection.log",
+      "log_sha256": "3ba568c0a9f153ef4f64fb85a0ce07ddb5e26ad36aeadfc6331392564fbeb311",
+      "command": "lake env lean -j1 evidence/research/CheckedPrefixConnection.lean",
+      "exit_code": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "native_workflow_proof_credit": false
     }
   ]
 }

@@ -1,0 +1,28 @@
+evidence/research/CheckedPrefixEnvelope.lean:19:16: warning: This simp argument is unused:
+  i.isLt
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+evidence/research/CheckedPrefixEnvelope.lean:42:4: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+evidence/research/CheckedPrefixEnvelope.lean:73:20: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+evidence/research/CheckedPrefixEnvelope.lean:75:20: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+evidence/research/CheckedPrefixEnvelope.lean:81:25: error: Application type mismatch: The argument
+  fun k x => hupper k
+has type
+  ∀ (k : Fin (d + 1)) (x : ?m.407 k), C k ≤ ∑ i, max (a i - t) 0
+but is expected to have type
+  Finset.Nonempty ?m.404
+in the application
+  Finset.sup'_le fun k x => hupper k
+'KempDraft.prefix_envelope' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
