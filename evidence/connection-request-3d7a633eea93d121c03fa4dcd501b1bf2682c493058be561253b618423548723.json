@@ -1,0 +1,15 @@
+{
+  "accepted": true,
+  "request": {
+    "endpoint": "93a264ec877ee90aaf70aa0f6d93c7ae222a677d83f53aaf9e1cc0d10276ac81",
+    "decision": {
+      "id": "UnitIntervalPowerIntegral",
+      "reason": "Exact reviewed endpoint follows from continuous natural powers being integrable on compact intervals and installed Mathlib integral_pow, specialized to zero and one. The support check does not assign native proof credit.",
+      "proof": "by\n  intro m\n  refine ⟨(continuous_id.pow m).integrableOn_Icc, ?_, ?_⟩\n  · simpa using (integral_pow (a := (0 : Real)) (b := (1 : Real)) (n := m))\n  · positivity",
+      "mathlibImports": [
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+        "Mathlib.Tactic"
+      ]
+    }
+  }
+}

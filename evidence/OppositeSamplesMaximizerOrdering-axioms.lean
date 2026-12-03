@@ -1,0 +1,2 @@
+import Proofs.OppositeSamplesMaximizerOrdering
+#print axioms OppositeSamplesMaximizerOrdering

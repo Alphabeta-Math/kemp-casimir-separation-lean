@@ -1,0 +1,2 @@
+import Proofs.UnitIntervalPowerIntegral
+#print axioms UnitIntervalPowerIntegral

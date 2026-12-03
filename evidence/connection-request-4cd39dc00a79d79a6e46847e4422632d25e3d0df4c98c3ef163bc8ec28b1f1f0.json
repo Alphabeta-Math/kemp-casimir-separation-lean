@@ -1,0 +1,14 @@
+{
+  "accepted": true,
+  "request": {
+    "endpoint": "1a1cb105cf06de36ea8ccb844eb10469e1769e4da15c7d0a019d6c3a66ec39dd",
+    "decision": {
+      "id": "ContinuousNonnegativeZeroIntegral",
+      "reason": "Reuses the already checked proof supplied in native translator evidence/agent-work/translator-1976a4d9-13ab-48c3-94d8-e2a93a12bfe5/CheckTranslation.lean, by contrapositive of installed intervalIntegral.integral_pos. Both independent native endpoint reviews accepted this exact type. Native compiler and coordinator still control proof credit.",
+      "proof": "by\n  intro a b f hab hf hn hi x hx\n  apply le_antisymm _ (hn x hx)\n  by_contra h\n  have hp : 0 < f x := lt_of_not_ge h\n  have hpos := intervalIntegral.integral_pos hab hf\n    (fun y hy => hn y ⟨le_of_lt hy.1, hy.2⟩) ⟨x, hx, hp⟩\n  rw [hi] at hpos\n  exact (lt_irrefl (0 : Real)) hpos\n",
+      "mathlibImports": [
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic"
+      ]
+    }
+  }
+}

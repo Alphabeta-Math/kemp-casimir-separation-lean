@@ -1,0 +1,34 @@
+{
+  "source_sha256": "c084c43a231d0f9a2a9ddf2e927c72fd815152e9450a2273bd5af7144353a4ce",
+  "commands": [
+    [
+      "bash",
+      "/home/lazyinspirit/Projects/workflow-engines/tools/lean-workflow/compile-with-slot.sh",
+      "/run/user/1000/leanworkflow-79abefed027c649d.compile.lock",
+      "/home/lazyinspirit/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean",
+      "-j1",
+      "-o",
+      ".lake/build/lib/lean/Proofs/FiniteRankSchurBialternant.olean",
+      "Proofs/FiniteRankSchurBialternant.lean"
+    ],
+    [
+      "bash",
+      "/home/lazyinspirit/Projects/workflow-engines/tools/lean-workflow/compile-with-slot.sh",
+      "/run/user/1000/leanworkflow-79abefed027c649d.compile.lock",
+      "/home/lazyinspirit/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean",
+      "-j1",
+      "evidence/FiniteRankSchurBialternant-axioms.lean"
+    ]
+  ],
+  "build": {
+    "code": 0,
+    "output": ""
+  },
+  "axioms": {
+    "code": 0,
+    "output": "'FiniteRankSchurBialternant' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "ok": true,
+  "workspace_sha256": "5f62742789f6377ee8acd53eca7f0be311848bf5398a9d45804f10e5f6f234a8",
+  "olean_sha256": "5640e6fe2293df625ba028450b95faa6d2a48b689621f8bcdaaa918ec9aecba6"
+}

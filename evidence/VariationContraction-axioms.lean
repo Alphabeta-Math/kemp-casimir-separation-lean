@@ -1,0 +1,2 @@
+import Proofs.VariationContraction
+#print axioms VariationContraction

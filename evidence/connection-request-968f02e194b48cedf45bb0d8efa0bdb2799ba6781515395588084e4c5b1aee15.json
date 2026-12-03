@@ -1,0 +1,13 @@
+{
+  "accepted": true,
+  "request": {
+    "endpoint": "c4f07e02cd4d523925657b9e6342a550df824ff4ac3b0acc2226fc1c72132d48",
+    "decision": {
+      "id": "FiniteRankSchurBialternant",
+      "reason": "Both native reviewers accepted the exact dependent-pair definition whose complete value was already checked in evidence/agent-work/translator-ec353edc-7381-4973-abdc-278a76434cda/Check.lean. The body constructs the real TauCeti diagramSchurPoly and proves its bialternant, vanishing and rank-zero properties from compiled TauCeti b2350004c40546f72a9ed4f47921b94b9517174e. No support or deferred proof obligation is assumed. Native compiler and axiom audit must register the exact definition.",
+      "mathlibImports": [
+        "Mathlib.RingTheory.Localization.FractionRing"
+      ]
+    }
+  }
+}

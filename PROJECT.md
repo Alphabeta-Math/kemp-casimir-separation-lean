@@ -2,7 +2,7 @@
 
 ## VariationContraction: Proposition 1 (Variation contraction)
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -79,7 +79,7 @@ Files: [reviewed translation](translations/VariationContraction.json), [proof](P
 
 ## PrefixEnvelopeIdentity: Prefix envelopes (unnumbered identity)
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -161,7 +161,7 @@ Files: [reviewed translation](translations/PrefixEnvelopeIdentity.json), [proof]
 
 ## OppositeSamplesMaximizerOrdering: Two opposite samples (unnumbered maximizing-index result)
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -492,7 +492,7 @@ Files: [reviewed translation](translations/SeparatingPolynomialForHingeDifferenc
 
 ## HingeMomentIntegralIdentity: Moment identity (unnumbered integral result)
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -1113,8 +1113,60 @@ No Alphabeta Math source recorded.
 
 ### Lean statement
 
+Translation source: article. Article endpoint SharpChargeSeparationAtSizeEighty: Cumulative-row sign changes separate half-BPS charge data (3 December 2026), section 6, second example, printed/PDF pp. 4–5, with the section 1 moment/sign-change conventions and section 4 shifted-row and actual Specht class-sum conventions. Source: https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/raw/main/paper/kemp-casimir-separation.pdf#page=4. The references (4.16)–(4.17) identify the example in Kemp's older source, not equation numbers in this article. Read the complete local six-page PDF and accompanying TeX, the complete local paper/source-status-and-corrections.txt corresponding to input.defectReport, and the character-bridge, proof-geometry, alternant-route and final-English-audit research reports. The defect report identifies no statement defect in this exact example. The reported low-degree normalization error, cycle-index terminology ambiguity and slide transcription typo do not change its statement. The final English audit independently confirms this pair's displayed numerical data. The article remains authoritative; no portal substitution or missing correction is required. Local sources were accessible; live GitHub URLs and the external original Kemp/Lassalle sources were not independently retrieved in this translation pass.
+
+Both complete row lists occur literally. Nat.Partition.ofSums constructs partitions of exactly 80 with those multisets of positive parts; since the displayed lists are weakly decreasing, they specify precisely the article partitions. The embedded decide proofs certify only the two finite sums needed to construct these data. Both sizes are also retained as explicit conclusions. YoungDiagram.rowLen supplies zero padding, so Fin 16 is the common padded length (the second partition has 15 nonzero rows). Fin.val i represents source row index i+1, and subtraction is in Real, retaining negative shifted rows. P is the finite shifted power sum, including degree zero. The s definition enumerates all unshifted row-prefix differences j=0,...,16 in order, including both zero endpoints. List.signVariations omits zeros and counts adjacent changes of nonzero sign, exactly the article convention. Agreement through degree six includes every natural degree 0 through 6; the degree-seven difference uses lambda minus mu with the displayed positive sign.
+
+For every partition nu, t uses TauCeti.spechtModuleℂ nu and the action of the actual finite class sum: Mathlib cycleType omits fixed points, so cycleType sigma={k}, for 2<=k<=80, specifies exactly one k-cycle and 80-k fixed points. Each such permutation occurs once. LinearMap.trace divided by Module.finrank is the article class-sum eigenvalue over Complex. The absolute T_7 values, their quotient difference, equality of all charges of indices 2 through 6, non-equality at 7, and 7=s+2 retain the full sharpness claim. No unconstrained charge parameter or character-moment bridge hypothesis is introduced. The owner's explicit convention in input.request requires these actual class-sum charges; it agrees with the article and is not a material owner amendment to this endpoint. No amendment request ID was supplied or needed.
+
+The exact type elaborated successfully under the internal ID SharpChargeSeparationAtSizeEighty in Check.lean using the already compiled TauCeti.RepresentationTheory.Symmetric.Specht.Complex, TauCeti.Combinatorics.Young.BetaNumbers, Mathlib.GroupTheory.Perm.Cycle.Type and Mathlib.Data.List.SignVariations modules. The required shared compilation-slot command returned exit 0, with a 180-second compiler timeout placed after slot acquisition. No upstream build or new prerequisite was introduced. This checks only the proposition's elaboration and the finite partition constructors, not a proof of its moment, sign-change or actual-character conclusions. Only the selected endpoint and its defining conventions are translated; individual proof steps are omitted. [Defect report](https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/blob/main/paper/source-status-and-corrections.txt).
+
 ```lean
--- pending
+theorem SharpChargeSeparationAtSizeEighty : let rowsLam : List Nat :=
+  [16, 12, 12, 8, 4, 4, 4, 4, 3, 3, 3, 3, 1, 1, 1, 1]
+let rowsMu : List Nat :=
+  [15, 15, 9, 7, 6, 6, 4, 3, 3, 2, 2, 2, 2, 2, 2]
+let lam : Nat.Partition 80 :=
+  Nat.Partition.ofSums 80 (rowsLam : Multiset Nat) (by decide)
+let mu : Nat.Partition 80 :=
+  Nat.Partition.ofSums 80 (rowsMu : Multiset Nat) (by decide)
+let a : Fin 16 → Real := fun i =>
+  (YoungDiagram.rowLen (YoungDiagram.ofPartition lam) (Fin.val i) : Real) -
+    ((Fin.val i + 1 : Nat) : Real)
+let b : Fin 16 → Real := fun i =>
+  (YoungDiagram.rowLen (YoungDiagram.ofPartition mu) (Fin.val i) : Real) -
+    ((Fin.val i + 1 : Nat) : Real)
+let P : (Fin 16 → Real) → Nat → Real := fun v r =>
+  Finset.sum (Finset.univ : Finset (Fin 16)) (fun i => v i ^ r)
+let s : Nat := List.signVariations
+  (List.ofFn (fun j : Fin 17 =>
+    Finset.sum
+      (Finset.filter (fun i : Fin 16 => Fin.val i < Fin.val j)
+        (Finset.univ : Finset (Fin 16)))
+      (fun i =>
+        (YoungDiagram.rowLen (YoungDiagram.ofPartition lam) (Fin.val i) : Real) -
+        (YoungDiagram.rowLen (YoungDiagram.ofPartition mu) (Fin.val i) : Real))))
+let t : Nat.Partition 80 → Nat → Complex := fun nu k =>
+  let S := TauCeti.spechtModuleℂ nu
+  let cycleClass : Finset (Equiv.Perm (Fin 80)) :=
+    Finset.filter
+      (fun σ : Equiv.Perm (Fin 80) =>
+        Equiv.Perm.cycleType σ = ({k} : Multiset Nat))
+      (Finset.univ : Finset (Equiv.Perm (Fin 80)))
+  let T : Module.End Complex S :=
+    Finset.sum cycleClass (fun σ => FDRep.ρ S σ)
+  LinearMap.trace Complex S T / (Module.finrank Complex S : Complex)
+List.sum rowsLam = 80 ∧
+List.sum rowsMu = 80 ∧
+s = 5 ∧
+(∀ r : Nat, r ≤ 6 → P a r = P b r) ∧
+P a 7 - P b 7 = (38102400 : Real) ∧
+(∀ k : Nat, 2 ≤ k → k < 7 → t lam k = t mu k) ∧
+t lam 7 = (872000 : Complex) ∧
+t mu 7 = (-4571200 : Complex) ∧
+t lam 7 - t mu 7 = (38102400 : Complex) / (7 : Complex) ∧
+t lam 7 ≠ t mu 7 ∧
+(7 : Nat) = s + 2
 ```
 
 Immediate internal dependencies: FrobeniusSingleCycleFormula, FirstDifferingChargeEqualsFirstDifferingShiftedMoment.
@@ -1123,7 +1175,7 @@ Existing repository dependencies: none.
 
 Immediate external dependencies: none declared (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
-Files: [proof](Proofs/SharpChargeSeparationAtSizeEighty.lean), [compilation evidence](evidence/SharpChargeSeparationAtSizeEighty-compile.json).
+Files: [reviewed translation](translations/SharpChargeSeparationAtSizeEighty.json), [proof](Proofs/SharpChargeSeparationAtSizeEighty.lean), [compilation evidence](evidence/SharpChargeSeparationAtSizeEighty-compile.json).
 
 ## ExactArithmeticChecksThroughSizeThirtyFive: Finite exact-arithmetic verification through size 35 (unnumbered reported check)
 
@@ -1272,7 +1324,7 @@ Files: [reviewed translation](translations/CorrectedThirdCycleClassSumNormalizat
 
 ## RealBinomialTheorem: The binomial theorem in the real numbers
 
-Prerequisite; pending.
+Prerequisite; compiled and axiom-checked.
 
 ### Article
 
@@ -1302,7 +1354,7 @@ Files: [reviewed translation](translations/RealBinomialTheorem.json), [proof](Pr
 
 ## UnitIntervalPowerIntegral: Integral of a natural power on the unit interval
 
-Prerequisite; pending.
+Prerequisite; compiled and axiom-checked.
 
 ### Article
 
@@ -1332,7 +1384,7 @@ Files: [reviewed translation](translations/UnitIntervalPowerIntegral.json), [pro
 
 ## ContinuousNonnegativeZeroIntegral: A continuous nonnegative function with zero integral vanishes
 
-Prerequisite; pending.
+Prerequisite; compiled and axiom-checked.
 
 ### Article
 
@@ -1367,7 +1419,7 @@ Files: [reviewed translation](translations/ContinuousNonnegativeZeroIntegral.jso
 
 ## FiniteRankSchurBialternant: Finite-rank Schur polynomial from bialternants
 
-Prerequisite; pending.
+Prerequisite; compiled and axiom-checked.
 
 ### Article
 

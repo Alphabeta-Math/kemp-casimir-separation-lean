@@ -1,0 +1,2 @@
+import Proofs.ContinuousNonnegativeZeroIntegral
+#print axioms ContinuousNonnegativeZeroIntegral

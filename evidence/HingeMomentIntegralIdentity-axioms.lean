@@ -1,0 +1,2 @@
+import Proofs.HingeMomentIntegralIdentity
+#print axioms HingeMomentIntegralIdentity

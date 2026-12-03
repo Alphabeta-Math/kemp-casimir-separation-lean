@@ -410,3 +410,35 @@ lean-workflow: 2026-12-03T09:51:25.059Z finish reviewer-2 ExactArithmeticChecksT
 lean-workflow: 2026-12-03T09:51:26.991Z finish reviewer-1 SharpChargeSeparationAtSizeEighty
 lean-workflow: 2026-12-03T09:51:42.678Z running reviewer-2 SharpChargeSeparationAtSizeEighty
 lean-workflow: 2026-12-03T09:52:12.679Z running reviewer-2 SharpChargeSeparationAtSizeEighty
+lean-workflow: 2026-12-03T09:52:42.690Z running reviewer-2 SharpChargeSeparationAtSizeEighty
+lean-workflow: 2026-12-03T09:53:05.764Z finish reviewer-2 SharpChargeSeparationAtSizeEighty
+lean-workflow: queued connection for PrefixEnvelopeIdentity
+lean-workflow: queued connection for UnitIntervalPowerIntegral
+lean-workflow: queued connection for ContinuousNonnegativeZeroIntegral
+lean-workflow: queued connection for HingeMomentIntegralIdentity
+lean-workflow: queued connection for KempChargeSeparationBound
+lean-workflow: queued connection for RealBinomialTheorem
+lean-workflow: queued connection for FiniteRankSchurBialternant
+lean-workflow: queued connection for OppositeSamplesMaximizerOrdering
+lean-workflow: queued connection for MomentSeparation
+lean-workflow: queued connection for VariationContraction
+lean-workflow: 2026-12-03T09:53:05.847Z start proof-coordinator
+lean-workflow: 2026-12-03T09:53:35.847Z running proof-coordinator
+lean-workflow: 2026-12-03T09:54:05.847Z running proof-coordinator
+lean-workflow: 2026-12-03T09:54:35.847Z running proof-coordinator
+lean-workflow: 2026-12-03T09:55:05.847Z running proof-coordinator
+lean-workflow: 2026-12-03T09:55:35.848Z running proof-coordinator
+lean-workflow: 2026-12-03T09:56:05.849Z running proof-coordinator
+lean-workflow: 2026-12-03T09:56:35.850Z running proof-coordinator
+lean-workflow: 2026-12-03T09:57:05.851Z running proof-coordinator
+lean-workflow: 2026-12-03T09:57:35.852Z running proof-coordinator
+lean-workflow: 2026-12-03T09:58:05.853Z running proof-coordinator
+lean-workflow: 2026-12-03T09:58:35.854Z running proof-coordinator
+lean-workflow: 2026-12-03T09:59:05.855Z running proof-coordinator
+lean-workflow: 2026-12-03T09:59:35.855Z running proof-coordinator
+lean-workflow: 2026-12-03T10:00:05.855Z running proof-coordinator
+lean-workflow: 2026-12-03T10:00:35.856Z running proof-coordinator
+lean-workflow: 2026-12-03T10:01:05.857Z running proof-coordinator
+lean-workflow: 2026-12-03T10:01:35.858Z running proof-coordinator
+lean-workflow: 2026-12-03T10:01:52.761Z finish proof-coordinator
+lean-workflow: 2026-12-03T10:01:52.794Z start proof-main FrobeniusSingleCycleFormula

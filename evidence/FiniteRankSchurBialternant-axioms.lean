@@ -1,0 +1,2 @@
+import Proofs.FiniteRankSchurBialternant
+#print axioms FiniteRankSchurBialternant

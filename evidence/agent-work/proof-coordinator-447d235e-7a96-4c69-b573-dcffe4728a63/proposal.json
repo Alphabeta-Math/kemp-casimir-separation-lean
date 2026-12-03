@@ -1,0 +1,529 @@
+{
+  "routes": [
+    {
+      "id": "PrefixEnvelopeIdentity",
+      "deps": [],
+      "available": [
+        {
+          "module": "evidence.research.CheckedPrefixEnvelope",
+          "declaration": "KempDraft.prefix_envelope",
+          "revision": "sha256:f2b7953da69e6176a613097813b207d6b749d703a7f82dbf4222fc3ac096a9f5",
+          "url": "file:///home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/research/CheckedPrefixEnvelope.lean",
+          "use": "Checked one-list theorem for every d, Antitone a, and real t, including d=0. Source/log hashes match checked-support-receipts.json; standard axioms only. Standalone source is not an installed import: reuse its existing helper body as already done in the queued Proofs module."
+        },
+        {
+          "module": "Mathlib.Order.UpperLower.Basic",
+          "declaration": "IsLowerSet.eq_univ_or_Iio",
+          "revision": "048fffa1dbcd080d3058fab41d8c188168595c22",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/048fffa1dbcd080d3058fab41d8c188168595c22/Mathlib/Order/UpperLower/Basic.lean#L256",
+          "use": "The strictly positive index set is lower because a is antitone. On Fin d, WellFoundedLT gives either all indices or an initial segment; equality entries contribute zero."
+        }
+      ],
+      "approach": "Reconstruction, not verification: context.proved and externalLeanVerifications are empty; there are no stalls, blockerArtifacts, or workspaceBlockers. All 17 existing IDs and edges are retained; no new prerequisite is proposed. The five dependency-free items are already active; let the engine process their queued connections first. For this endpoint reuse the queued exact two-list wrapper of KempDraft.prefix_envelope; do not re-author it. The inspected Proofs body proves the prefix cardinality at j=d separately, bounds every prefix by the hinge sum, and supplies a cut attaining the maximum. This replicates English section 2 step 1, including empty prefixes, weak decrease, and ties. InspectSuppliers.lean imported the existing compiled Proofs module successfully under the pinned environment; native registration/axiom decisions remain with the engine. No proofHash was supplied in this reconstruct context, so none is asserted. The diagnostic import/type check exited 0 through compile-with-slot.sh with timeout 180s after slot acquisition; no slot-wait timeout or upstream build occurred. Receipt: file:///tmp/lean-agent-fl7Mgx/InspectSuppliers.log (sha256 673c3b8007e745581967a70aae8e54ec4c294491e12f5419cb019a9ab6926b98). Local source/log pairs cited below were checked against checked-support-receipts.json; all 18 pairs matched. These records remain local evidence, not native proof credit."
+    },
+    {
+      "id": "UnitIntervalPowerIntegral",
+      "deps": [],
+      "available": [
+        {
+          "module": "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+          "declaration": "integral_pow",
+          "revision": "048fffa1dbcd080d3058fab41d8c188168595c22",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/048fffa1dbcd080d3058fab41d8c188168595c22/Mathlib/Analysis/SpecialFunctions/Integrals/Basic.lean#L173",
+          "use": "integral_pow applies to arbitrary real endpoints and every natural exponent; specialize a=0,b=1. It proves the integral equality, not the separate integrability/positive-denominator conjuncts."
+        },
+        {
+          "module": "Mathlib.MeasureTheory.Function.LocallyIntegrable",
+          "declaration": "Continuous.integrableOn_Icc",
+          "revision": "048fffa1dbcd080d3058fab41d8c188168595c22",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/048fffa1dbcd080d3058fab41d8c188168595c22/Mathlib/MeasureTheory/Function/LocallyIntegrable.lean#L609",
+          "use": "continuous_id.pow m supplies continuity; the theorem gives IntegrableOn on the closed compact interval. Positivity of the cast of m+1 is elementary."
+        }
+      ],
+      "approach": "Active queued connection: reuse Proofs/UnitIntervalPowerIntegral.lean and CheckedUnitIntegralConnection.lean. Its three conjuncts already match the reviewed type: integrability on Icc, interval-integral value, and positive natural denominator. English integration is represented by mathlib interval integrals of continuous functions. Process compilation and axiom audit in its assigned workspace; no upstream build or new authoring is needed."
+    },
+    {
+      "id": "ContinuousNonnegativeZeroIntegral",
+      "deps": [],
+      "available": [
+        {
+          "module": "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+          "declaration": "intervalIntegral.integral_pos",
+          "revision": "048fffa1dbcd080d3058fab41d8c188168595c22",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/048fffa1dbcd080d3058fab41d8c188168595c22/Mathlib/MeasureTheory/Integral/IntervalIntegral/Basic.lean#L1400",
+          "use": "For a<b, ContinuousOn f (Icc a b), nonnegativity on Ioc, and a positive value anywhere in Icc, integral_pos gives a positive interval integral. The reviewed nonnegativity on Icc implies the Ioc premise."
+        }
+      ],
+      "approach": "Active queued connection: preserve the existing proof in Proofs/ContinuousNonnegativeZeroIntegral.lean. If f x is nonzero, the pointwise nonnegativity makes it positive; integral_pos contradicts the zero integral. This handles endpoint values using continuity and retains the indispensable strict a<b hypothesis. Exact source and compiled import were inspected; the engine owns final proof/axiom credit."
+    },
+    {
+      "id": "RealBinomialTheorem",
+      "deps": [],
+      "available": [
+        {
+          "module": "Mathlib.Data.Nat.Choose.Sum",
+          "declaration": "add_pow",
+          "revision": "048fffa1dbcd080d3058fab41d8c188168595c22",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/048fffa1dbcd080d3058fab41d8c188168595c22/Mathlib/Data/Nat/Choose/Sum.lean#L76",
+          "use": "Generic [CommSemiring R] theorem specializes to Real. Its summand is x^k*y^(n-k)*choose n k; commutativity reorders it to the reviewed coefficient-first summand."
+        }
+      ],
+      "approach": "Active queued connection: use the existing one-line specialization in Proofs/RealBinomialTheorem.lean. It matches every n, including zero. Reuse this actual real statement for common translation in MomentSeparation. The generic external add_pow remains independently available over Q or C for the character branch; no edge from that branch to this real-only endpoint is necessary."
+    },
+    {
+      "id": "FiniteRankSchurBialternant",
+      "deps": [],
+      "available": [
+        {
+          "module": "TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Bialternant",
+          "declaration": "TauCeti.diagramSchurPoly_mul_alternant",
+          "revision": "b2350004c40546f72a9ed4f47921b94b9517174e",
+          "url": "https://github.com/TauCetiProject/TauCeti/blob/b2350004c40546f72a9ed4f47921b94b9517174e/TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/Bialternant.lean#L273",
+          "use": "For [CommRing R], N, and a diagram with colLen 0<=N, gives diagramSchurPoly times the staircase alternant equals the beta-number alternant. Specialize R=Int and unfold betaNumber_def only."
+        },
+        {
+          "module": "TauCeti.RingTheory.MvPolynomial.Symmetric.Alternant",
+          "declaration": "TauCeti.alternant_ne_zero_of_injective",
+          "revision": "b2350004c40546f72a9ed4f47921b94b9517174e",
+          "url": "https://github.com/TauCetiProject/TauCeti/blob/b2350004c40546f72a9ed4f47921b94b9517174e/TauCeti/RingTheory/MvPolynomial/Symmetric/Alternant.lean#L155",
+          "use": "Requires a finite decidable alphabet, a nontrivial commutative coefficient ring, and injective exponents. Applied to the staircase over Int, proves the polynomial denominator is nonzero."
+        },
+        {
+          "module": "TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Bialternant",
+          "declaration": "TauCeti.injective_staircase",
+          "revision": "b2350004c40546f72a9ed4f47921b94b9517174e",
+          "url": "https://github.com/TauCetiProject/TauCeti/blob/b2350004c40546f72a9ed4f47921b94b9517174e/TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/Bialternant.lean#L260",
+          "use": "Injectivity of j:Fin N -> N-1-j, including empty N=0; supplies the preceding theorem."
+        },
+        {
+          "module": "TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Basic",
+          "declaration": "TauCeti.diagramSchurPoly_eq_zero_of_lt_colLen",
+          "revision": "b2350004c40546f72a9ed4f47921b94b9517174e",
+          "url": "https://github.com/TauCetiProject/TauCeti/blob/b2350004c40546f72a9ed4f47921b94b9517174e/TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/Basic.lean#L232",
+          "use": "For a commutative semiring, N<colLen 0 forces the chosen diagramSchurPoly to vanish. This supplies the low-rank branch, not an extra rank hypothesis."
+        }
+      ],
+      "approach": "Active queued definition: reuse the inspected exact dependent-pair body in Proofs/FiniteRankSchurBialternant.lean. It chooses s=TauCeti.diagramSchurPoly N Int (ofPartition lam), the actual two determinant alternants, proves denominator nonzero, then passes to FractionRing via injectivity and eq_div_iff. N=0 uses det_isEmpty; no evaluated Vandermonde is divided by. The queued import correction already includes TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Bialternant; keep it in the consumer workspace. Its chosen s is definitionally meaningful, whereas the abstract dependent-pair type alone would not identify an arbitrary witness with TauCeti.schurPoly. Frobenius authors must connect that chosen value or use the verified named bialternant theorem, recording actual use at verification."
+    },
+    {
+      "id": "OppositeSamplesMaximizerOrdering",
+      "deps": [
+        "PrefixEnvelopeIdentity"
+      ],
+      "available": [
+        {
+          "module": "Proofs.PrefixEnvelopeIdentity",
+          "declaration": "PrefixEnvelopeIdentity",
+          "revision": "sha256:834472481a3315edd95149ba2985ef2d77b66e298aeef9ed4c639bfb104a7ccd",
+          "url": "file:///home/lazyinspirit/Projects/kemp-casimir-separation-lean/Proofs/PrefixEnvelopeIdentity.lean",
+          "use": "The exact two-list envelope equality yields a bound A r-r*t<=F_a t and its b analogue for every prefix r. Existing compiled import was checked; native status is still governed by the queue."
+        }
+      ],
+      "approach": "Queued connection after PrefixEnvelopeIdentity: preserve Proofs/OppositeSamplesMaximizerOrdering.lean. It derives the two same-prefix signs and cross-prefix inequalities, then uses (j-k)(t-u)<0 to force j<k. The second conjunct exchanges the dominating sides. This exactly follows English section 2 step 2 and works for every supplied maximizing j,k; do not add uniqueness, strict decrease, or equal-sum assumptions. Connect the exact Proofs.PrefixEnvelopeIdentity module in this workspace and let the existing candidate compile/audit."
+    },
+    {
+      "id": "HingeMomentIntegralIdentity",
+      "deps": [
+        "UnitIntervalPowerIntegral"
+      ],
+      "available": [
+        {
+          "module": "evidence.research.CheckedHingeIntegral",
+          "declaration": "KempDraft.hinge_power_integral",
+          "revision": "sha256:ff5c86757496b65baae1a2464a58138f0a0934cdb81f5214567287d9bbdd3125",
+          "url": "file:///home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/research/CheckedHingeIntegral.lean",
+          "use": "Checked for all r:Nat and 0<=x<=M: integral_0^M t^r*max(x-t,0)=x^(r+2)/((r+1)(r+2)), with casts into Real. Receipt hashes match and log records standard axioms only. Standalone source; its proof has already been incorporated in the queued endpoint."
+        },
+        {
+          "module": "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+          "declaration": "integral_pow",
+          "revision": "048fffa1dbcd080d3058fab41d8c188168595c22",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/048fffa1dbcd080d3058fab41d8c188168595c22/Mathlib/Analysis/SpecialFunctions/Integrals/Basic.lean#L173",
+          "use": "Use the arbitrary-endpoint theorem on 0..x for powers r and r+1 after splitting the hinge integral at x. The unit-interval endpoint alone is weaker than the formula actually used."
+        },
+        {
+          "module": "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+          "declaration": "intervalIntegral.integral_finsetSum",
+          "revision": "048fffa1dbcd080d3058fab41d8c188168595c22",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/048fffa1dbcd080d3058fab41d8c188168595c22/Mathlib/MeasureTheory/Integral/IntervalIntegral/Basic.lean#L785",
+          "use": "Requires interval integrability of each summand on the chosen endpoints. Continuous finite hinge-power integrands supply it; no exchange of infinite sums is involved."
+        }
+      ],
+      "approach": "Queued connection after UnitIntervalPowerIntegral: retain the inspected Proofs body and its named scalar and finite-sum helpers. It proves the x..M tail is zero, rewrites the 0..x integrand as x*t^r-t^(r+1), uses integral_pow twice, and clears only the positive symbolic denominators. Sum over each list, subtract, and apply moment agreement at r+2 using r<=s. Do not expand symbolic Fin d filters or demand assumptions unused by the scalar formula. The existing UnitIntervalPowerIntegral edge is retained for queue intake; the current body imports that module but calls integral_pow directly, so verification should remove that edge if the elaborated proof confirms the endpoint declaration is unused. Compilation/axiom holds belong to the engine, not a new route hold."
+    },
+    {
+      "id": "FrobeniusSingleCycleFormula",
+      "deps": [
+        "FiniteRankSchurBialternant"
+      ],
+      "available": [
+        {
+          "module": "TauCeti.RepresentationTheory.Symmetric.FrobeniusCharacteristic",
+          "declaration": "TauCeti.psumPart_eq_sum_spechtCharValue_smul_schurPoly",
+          "revision": "b2350004c40546f72a9ed4f47921b94b9517174e",
+          "url": "https://github.com/TauCetiProject/TauCeti/blob/b2350004c40546f72a9ed4f47921b94b9517174e/TauCeti/RepresentationTheory/Symmetric/FrobeniusCharacteristic.lean#L176",
+          "use": "For finite alphabet sigma and any commutative ring R, psumPart rho equals the sum of the actual integer Specht character values times schurPoly. Use rho with parts k :: replicate (n-k) 1; this is the starting character identity, not the requested Laurent formula."
+        },
+        {
+          "module": "TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Bialternant",
+          "declaration": "TauCeti.schurPoly_mul_alternant",
+          "revision": "b2350004c40546f72a9ed4f47921b94b9517174e",
+          "url": "https://github.com/TauCetiProject/TauCeti/blob/b2350004c40546f72a9ed4f47921b94b9517174e/TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/Bialternant.lean#L311",
+          "use": "Multiply the Frobenius expansion by the staircase alternant on Fin d, respecting row-count<=d. Terms with too many rows vanish by Schur.Basic; for Fin d account for the equivFin renaming. Reuse FiniteRankSchurBialternant and its chosen diagramSchurPoly connection."
+        },
+        {
+          "module": "TauCeti.RingTheory.MvPolynomial.Symmetric.Alternant",
+          "declaration": "TauCeti.coeff_alternant",
+          "revision": "b2350004c40546f72a9ed4f47921b94b9517174e",
+          "url": "https://github.com/TauCetiProject/TauCeti/blob/b2350004c40546f72a9ed4f47921b94b9517174e/TauCeti/RingTheory/MvPolynomial/Symmetric/Alternant.lean#L114",
+          "use": "Finite decidable alphabet and CommRing R are required. Gives the signed permutation coefficient sum for arbitrary exponents; use it for finite multinomial/factorial-determinant extraction, keeping zero coefficients for negative requested exponents explicit."
+        },
+        {
+          "module": "TauCeti.RingTheory.MvPolynomial.Symmetric.Alternant",
+          "declaration": "TauCeti.coeff_alternant_of_injective",
+          "revision": "b2350004c40546f72a9ed4f47921b94b9517174e",
+          "url": "https://github.com/TauCetiProject/TauCeti/blob/b2350004c40546f72a9ed4f47921b94b9517174e/TauCeti/RingTheory/MvPolynomial/Symmetric/Alternant.lean#L137",
+          "use": "For injective exponents alpha, the coefficient of alpha composed with a permutation is its sign. Strict beta-number decrease supplies injectivity; beta-number recovery supplies uniqueness of the selected partition."
+        },
+        {
+          "module": "TauCeti.RepresentationTheory.Symmetric.Specht.Character",
+          "declaration": "TauCeti.spechtCharValue_eq_spechtChar",
+          "revision": "b2350004c40546f72a9ed4f47921b94b9517174e",
+          "url": "https://github.com/TauCetiProject/TauCeti/blob/b2350004c40546f72a9ed4f47921b94b9517174e/TauCeti/RepresentationTheory/Symmetric/Specht/Character.lean#L177",
+          "use": "Requires h_sigma: ConjClasses.mk sigma = partitionEquivConjClasses n rho. Prove that premise from the actual cycle filter; it is not supplied merely by naming rho."
+        },
+        {
+          "module": "TauCeti.RepresentationTheory.Symmetric.Partitions",
+          "declaration": "TauCeti.parts_partitionEquivConjClasses_symm_mk",
+          "revision": "b2350004c40546f72a9ed4f47921b94b9517174e",
+          "url": "https://github.com/TauCetiProject/TauCeti/blob/b2350004c40546f72a9ed4f47921b94b9517174e/TauCeti/RepresentationTheory/Symmetric/Partitions.lean#L152",
+          "use": "The inverse class-to-partition map has parts sigma.partition.parts. Together with parts_partition and cycleType={k}, this proves the class-index premise needed by spechtCharValue_eq_spechtChar."
+        },
+        {
+          "module": "TauCeti.RepresentationTheory.Symmetric.Specht.Complex",
+          "declaration": "TauCeti.character_spechtModuleℂ_intCast",
+          "revision": "b2350004c40546f72a9ed4f47921b94b9517174e",
+          "url": "https://github.com/TauCetiProject/TauCeti/blob/b2350004c40546f72a9ed4f47921b94b9517174e/TauCeti/RepresentationTheory/Symmetric/Specht/Complex.lean#L111",
+          "use": "Exactly (spechtModuleComplex lam).character sigma = Int.cast (spechtChar lam sigma); this closes scalar extension to the actual complex representation without reconstructing that proof."
+        },
+        {
+          "module": "TauCeti.RepresentationTheory.Symmetric.Specht.Complex",
+          "declaration": "TauCeti.finrank_spechtModuleℂ",
+          "revision": "b2350004c40546f72a9ed4f47921b94b9517174e",
+          "url": "https://github.com/TauCetiProject/TauCeti/blob/b2350004c40546f72a9ed4f47921b94b9517174e/TauCeti/RepresentationTheory/Symmetric/Specht/Complex.lean#L116",
+          "use": "Complex Specht dimension equals rational Specht dimension; transport the dimension normalization explicitly."
+        },
+        {
+          "module": "TauCeti.RepresentationTheory.Symmetric.Specht.Character",
+          "declaration": "TauCeti.spechtChar_one",
+          "revision": "b2350004c40546f72a9ed4f47921b94b9517174e",
+          "url": "https://github.com/TauCetiProject/TauCeti/blob/b2350004c40546f72a9ed4f47921b94b9517174e/TauCeti/RepresentationTheory/Symmetric/Specht/Character.lean#L124",
+          "use": "spechtChar lam 1 is the integer cast of the rational dimension. Use the identity-cycle coefficient specialization to normalize the single-cycle character."
+        },
+        {
+          "module": "TauCeti.RepresentationTheory.Symmetric.Specht.Character",
+          "declaration": "TauCeti.spechtChar_one_pos",
+          "revision": "b2350004c40546f72a9ed4f47921b94b9517174e",
+          "url": "https://github.com/TauCetiProject/TauCeti/blob/b2350004c40546f72a9ed4f47921b94b9517174e/TauCeti/RepresentationTheory/Symmetric/Specht/Character.lean#L128",
+          "use": "Positive integer spechtChar lam 1 gives nonzero rational and complex dimensions before division."
+        },
+        {
+          "module": "Mathlib.GroupTheory.Perm.Centralizer",
+          "declaration": "Equiv.Perm.card_of_cycleType_singleton",
+          "revision": "048fffa1dbcd080d3058fab41d8c188168595c22",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/048fffa1dbcd080d3058fab41d8c188168595c22/Mathlib/GroupTheory/Perm/Centralizer.lean#L714",
+          "use": "Newly replayed exact compiled supplier: for a finite decidable alpha, 2<=k and k<=card alpha, the actual filter cycleType={k} has cardinal (k-1)!*choose(card alpha,k). On Fin n, convert this to (n)_k/k by factorial arithmetic. Its axiom check is standard-only in InspectSuppliers.log."
+        }
+      ],
+      "approach": "Author this existing endpoint once FiniteRankSchurBialternant is available; it is independent of the real-list branch. No exact compiled single-cycle Laurent theorem was found. Follow the checked English Frobenius method and the retained alternant-route-supplement: extract the beta_lam coefficient in p_k*p_1^(n-k)*a_delta, use alternant coefficients to obtain a finite signed factorial determinant, specialize to the identity for dimension, and derive k*t_k=sum_i D_i with D_i=(a_i+d)_k*product_{j!=i}(a_i-a_j-k)/(a_i-a_j). Prove finite coefficient isolation (other partitions vanish), the determinant evaluation, invalid bead-move zeros, and all factorial/cast cancellations locally; these are still genuine gaps. The exact class-size supplier above removes the need to re-count the class. Sum traces of FDRep.rho, identify each character using the supplied class-index equality and complex-character theorem, and divide only after positive dimension is established. Finally cancel the padding factors to rewrite (z)_k F(z-k)/F(z)=(z+d)_k*product_i (z-a_i-k)/(z-a_i); use pairwise distinct a_i to prove partial fractions and coefficient=sum residues=-k*sum_i D_i. In the reviewed LaurentSeries convention z=single(-1) 1, the requested z^-1 coefficient is HahnSeries.coeff at +1. Prove the rational-function-to-Laurent embedding and nonzero leading factors; do not reverse this index or assume analytic convergence. d can exceed n, so retain arbitrary zero padding. Departing from the English citation to an explicit finite alternant derivation is necessary because the classical input is not an available exact Lean theorem; record this provenance and remaining reductions in proof comments. Source-only MurnaghanNakayama/HookLength files are not compiled suppliers and must not trigger upstream rebuilds. Physicslib and the inspected Mackey declarations do not supply this formula; no dependency on them is asserted. Keep all new helpers within this endpoint/module and the existing plan. Check small named symbolic lemmas, not a giant unfolded determinant or permutation enumeration."
+    },
+    {
+      "id": "VariationContraction",
+      "deps": [
+        "PrefixEnvelopeIdentity",
+        "OppositeSamplesMaximizerOrdering"
+      ],
+      "available": [
+        {
+          "module": "Proofs.PrefixEnvelopeIdentity",
+          "declaration": "PrefixEnvelopeIdentity",
+          "revision": "sha256:834472481a3315edd95149ba2985ef2d77b66e298aeef9ed4c639bfb104a7ccd",
+          "url": "file:///home/lazyinspirit/Projects/kemp-casimir-separation-lean/Proofs/PrefixEnvelopeIdentity.lean",
+          "use": "Provides an attained maximum on the nonempty Fin(d+1) prefix type for each sample, with both lists weakly decreasing."
+        },
+        {
+          "module": "Proofs.OppositeSamplesMaximizerOrdering",
+          "declaration": "OppositeSamplesMaximizerOrdering",
+          "revision": "sha256:932fbb8bd05b7b3fbb6f4e0b48cc6eb14298570114ed412030ad5f0fbea83f38",
+          "url": "file:///home/lazyinspirit/Projects/kemp-casimir-separation-lean/Proofs/OppositeSamplesMaximizerOrdering.lean",
+          "use": "Its two conjuncts compare all choices of maximizers at opposite-sign samples; use precisely the order u<t and the matching orientation."
+        },
+        {
+          "module": "evidence.research.CheckedVariationConnection",
+          "declaration": "KempVariation.sample_bound",
+          "revision": "sha256:162fab83a1054c5fc62000d72ffa48b841e3afaceafd88901774b4ded1095af5",
+          "url": "file:///home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/research/CheckedVariationConnection.lean",
+          "use": "Checked finite combinatorial reduction: a witness selector J with matching nonzero signs and strictly increasing indices along descending opposite-sign samples bounds every increasing sample list by signVariations(ofFn D). Source/log receipt hashes match. Standalone source, already incorporated into the queued Proofs module."
+        }
+      ],
+      "approach": "Queued connection: preserve the inspected Proofs/VariationContraction.lean after both exact prerequisite modules compile. It retains named proofs of reversal invariance, sublist monotonicity, sign-chain length, and sample_bound. It reverses the time samples, removes zeros and destutters their signs, selects a maximizing prefix on the dominating side, uses the opposite-sample endpoint to order indices, and maps that increasing index sublist into ofFn(A-B). This replicates English section 2 step 3, including ties and zeros. No equal-sum hypothesis is used. The current compiled import was checked for applicability; do not replace the candidate or alter its existing dependencies while the engine resolves queued compilation/axiom holds."
+    },
+    {
+      "id": "FirstDifferingChargeEqualsFirstDifferingShiftedMoment",
+      "deps": [
+        "FrobeniusSingleCycleFormula"
+      ],
+      "available": [
+        {
+          "module": "Mathlib.Data.Nat.Choose.Sum",
+          "declaration": "add_pow",
+          "revision": "048fffa1dbcd080d3058fab41d8c188168595c22",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/048fffa1dbcd080d3058fab41d8c188168595c22/Mathlib/Data/Nat/Choose/Sum.lean#L76",
+          "use": "Use the generic theorem over Q or C for (a_i+k)^r-a_i^r, not a Real-only specialization. With equality below m it cancels all differences for r<=m and leaves (m+1)*k*Delta P_m at r=m+1."
+        },
+        {
+          "module": "Mathlib.RingTheory.PowerSeries.Derivative",
+          "declaration": "PowerSeries.coeff_derivative",
+          "revision": "048fffa1dbcd080d3058fab41d8c188168595c22",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/048fffa1dbcd080d3058fab41d8c188168595c22/Mathlib/RingTheory/PowerSeries/Derivative.lean#L60",
+          "use": "Replayed for every commutative semiring: coeff n (derivative f)=coeff(n+1) f*(n+1). Over Q this supports the finite logarithmic-derivative coefficient recurrence."
+        },
+        {
+          "module": "Mathlib.RingTheory.PowerSeries.Inverse",
+          "declaration": "PowerSeries.coeff_inv",
+          "revision": "048fffa1dbcd080d3058fab41d8c188168595c22",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/048fffa1dbcd080d3058fab41d8c188168595c22/Mathlib/RingTheory/PowerSeries/Inverse.lean#L117",
+          "use": "Replayed over any field. The n=0 branch is constantCoeff inverse; other coefficients are a finite antidiagonal recursion with smaller second index. For all denominators here constantCoeff=1, so inversion and truncation are justified."
+        }
+      ],
+      "approach": "After the actual FrobeniusSingleCycleFormula, implement English section 4 formal first-coefficient comparison. For w=z^-1 use R_lam,k=product_i ((1-(a_i+k)w)/(1-a_i*w))*((1+i*w)/(1+(i-k)w)), with i one-based. Work over Q with integer shifted rows, then explicitly cast to the Real moments and Complex charges in the endpoint. Prove constant coefficient one and a finite coefficient lemma through m+1. A smaller elaboration route is the logarithmic derivative: expand Rprime/R using geometric inverses, cancel the partition-independent terms, and show its difference vanishes below degree m and has degree-m coefficient -(m+1)*k*Delta P_m. The differential coefficient recurrence with constant term one then gives R_lam-R_mu zero through m and coefficient(m+1)=-k*Delta P_m. This emulates the English log/exp first-term argument without assuming a turnkey multiplicative-log theorem; record that reason in comments. The recurrence and the Laurent embedding remain local unproved connections. Multiply by product_{h<k}(1-h*w), whose constant coefficient is one, then use degree k+1 and the actual Frobenius supplier. For 2<=k<m it vanishes; at k=m the result is Delta P_m/m. Cast injectivity and m>=2 prove nonzero. Retain m<=n and both padding bounds. Do not use a conditional adapter as evidence of these series calculations or assume the character-moment bridge. Keep its existing single planned dependency and use small symbolic coefficient lemmas."
+    },
+    {
+      "id": "CorrectedThirdCycleClassSumNormalization",
+      "deps": [
+        "FrobeniusSingleCycleFormula"
+      ],
+      "available": [],
+      "approach": "Independent consequence of FrobeniusSingleCycleFormula; keep that sole prerequisite. Specialize k=3 using 3<=n and choose a valid padded row count. Compute only the degree-four coefficient in w of the unit power-series ratio, then telescope the resulting row polynomial to sum over cells (column-row)^2. Prove the constant term is -Nat.choose n 2; retain it before any same-size comparison. Needed local gaps are the symbolic truncated coefficient evaluation, row/cell reindexing, and the finite square-sum/telescoping algebra; no exact compiled t3 formula was identified. Reuse the verified generic coefficient/inverse helpers from the Frobenius module when available rather than re-deriving the character formula. As a small diagnostic check evaluate lam=(2,1), n=3: content-square sum 2 and t3=-1. This follows the corrected English section 7 and records why Kemp (5.23) is not usable. Do not introduce FirstDifferingChargeEqualsFirstDifferingShiftedMoment: a difference-only theorem does not give the absolute constant."
+    },
+    {
+      "id": "SeparatingPolynomialForHingeDifference",
+      "deps": [
+        "VariationContraction",
+        "PrefixEnvelopeIdentity",
+        "ContinuousNonnegativeZeroIntegral"
+      ],
+      "available": [
+        {
+          "module": "evidence.research.CheckedHingeRecovery",
+          "declaration": "KempRecovery.hinge_difference_nonzero",
+          "revision": "sha256:78dd0cff4e461ae7442b31ee895c12804405d374fa7e24188802145757de6a3a",
+          "url": "file:///home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/research/CheckedHingeRecovery.lean",
+          "use": "Exact checked helper for Antitone a, Antitone b and a!=b: there exists a real t with unequal hinge sums. It uses prefix attainment and injectivity, with no moment hypothesis. Hashes match its receipt and the log has standard axioms only. Standalone source; incorporate these existing named helpers into this consumer rather than assuming an installed import."
+        },
+        {
+          "module": "Proofs.VariationContraction",
+          "declaration": "VariationContraction",
+          "revision": "sha256:a073c41585b0d3979e5d36cd47169e2a0dcf8dc3bf76a3846cf6e134cc5f3eb6",
+          "url": "file:///home/lazyinspirit/Projects/kemp-casimir-separation-lean/Proofs/VariationContraction.lean",
+          "use": "For every strictly increasing finite sample list, signVariations(map H samples)<=s. Apply it to one point in each ordered sign block to prove c<=s."
+        },
+        {
+          "module": "Proofs.ContinuousNonnegativeZeroIntegral",
+          "declaration": "ContinuousNonnegativeZeroIntegral",
+          "revision": "sha256:ac5037ffa31d9b4b8bf839679d1f87b9e5107ceecb47b0015376b0bef1d254d4",
+          "url": "file:///home/lazyinspirit/Projects/kemp-casimir-separation-lean/Proofs/ContinuousNonnegativeZeroIntegral.lean",
+          "use": "With M>0, continuity and pointwise nonnegativity of qH on Icc 0 M, a zero integral would force qH to vanish at the constructed nonzero point."
+        },
+        {
+          "module": "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+          "declaration": "intervalIntegral.integral_nonneg",
+          "revision": "048fffa1dbcd080d3058fab41d8c188168595c22",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/048fffa1dbcd080d3058fab41d8c188168595c22/Mathlib/MeasureTheory/Integral/IntervalIntegral/Basic.lean#L1393",
+          "use": "For 0<=M and pointwise nonnegativity on Icc 0 M, gives the weak integral inequality; combined with the planned zero-integral endpoint yields strict positivity."
+        },
+        {
+          "module": "evidence.research.CheckedHingeRecovery",
+          "declaration": "KempRecovery.prefix_attains_hinge",
+          "revision": "sha256:78dd0cff4e461ae7442b31ee895c12804405d374fa7e24188802145757de6a3a",
+          "url": "file:///home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/research/CheckedHingeRecovery.lean",
+          "use": "For antitone a and a nonempty prefix j, a real threshold attains that prefix value. Reuse with the envelope upper bound to recover prefixes and prove nonvanishing; its exact signature and proof were inspected in this standalone checked source."
+        }
+      ],
+      "approach": "This is pending local proof authoring after its three existing prerequisites, with no external-only hold. Carry forward the checked hinge-recovery helpers. Prove support H=0 on t<=0 and t>=M from equal lengths/sums and 0<=entries<=M, find a nonzero t in (0,M), and obtain M>0. For the finite sign geometry, adapt the English proof using its retained finite-mesh version: sort and deduplicate {0,M} and all a_i,b_i; prove H is affine on every consecutive cell. Refine at the unique zero in a cell with opposite nonzero endpoint signs. On cells with two zero endpoints prove H identically zero. Compress the ordered nonzero cell signs, keeping repeated equal signs in one block. At each opposite-sign transition choose a zero in the intervening closed gap (including a singleton crossing and an arbitrary zero plateau). Prove these roots strictly ordered, no root lies where H!=0, and choose epsilon=+1 or -1 so the product has H sign on the first block. Then prove the sign on successive blocks, qH>=0 everywhere, qH>0 wherever H!=0, and natDegree q=c, including the empty product. Apply VariationContraction to the block representatives for c<=s, and integral_nonneg plus ContinuousNonnegativeZeroIntegral at the nonzero point for positive integral. This finite mesh replaces general connected-component machinery while preserving the English method and all plateau cases; explain that adaptation in comments. The mesh, sign compression, strict root order, and product-sign induction remain the exact missing local work; integral positivity and hinge nonvanishing alone do not prove them. The moment-agreement premise is available but not needed to construct q; do not invoke MomentSeparation, which would create a cycle. Preserve PrefixEnvelopeIdentity as the existing planned prerequisite and reuse its bounds/attainment where appropriate. Keep intervals, filters, and d symbolic and split the construction into named helpers within this proof, without new plan IDs."
+    },
+    {
+      "id": "SharpChargeSeparationAtSizeSix",
+      "deps": [
+        "FrobeniusSingleCycleFormula",
+        "FirstDifferingChargeEqualsFirstDifferingShiftedMoment"
+      ],
+      "available": [
+        {
+          "module": "TauCeti.Combinatorics.Young.Partitions",
+          "declaration": "YoungDiagram.rowLen_ofPartition",
+          "revision": "b2350004c40546f72a9ed4f47921b94b9517174e",
+          "url": "https://github.com/TauCetiProject/TauCeti/blob/b2350004c40546f72a9ed4f47921b94b9517174e/TauCeti/Combinatorics/Young/Partitions.lean#L48",
+          "use": "For every partition and row index, rowLen(ofPartition nu) equals getD of nu.parts sorted decreasingly, with zero default. Converts the two exact ofSums constructors to row vectors [4,1,1] and [3,3,0]."
+        }
+      ],
+      "approach": "After its two existing character prerequisites, prove the finite row, prefix, sign-variation and moment conjuncts by small exact arithmetic lemmas. The shifted rows are (3,-1,-2) and (2,1,-3); use these to get equal P0,P1,P2 and Delta P3=36. Apply FirstDifferingChargeEqualsFirstDifferingShiftedMoment at n=6,d=3,m=3 for all lower-charge equalities and a nonzero difference. Absolute values 4 and -8 still require FrobeniusSingleCycleFormula at k=3: rewrite the actual trace endpoint first and evaluate only the degree-four rational coefficient. Do not enumerate S6 or unfold the representation. Keep the concrete prefix filters opaque until a separate membership/sum lemma is applied. CorrectedThirdCycleClassSumNormalization is an optional alternative only; do not add an unnecessary dependency or delay this example for it. Preserve the exact displayed conjunction and proof comments linking the finite calculations to English section 6."
+    },
+    {
+      "id": "SharpChargeSeparationAtSizeEighty",
+      "deps": [
+        "FrobeniusSingleCycleFormula",
+        "FirstDifferingChargeEqualsFirstDifferingShiftedMoment"
+      ],
+      "available": [
+        {
+          "module": "TauCeti.Combinatorics.Young.Partitions",
+          "declaration": "YoungDiagram.rowLen_ofPartition",
+          "revision": "b2350004c40546f72a9ed4f47921b94b9517174e",
+          "url": "https://github.com/TauCetiProject/TauCeti/blob/b2350004c40546f72a9ed4f47921b94b9517174e/TauCeti/Combinatorics/Young/Partitions.lean#L48",
+          "use": "The sorted listed positive parts give the exact 16-row lambda and 15-row mu with a padded zero; default getD supplies the sixteenth zero row of mu."
+        }
+      ],
+      "approach": "After its two existing character prerequisites, first certify the displayed constructors and sums 80, then cache the exact shifted Int/Q row vectors and all 17 prefix differences before casting to Real. Small certificates give s=5, equality of moments 0..6, and Delta P7=38102400. Apply FirstDifferingChargeEqualsFirstDifferingShiftedMoment with m=7 for every lower charge equality and the difference 38102400/7. That theorem does not supply the two absolute charges: use FrobeniusSingleCycleFormula at k=7 and compute only coefficients 0..8 of the constant-one rational products using the finite inverse recurrence, obtaining 872000 and -4571200. Rewrite the actual traces symbolically before computation; never expand 80! permutations or the Specht construction. Name and check each finite certificate separately, then assemble the reviewed conjunction including 7=s+2. These exact bounded calculations follow English section 6; the Python report is provenance, not a Lean supplier."
+    },
+    {
+      "id": "MomentSeparation",
+      "deps": [
+        "VariationContraction",
+        "PrefixEnvelopeIdentity",
+        "SeparatingPolynomialForHingeDifference",
+        "HingeMomentIntegralIdentity",
+        "RealBinomialTheorem"
+      ],
+      "available": [
+        {
+          "module": "evidence.research.CheckedMomentConnection",
+          "declaration": "checked_moment_connection",
+          "revision": "sha256:246c6d0d4e0cbb732b966c6d91353f287f3cdb0ae397d0087ff6e8c776b054c8",
+          "url": "file:///home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/research/CheckedMomentConnection.lean",
+          "use": "Checked adapter with THREE explicit theorem arguments: the exact RealBinomialTheorem, HingeMomentIntegralIdentity, and SeparatingPolynomialForHingeDifference types. Source/log hashes match the receipt; standard axioms do not discharge those arguments. Standalone source, to be connected with actual compiled endpoint declarations."
+        },
+        {
+          "module": "evidence.research.CheckedMomentConnection",
+          "declaration": "KempMoment.power_sums_translate",
+          "revision": "sha256:246c6d0d4e0cbb732b966c6d91353f287f3cdb0ae397d0087ff6e8c776b054c8",
+          "url": "file:///home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/research/CheckedMomentConnection.lean",
+          "use": "Checked with an explicit binomial-theorem parameter and equality of all power sums through m. Supply the planned real binomial theorem and degree-zero/degree-one equalities; it does not assume moment separation."
+        },
+        {
+          "module": "evidence.research.CheckedMomentConnection",
+          "declaration": "KempMoment.integral_eval_mul_eq_zero",
+          "revision": "sha256:246c6d0d4e0cbb732b966c6d91353f287f3cdb0ae397d0087ff6e8c776b054c8",
+          "url": "file:///home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/research/CheckedMomentConnection.lean",
+          "use": "Checked for a continuous H, polynomial q, natDegree q<=s, and vanishing hinge moments r<=s. Expands q in a finite coefficient range and applies interval-integral linearity."
+        },
+        {
+          "module": "evidence.research.CheckedMomentConnection",
+          "declaration": "KempMoment.prefix_variations_translate",
+          "revision": "sha256:246c6d0d4e0cbb732b966c6d91353f287f3cdb0ae397d0087ff6e8c776b054c8",
+          "url": "file:///home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/research/CheckedMomentConnection.lean",
+          "use": "A common real translation preserves the full List.signVariations count of the symbolic prefix-difference list, without moment or order assumptions. Reuse this checked local helper when connecting the queued adapter."
+        }
+      ],
+      "approach": "Queued connection, not a new proof dispatch. Preserve checked_moment_connection and the exact reviewed assumptions until the three real suppliers are compiled in this consumer workspace; then instantiate them explicitly rather than retaining variables or adding axioms. Follow the existing body: contradiction on equality of moments 2..s+2, translation C=sum|a_i|+sum|b_i|, preservation of order/distinctness/prefix variations, finite attained maximum M, invocation of the separating polynomial, and the hinge integral vanishing followed by the polynomial-linearity contradiction. The separate prefix_variations_translate helper is already checked. This precisely replicates English section 3 and handles arbitrary real lists and repeated entries. The existing direct edges to VariationContraction and PrefixEnvelopeIdentity are retained now as requested; this inspected adapter does not call them directly, because their role is discharged within SeparatingPolynomialForHingeDifference. At verification, list only the three actually used planned suppliers if the final elaborated term agrees, and explain removal of those two redundant direct edges. No conditional adapter is an unconditional endpoint proof; leave queue compilation/axiom holds to the engine."
+    },
+    {
+      "id": "KempChargeSeparationBound",
+      "deps": [
+        "MomentSeparation",
+        "FirstDifferingChargeEqualsFirstDifferingShiftedMoment"
+      ],
+      "available": [
+        {
+          "module": "evidence.research.CheckedKempConnection",
+          "declaration": "checked_kemp_connection",
+          "revision": "sha256:4d85b6b51115dd5610d4847a35657300a6e71ff6860f93bcb24bf783803486e9",
+          "url": "file:///home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/research/CheckedKempConnection.lean",
+          "use": "Checked adapter with exactly the reviewed MomentSeparation and FirstDifferingChargeEqualsFirstDifferingShiftedMoment as explicit theorem parameters. Standard-only axiom output and matching receipt hashes validate the connection, not either premise."
+        },
+        {
+          "module": "evidence.research.CheckedKempConnection",
+          "declaration": "KempPartition.shifted_antitone",
+          "revision": "sha256:4d85b6b51115dd5610d4847a35657300a6e71ff6860f93bcb24bf783803486e9",
+          "url": "file:///home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/research/CheckedKempConnection.lean",
+          "use": "Checked antitonicity for every YoungDiagram and d using rowLen_anti and the one-based index shift. The companion shifted_injective and shifted_sum_eq in the same file need both row-count bounds; reuse those proofs as present."
+        },
+        {
+          "module": "evidence.research.CheckedKempConnection",
+          "declaration": "KempPartition.signVariations_endpoints",
+          "revision": "sha256:4d85b6b51115dd5610d4847a35657300a6e71ff6860f93bcb24bf783803486e9",
+          "url": "file:///home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/research/CheckedKempConnection.lean",
+          "use": "For d>=2 and f:Fin(d+1)->Real with f 0=f(last)=0, proves signVariations(ofFn f)+2<=d. No unproved character premise occurs in this helper."
+        },
+        {
+          "module": "evidence.research.CheckedKempConnection",
+          "declaration": "KempPartition.rows_le_card",
+          "revision": "sha256:4d85b6b51115dd5610d4847a35657300a6e71ff6860f93bcb24bf783803486e9",
+          "url": "file:///home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/research/CheckedKempConnection.lean",
+          "use": "For any diagram, colLen 0<=card. With card(ofPartition lam)=n this gives d<=n. These are standalone checked local declarations already included in the queued adapter; no separate installed import is asserted."
+        },
+        {
+          "module": "evidence.research.CheckedKempConnection",
+          "declaration": "KempPartition.shifted_injective",
+          "revision": "sha256:4d85b6b51115dd5610d4847a35657300a6e71ff6860f93bcb24bf783803486e9",
+          "url": "file:///home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/research/CheckedKempConnection.lean",
+          "use": "For diagrams mu,nu with both colLen 0<=d, equality of their Real shifted Fin d row lists implies mu=nu. The row-count bounds are essential for the tails; already included in the checked queued adapter."
+        },
+        {
+          "module": "evidence.research.CheckedKempConnection",
+          "declaration": "KempPartition.shifted_sum_eq",
+          "revision": "sha256:4d85b6b51115dd5610d4847a35657300a6e71ff6860f93bcb24bf783803486e9",
+          "url": "file:///home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/research/CheckedKempConnection.lean",
+          "use": "For both colLen 0<=d and equal diagram cardinalities, proves equal sums of their shifted Real row lists. Apply with ofPartition lam and mu of the same n; already included in the checked queued adapter."
+        }
+      ],
+      "approach": "Queued conditional connection: preserve it until the two exact endpoint suppliers compile in its assigned workspace, and instantiate those suppliers explicitly. The body follows English section 5 using d=max row counts, shifted antitone/distinct equal-sum lists, equality of shifted and unshifted prefix differences, d>=2, zero endpoint variations s+2<=d, and d<=n. Choose the LEAST differing moment via Nat.find; prove lower moment agreement separately at r=0 and r=1, then by minimality. This supplies m<=n before calling the actual character bridge. Its nonzero charge difference proves the existential and the k_deg inequality by contradiction with equality through k_deg; finite-N admission returns the same proved bound, matching the reviewed let-bound statement. Reuse the checked local Young-row reduction rather than re-authoring beta-number casting. The imported BetaNumbers module is compatible but the inspected adapter does not materially use its declarations, so they are not listed as suppliers. There is no new workspace blocker or global hold: the exact missing inputs are MomentSeparation and FirstDifferingChargeEqualsFirstDifferingShiftedMoment, already in deps, and their own queues/local authoring must resolve them. This adapter alone must not be reported as a completed proof of the physical conjecture."
+    },
+    {
+      "id": "ExactArithmeticChecksThroughSizeThirtyFive",
+      "deps": [
+        "MomentSeparation"
+      ],
+      "available": [
+        {
+          "module": "evidence.research.CheckedPartitionReduction",
+          "declaration": "KempPartition.shifted_sum_eq",
+          "revision": "sha256:da04b3120574fbeb5b3b851531e4c07595968d9c7cebec2806e642225377e357",
+          "url": "file:///home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/research/CheckedPartitionReduction.lean",
+          "use": "Checked equal sums for shifted real row lists at common d, provided both row counts<=d and equal diagram cardinalities. Reuse the companion shifted_antitone and shifted_injective for the MomentSeparation hypotheses; standalone source must be incorporated and compiled in this consumer."
+        },
+        {
+          "module": "Mathlib.Data.List.SignVariations",
+          "declaration": "List.signVariations_congr",
+          "revision": "048fffa1dbcd080d3058fab41d8c188168595c22",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/048fffa1dbcd080d3058fab41d8c188168595c22/Mathlib/Data/List/SignVariations.lean#L100",
+          "use": "Works across two different linearly ordered zero types when the mapped sign lists agree. Use sign preservation under Int.cast to Real to identify exactly the integer prefix-variation count in this endpoint."
+        },
+        {
+          "module": "Mathlib.Combinatorics.Enumerative.Partition.Basic",
+          "declaration": "Nat.Partition.partitionWithPartEquiv",
+          "revision": "048fffa1dbcd080d3058fab41d8c188168595c22",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/048fffa1dbcd080d3058fab41d8c188168595c22/Mathlib/Combinatorics/Enumerative/Partition/Basic.lean#L233",
+          "use": "For 1<=a<=n, removing one occurrence of a gives an equivalence from partitions of n containing a to partitions of n-a. Restrict locally to parts<=b with a=b to derive an efficient bounded-part counting recurrence; it is not already a numerical partition-count theorem."
+        },
+        {
+          "module": "evidence.research.CheckedPartitionReduction",
+          "declaration": "KempPartition.shifted_antitone",
+          "revision": "sha256:da04b3120574fbeb5b3b851531e4c07595968d9c7cebec2806e642225377e357",
+          "url": "file:///home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/research/CheckedPartitionReduction.lean",
+          "use": "For every diagram mu and d, its Real rowLen-i-1 list on Fin d is antitone. No positivity assumption is needed; standalone checked helper to incorporate locally."
+        },
+        {
+          "module": "evidence.research.CheckedPartitionReduction",
+          "declaration": "KempPartition.shifted_injective",
+          "revision": "sha256:da04b3120574fbeb5b3b851531e4c07595968d9c7cebec2806e642225377e357",
+          "url": "file:///home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/research/CheckedPartitionReduction.lean",
+          "use": "For diagrams whose row counts are both <=d, equality of their shifted Real row lists implies equality of diagrams. Combine with ofPartition injectivity to supply distinctness to MomentSeparation."
+        }
+      ],
+      "approach": "Keep this independent of all character endpoints and retain only MomentSeparation as its planned dependency. For the universal second conjunct, apply the real-list theorem to the exact integer shifted rows after casting, reuse the checked partition reductions, identify integer and real signs via signVariations_congr, and transport power-sum inequality back by cast injectivity. Separately prove the first numerical conjunct: the inspected default Fintype(Partition n) is built from all compositions, so blindly deciding cardinalities through n=35 can expose exponentially many compositions. Instead prove a local bounded-part recurrence C(n,b)=C(n,b-1)+C(n-b,b) for 1<=b<=n, with C(0,b)=1, C(n,0)=0 for n>0 and C(n,b)=C(n,n) when b>n, using the displayed removal equivalence and a partition into containing/not containing b. Certify a finite table for n,b<=35 and connect C(n,n) to Fintype.card(Partition n) via a proved equivalence/cardinality lemma; then the finite choose-sum is exact arithmetic giving 341967682. The recurrence-to-cardinality bridge and table certificates remain local gaps; a Python count alone does not prove this conjunct. Do not enumerate 341967682 pairs or claim that the universal theorem certifies historical checker execution. This departure from the historical testing procedure avoids repeating its exhaustive search while preserving the reviewed finite mathematical endpoint; record it and the report provenance in comments. No new plan item is needed."
+    }
+  ],
+  "repairs": [],
+  "holds": []
+}

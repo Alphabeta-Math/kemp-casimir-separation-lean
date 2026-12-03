@@ -1,0 +1,34 @@
+{
+  "source_sha256": "443433aff77ad5d34f73752dabe6315a9cfcb8d633ef605b313d980c3e044c83",
+  "commands": [
+    [
+      "bash",
+      "/home/lazyinspirit/Projects/workflow-engines/tools/lean-workflow/compile-with-slot.sh",
+      "/run/user/1000/leanworkflow-79abefed027c649d.compile.lock",
+      "/home/lazyinspirit/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean",
+      "-j1",
+      "-o",
+      ".lake/build/lib/lean/Proofs/HingeMomentIntegralIdentity.olean",
+      "Proofs/HingeMomentIntegralIdentity.lean"
+    ],
+    [
+      "bash",
+      "/home/lazyinspirit/Projects/workflow-engines/tools/lean-workflow/compile-with-slot.sh",
+      "/run/user/1000/leanworkflow-79abefed027c649d.compile.lock",
+      "/home/lazyinspirit/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean",
+      "-j1",
+      "evidence/HingeMomentIntegralIdentity-axioms.lean"
+    ]
+  ],
+  "build": {
+    "code": 0,
+    "output": ""
+  },
+  "axioms": {
+    "code": 0,
+    "output": "'HingeMomentIntegralIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "ok": true,
+  "workspace_sha256": "5f62742789f6377ee8acd53eca7f0be311848bf5398a9d45804f10e5f6f234a8",
+  "olean_sha256": "28b6f77240fd0f9a6ccdbad98ba0f87dc69de0ea001d68f359720755016cf380"
+}

@@ -1,0 +1,46 @@
+import Proofs.PrefixEnvelopeIdentity
+import Proofs.OppositeSamplesMaximizerOrdering
+import Proofs.VariationContraction
+import Proofs.HingeMomentIntegralIdentity
+import Proofs.FiniteRankSchurBialternant
+import Proofs.RealBinomialTheorem
+import Proofs.UnitIntervalPowerIntegral
+import Proofs.ContinuousNonnegativeZeroIntegral
+import TauCeti.RepresentationTheory.Symmetric.FrobeniusCharacteristic
+import TauCeti.RepresentationTheory.Symmetric.Specht.Complex
+import Mathlib.GroupTheory.Perm.Centralizer
+import Mathlib.RingTheory.PowerSeries.Derivative
+import Mathlib.RingTheory.PowerSeries.Inverse
+
+#check PrefixEnvelopeIdentity
+#check OppositeSamplesMaximizerOrdering
+#check VariationContraction
+#check HingeMomentIntegralIdentity
+#check FiniteRankSchurBialternant
+#check RealBinomialTheorem
+#check UnitIntervalPowerIntegral
+#check ContinuousNonnegativeZeroIntegral
+#check TauCeti.diagramSchurPoly_mul_alternant
+#check TauCeti.diagramSchurPoly_eq_zero_of_lt_colLen
+#check TauCeti.alternant_ne_zero_of_injective
+#check TauCeti.injective_staircase
+#check TauCeti.psumPart_eq_sum_spechtCharValue_smul_schurPoly
+#check TauCeti.schurPoly_mul_alternant
+#check TauCeti.coeff_alternant_of_injective
+#check TauCeti.character_spechtModuleℂ_intCast
+#check TauCeti.finrank_spechtModuleℂ
+#check TauCeti.spechtChar_one
+#check TauCeti.spechtChar_one_pos
+#check TauCeti.spechtCharValue_eq_spechtChar
+#check TauCeti.parts_partitionEquivConjClasses_symm_mk
+#check Equiv.Perm.card_of_cycleType_singleton
+#check PowerSeries.coeff_derivative
+#check PowerSeries.coeff_inv
+#check Nat.Partition.partitionWithPartEquiv
+#check YoungDiagram.rowLen_ofPartition
+#check List.signVariations_congr
+#print axioms Equiv.Perm.card_of_cycleType_singleton
+#print axioms PowerSeries.coeff_derivative
+#print axioms PowerSeries.coeff_inv
+#print axioms TauCeti.diagramSchurPoly_mul_alternant
+#print axioms TauCeti.character_spechtModuleℂ_intCast

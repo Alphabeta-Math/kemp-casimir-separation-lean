@@ -1,0 +1,77 @@
+{
+  "timestamp_utc": "2026-12-03T10:02:16.634932+00:00",
+  "step2_plan_items": 17,
+  "step3_reviewed_translations": 17,
+  "native_registered": [
+    {
+      "id": "PrefixEnvelopeIdentity",
+      "source_sha256": "834472481a3315edd95149ba2985ef2d77b66e298aeef9ed4c639bfb104a7ccd",
+      "native_compile_receipt": "evidence/PrefixEnvelopeIdentity-compile.json",
+      "receipt_sha256": "ea49e5e3015ec0652b3997c187c75ef62c34dd3b060a107aa82b7294a61207f5",
+      "olean_sha256": "e35039fd7c06deba30eea96a655583f03c9e4318d733c909cfa188f2217e1744",
+      "axioms": "'PrefixEnvelopeIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "UnitIntervalPowerIntegral",
+      "source_sha256": "b589dd5d85a26e29fc663b7951986620caf167d1013919cab6fa73e5485beac8",
+      "native_compile_receipt": "evidence/UnitIntervalPowerIntegral-compile.json",
+      "receipt_sha256": "bd4cfa5c4f08a4a950a6306481c57db8f01ef067c06b2714582d2a4f3ea757f7",
+      "olean_sha256": "52b83d3f742b13ee5e562efc8c13b74f841c9573763589c3a20327ab6aed3309",
+      "axioms": "'UnitIntervalPowerIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "ContinuousNonnegativeZeroIntegral",
+      "source_sha256": "ac5037ffa31d9b4b8bf839679d1f87b9e5107ceecb47b0015376b0bef1d254d4",
+      "native_compile_receipt": "evidence/ContinuousNonnegativeZeroIntegral-compile.json",
+      "receipt_sha256": "15697e37100abd987a7bbb65e5bd1cf39ef17109a154b2a14ed7a83c3193fd60",
+      "olean_sha256": "583fd56cdcf5bea21ece68f17d9d943ff6bcfa4e7679859a215cb115efa319c0",
+      "axioms": "'ContinuousNonnegativeZeroIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "RealBinomialTheorem",
+      "source_sha256": "cc3990d22ca05d501e881864f57e955eb323b7cdd051d6fb13046f91c1df3e46",
+      "native_compile_receipt": "evidence/RealBinomialTheorem-compile.json",
+      "receipt_sha256": "eccb512a0c9c7d0275426caace63834a6cbea7f60269664fca5ffb9dfb2ad7b3",
+      "olean_sha256": "9be5edc33bbc1b7465eaa79c5d66d295d4e766eff6e7c65fcc5d71bf9dd9e8b3",
+      "axioms": "'RealBinomialTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "FiniteRankSchurBialternant",
+      "source_sha256": "c084c43a231d0f9a2a9ddf2e927c72fd815152e9450a2273bd5af7144353a4ce",
+      "native_compile_receipt": "evidence/FiniteRankSchurBialternant-compile.json",
+      "receipt_sha256": "0c2743951336b8e7478c7b2dad295b57f68404f5cba9a119eee88248e6c5552f",
+      "olean_sha256": "5640e6fe2293df625ba028450b95faa6d2a48b689621f8bcdaaa918ec9aecba6",
+      "axioms": "'FiniteRankSchurBialternant' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "OppositeSamplesMaximizerOrdering",
+      "source_sha256": "932fbb8bd05b7b3fbb6f4e0b48cc6eb14298570114ed412030ad5f0fbea83f38",
+      "native_compile_receipt": "evidence/OppositeSamplesMaximizerOrdering-compile.json",
+      "receipt_sha256": "91998b256c8bb7182cc895ba8aa61ec8ccd27d5bd77bea5673861e8687ffe41a",
+      "olean_sha256": "415e95ac1470573986bb1d1a9b761a3aac164268ff287fa0adf1302a66f9d952",
+      "axioms": "'OppositeSamplesMaximizerOrdering' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "HingeMomentIntegralIdentity",
+      "source_sha256": "443433aff77ad5d34f73752dabe6315a9cfcb8d633ef605b313d980c3e044c83",
+      "native_compile_receipt": "evidence/HingeMomentIntegralIdentity-compile.json",
+      "receipt_sha256": "ac87140d4f52f9b0e91cd911120fe2398fb0af15c116bf287cf1a743358980cc",
+      "olean_sha256": "28b6f77240fd0f9a6ccdbad98ba0f87dc69de0ea001d68f359720755016cf380",
+      "axioms": "'HingeMomentIntegralIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "VariationContraction",
+      "source_sha256": "a073c41585b0d3979e5d36cd47169e2a0dcf8dc3bf76a3846cf6e134cc5f3eb6",
+      "native_compile_receipt": "evidence/VariationContraction-compile.json",
+      "receipt_sha256": "ca2f10ef4a0fe3ff8a0f41893e8dd6fbf6bd9bcce5fc2a839ff37b2025ffa2cf",
+      "olean_sha256": "04da69514d9f4d2d1fa61fcd26ca3193da2c958aa590867f7c4f2a48ac84f85f",
+      "axioms": "'VariationContraction' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  ],
+  "step4_complete": false,
+  "continuing_coordinator_verified_all_links": false,
+  "pending_proof_connections": [
+    "KempChargeSeparationBound",
+    "MomentSeparation"
+  ]
+}
