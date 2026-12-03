@@ -1,0 +1,2 @@
+import Proofs.SeparatingPolynomialForHingeDifference
+#print axioms SeparatingPolynomialForHingeDifference

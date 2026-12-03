@@ -1,0 +1,2 @@
+import Proofs.FirstDifferingChargeEqualsFirstDifferingShiftedMoment
+#print axioms FirstDifferingChargeEqualsFirstDifferingShiftedMoment

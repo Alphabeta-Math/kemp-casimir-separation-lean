@@ -1,0 +1,46 @@
+evidence/research/CheckedSharpEightyValues.lean:17:4: error: Tactic `decide` failed to reduce
+  @decide ((rowsLam.mergeSort fun x1 x2 => decide (x1 ≥ x2)) = rowsLam)
+    (instDecidableEqList (rowsLam.mergeSort fun x1 x2 => decide (x1 ≥ x2)) rowsLam)
+to `true` or `false`.
+
+After unfolding the instance `instDecidableEqList`, reduction got stuck at
+  match rowsLam.mergeSort fun x1 x2 => decide (x1 ≥ x2) with
+  | [] =>
+    match rowsLam with
+    | [] => isTrue ⋯
+    | head :: tail => isFalse ⋯
+  | a :: as =>
+    match rowsLam with
+    | [] => isFalse ⋯
+    | b :: bs =>
+      match decEq a b with
+      | { decide := true, reflects_decide := hab } =>
+        match as.hasDecEq bs with
+        | { decide := true, reflects_decide := habs } => isTrue ⋯
+        | { decide := false, reflects_decide := nabs } => isFalse ⋯
+      | { decide := false, reflects_decide := nab } => isFalse ⋯
+evidence/research/CheckedSharpEightyValues.lean:26:4: error: Tactic `decide` failed to reduce
+  @decide ((rowsMu.mergeSort fun x1 x2 => decide (x1 ≥ x2)) = rowsMu)
+    (instDecidableEqList (rowsMu.mergeSort fun x1 x2 => decide (x1 ≥ x2)) rowsMu)
+to `true` or `false`.
+
+After unfolding the instance `instDecidableEqList`, reduction got stuck at
+  match rowsMu.mergeSort fun x1 x2 => decide (x1 ≥ x2) with
+  | [] =>
+    match rowsMu with
+    | [] => isTrue ⋯
+    | head :: tail => isFalse ⋯
+  | a :: as =>
+    match rowsMu with
+    | [] => isFalse ⋯
+    | b :: bs =>
+      match decEq a b with
+      | { decide := true, reflects_decide := hab } =>
+        match as.hasDecEq bs with
+        | { decide := true, reflects_decide := habs } => isTrue ⋯
+        | { decide := false, reflects_decide := nabs } => isFalse ⋯
+      | { decide := false, reflects_decide := nab } => isFalse ⋯
+'KempEighty.rational_lam_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempEighty.rational_mu_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempEighty.charge_lam_seven' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'KempEighty.charge_mu_seven' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,34 @@
+{
+  "source_sha256": "ec09c5afa865a53a22e1237ccd23f0882c0f724ad92e0e4e4691a1a7c7b0c62b",
+  "commands": [
+    [
+      "bash",
+      "/home/lazyinspirit/Projects/workflow-engines/tools/lean-workflow/compile-with-slot.sh",
+      "/run/user/1000/leanworkflow-79abefed027c649d.compile.lock",
+      "/home/lazyinspirit/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean",
+      "-j1",
+      "-o",
+      ".lake/build/lib/lean/Proofs/ExactArithmeticChecksThroughSizeThirtyFive.olean",
+      "Proofs/ExactArithmeticChecksThroughSizeThirtyFive.lean"
+    ],
+    [
+      "bash",
+      "/home/lazyinspirit/Projects/workflow-engines/tools/lean-workflow/compile-with-slot.sh",
+      "/run/user/1000/leanworkflow-79abefed027c649d.compile.lock",
+      "/home/lazyinspirit/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean",
+      "-j1",
+      "evidence/ExactArithmeticChecksThroughSizeThirtyFive-axioms.lean"
+    ]
+  ],
+  "build": {
+    "code": 0,
+    "output": "Proofs/ExactArithmeticChecksThroughSizeThirtyFive.lean:75:2: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nProofs/ExactArithmeticChecksThroughSizeThirtyFive.lean:81:2: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nProofs/ExactArithmeticChecksThroughSizeThirtyFive.lean:93:22: warning: Variable name `a` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _a\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n"
+  },
+  "axioms": {
+    "code": 0,
+    "output": "'ExactArithmeticChecksThroughSizeThirtyFive' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "ok": true,
+  "workspace_sha256": "5f62742789f6377ee8acd53eca7f0be311848bf5398a9d45804f10e5f6f234a8",
+  "olean_sha256": "888edab0a694287524c09f6faaf2ecc8532c88905a85da5551bde7f779353af4"
+}

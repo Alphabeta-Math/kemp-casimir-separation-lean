@@ -264,7 +264,7 @@ Files: [reviewed translation](translations/OppositeSamplesMaximizerOrdering.json
 
 ## MomentSeparation: Theorem 2 (Moment separation)
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -340,7 +340,7 @@ Files: [reviewed translation](translations/MomentSeparation.json), [proof](Proof
 
 ## SeparatingPolynomialForHingeDifference: A separating polynomial, including zero plateaus (unnumbered result)
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -704,7 +704,7 @@ Files: [reviewed translation](translations/FrobeniusSingleCycleFormula.json), [p
 
 ## FirstDifferingChargeEqualsFirstDifferingShiftedMoment: Proposition 3 (First differing charge equals first differing shifted moment)
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -808,13 +808,13 @@ Immediate internal dependencies: FrobeniusSingleCycleFormula.
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: MathlibBinomialExpansion, MathlibBinomialExpansion-a84dc5aa96fe, MathlibPowerSeriesDerivativeCoefficient (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: MathlibBinomialExpansion, MathlibBinomialExpansion-a84dc5aa96fe, MathlibPowerSeriesDerivativeCoefficient, MathlibPowerSeriesInverseProductDerivative, MathlibLaurentPowerSeriesCoefficientConnection (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
 Files: [reviewed translation](translations/FirstDifferingChargeEqualsFirstDifferingShiftedMoment.json), [proof](Proofs/FirstDifferingChargeEqualsFirstDifferingShiftedMoment.lean), [compilation evidence](evidence/FirstDifferingChargeEqualsFirstDifferingShiftedMoment-compile.json).
 
 ## KempChargeSeparationBound: Theorem 4 (Kemp's charge-separation bound)
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -936,7 +936,7 @@ Files: [reviewed translation](translations/KempChargeSeparationBound.json), [pro
 
 ## SharpChargeSeparationAtSizeSix: Sharpness for (4,1,1) and (3,3) (unnumbered example)
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -1043,7 +1043,7 @@ Immediate internal dependencies: FrobeniusSingleCycleFormula, FirstDifferingChar
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: none declared (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: TauCetiPartitionRowLengthsAndCount (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
 Files: [reviewed translation](translations/SharpChargeSeparationAtSizeSix.json), [proof](Proofs/SharpChargeSeparationAtSizeSix.lean), [compilation evidence](evidence/SharpChargeSeparationAtSizeSix-compile.json).
 
@@ -1179,7 +1179,7 @@ Files: [reviewed translation](translations/SharpChargeSeparationAtSizeEighty.jso
 
 ## ExactArithmeticChecksThroughSizeThirtyFive: Finite exact-arithmetic verification through size 35 (unnumbered reported check)
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 

@@ -1,0 +1,33 @@
+Supplement for CorrectedThirdCycleClassSumNormalization
+Status: algebraic route checked by the root, not a Lean supplier or endpoint credit.
+
+The generic differential helpers now checked inside the first-differing-charge team can replace another formal logarithm development. Work in the characteristic-zero coefficient field, with one-based row indices i=1,...,d, a_i=lambda_i-i, P_r=sum a_i^r and I_r=sum i^r. Then n=P_1+I_1. For R(w)=F(z-3)/F(z), w=z^-1, the source normalization is t_3=-(1/9)[w^4](1-3w+2w^2)R(w).
+
+The logarithmic derivative L=R'/R has the first four coefficients
+ L_0=0,
+ L_1=-6n,
+ L_2=-9(P_2-I_2)-27n,
+ L_3=-12(P_3+I_3)-54(P_2-I_2)-108n.
+These follow by expanding the finite sums
+ [w^j]L = sum_i (a_i^(j+1)-(a_i+3)^(j+1)
+                         +(3-i)^(j+1)-(-i)^(j+1)).
+There is no infinite analytic convergence assertion. The existing checked derivative_normalizedRatio supplies R'=R*L with R_0=1. Coefficient comparison gives
+ R_1=0,
+ R_2=-3n,
+ R_3=-3(P_2-I_2)-9n,
+ R_4=-3(P_3+I_3)-(27/2)(P_2-I_2)-27n+(9/2)n^2.
+Therefore
+ t_3=(P_3+I_3)/3+(P_2-I_2)/2-n^2/2+2n/3.
+
+Independently, sum over a row of length lambda_i:
+ sum_{j=1}^{lambda_i}(j-i)^2 = f(a_i)-f(-i),
+ f(x)=x^3/3+x^2/2+x/6.
+Summing rows gives the actual content-square sum
+ C_2=(P_3+I_3)/3+(P_2-I_2)/2+n/6.
+The displayed t_3 formula is consequently C_2-n(n-1)/2. Zero-length padded rows contribute zero because a_i=-i. The source's zero-based cell content col-row equals these one-based j-i values.
+
+For the defect example (2,1), d=2 and a=(1,-1): P_2=2, P_3=0, I_2=5, I_3=9, n=3. Thus C_2=2 and t_3=-1. This is consistent with the retained independent class-character calculation and the source correction report.
+
+Potential Lean implementation: reuse only the needed already-checked differential and normalizedRatio-to-Laurent declarations from the FirstDifferingCharge team, or import its native compiled module once available and let the continuing coordinator admit any necessary existing edge. If copying internal helpers, rename their namespace to avoid duplicate public declarations when both native modules are imported. Prove the low-degree finite binomial sums and recurrence equations locally; then field_simp/ring gives the displayed scalar formula. Row-content summation follows from elementary finite sums of first and second powers. All this is an actual remaining formal obligation, not an assumed Frobenius/content identity. Preserve the exact reviewed corrected endpoint and the original attribution.
+
+Source reading: the English article section7 and its source-status-and-corrections.txt already retain Kemp(5.23), Lassalle section5 and the verified normalization example. This note supplies an implementation route, not a new source-defect allegation.

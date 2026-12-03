@@ -1,0 +1,4 @@
+evidence/research/CheckedEightyConnection.lean:252:4: error: `simp` made no progress
+evidence/research/CheckedEightyConnection.lean:255:4: error: `simp` made no progress
+evidence/research/CheckedEightyConnection.lean:261:13: error: `simp` made no progress
+'checked_eighty_connection' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

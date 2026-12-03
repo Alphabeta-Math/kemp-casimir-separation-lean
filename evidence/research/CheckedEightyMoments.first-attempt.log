@@ -1,0 +1,7 @@
+evidence/research/CheckedEightyMoments.lean:166:15: error(lean.unknownIdentifier): Unknown constant `SignType.sign_apply`
+evidence/research/CheckedEightyMoments.lean:166:4: error: `simp` made no progress
+'KempEighty.real_moments_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempEighty.real_moment_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempEighty.real_variations' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'KempEighty.charge_lam_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempEighty.charge_mu_seven' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'KempEighty.rational_lam_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempEighty.rational_mu_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempEighty.charge_lam_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempEighty.charge_mu_seven' depends on axioms: [propext, Classical.choice, Quot.sound]

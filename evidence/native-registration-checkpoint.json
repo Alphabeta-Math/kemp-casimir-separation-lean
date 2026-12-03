@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-12-03T10:39:20.237802+00:00",
+  "timestamp_utc": "2026-12-03T10:55:45.679930+00:00",
   "step2_plan_items": 17,
   "step3_reviewed_translations": 17,
   "native_registered": [
@@ -74,12 +74,57 @@
       "receipt_sha256": "dc84c16cfccf42a5b0a6b0d99d696d1786f5a6a7627f1351bbabf3b7c157ff6a",
       "olean_sha256": "3c8eb750865094204d5534bbb7456f01e59293e1895a50f2c60786d2831b0b6e",
       "axioms": "'FrobeniusSingleCycleFormula' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "SeparatingPolynomialForHingeDifference",
+      "source_sha256": "a0d063e14064633ec398a8f473e0d3d9ab1bbeacd79a07501cb62268ddb38854",
+      "native_compile_receipt": "evidence/SeparatingPolynomialForHingeDifference-compile.json",
+      "receipt_sha256": "6fbde7c658138a4b6d79f514db0b82563624b007e2e1173e559238418e855ceb",
+      "olean_sha256": "08c27d23c7f5ae0810d6d6c469daf61106e1a62fef8f03c30bfd2427aebad36d",
+      "axioms": "'SeparatingPolynomialForHingeDifference' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "MomentSeparation",
+      "source_sha256": "bf1f4dc082b9f287d55eef41bf824811645d074bc07f3a7475761ef2ad02c4b3",
+      "native_compile_receipt": "evidence/MomentSeparation-compile.json",
+      "receipt_sha256": "42a6f6dcfd0e5acb6e46564800d1510d14360266fa4861d85ac28719f14ab409",
+      "olean_sha256": "e5134a67a451134e49f8a6e842a6f8058043850d3fb51588871a7fef1efe6511",
+      "axioms": "'MomentSeparation' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "ExactArithmeticChecksThroughSizeThirtyFive",
+      "source_sha256": "ec09c5afa865a53a22e1237ccd23f0882c0f724ad92e0e4e4691a1a7c7b0c62b",
+      "native_compile_receipt": "evidence/ExactArithmeticChecksThroughSizeThirtyFive-compile.json",
+      "receipt_sha256": "376776415cefc620361058da011465e8b11a84bb019676169d2fe67b17a27894",
+      "olean_sha256": "888edab0a694287524c09f6faaf2ecc8532c88905a85da5551bde7f779353af4",
+      "axioms": "'ExactArithmeticChecksThroughSizeThirtyFive' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "FirstDifferingChargeEqualsFirstDifferingShiftedMoment",
+      "source_sha256": "ce86922bc13d137b1cc0ec05b74af0d6f7e39905f65345b5b0a7766e22343cee",
+      "native_compile_receipt": "evidence/FirstDifferingChargeEqualsFirstDifferingShiftedMoment-compile.json",
+      "receipt_sha256": "68e4f2d802cc063b3796e180422b0d5270edb2351b27ea75a238e7a3267610e2",
+      "olean_sha256": "8d21c4d8f2e5a2e0ba4badf1ae8e9827e49188b54bac091fc12ee19a3c397308",
+      "axioms": "'FirstDifferingChargeEqualsFirstDifferingShiftedMoment' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "KempChargeSeparationBound",
+      "source_sha256": "9cebd129828ea08796f5d634a5f22c94bcaa9dfdabe9ee93b9576bc667ad4005",
+      "native_compile_receipt": "evidence/KempChargeSeparationBound-compile.json",
+      "receipt_sha256": "fef100e4226b0954923600c227ee1bb1c07b01ae0913a57eb396c88bcb6f78f4",
+      "olean_sha256": "c759f34d740cc2110a8aa82ea27797cd5c40ef42e7a5c6c7874b4e7aacffff14",
+      "axioms": "'KempChargeSeparationBound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "SharpChargeSeparationAtSizeSix",
+      "source_sha256": "837007c39104832545a0ec095cc2ca5e6a65bbce7c95d89c3e001a4dd5321062",
+      "native_compile_receipt": "evidence/SharpChargeSeparationAtSizeSix-compile.json",
+      "receipt_sha256": "82f158acd65de652e1dcab2365d1648fa3f5fe5404e8ee0856159575236a1bd8",
+      "olean_sha256": "60c7713045421fa0cec092c351270a59929637e9583aa08731cb84466327cc57",
+      "axioms": "'SharpChargeSeparationAtSizeSix' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     }
   ],
   "step4_complete": false,
   "continuing_coordinator_verified_all_links": false,
-  "pending_proof_connections": [
-    "KempChargeSeparationBound",
-    "MomentSeparation"
-  ]
+  "pending_proof_connections": []
 }

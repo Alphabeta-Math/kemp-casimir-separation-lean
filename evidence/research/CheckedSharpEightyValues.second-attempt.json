@@ -1,0 +1,4 @@
+{
+  "exit_code": 143,
+  "reason": "Supervisor stopped its own combined Complex norm_num calculation after observing about7.5GiB RSS near42seconds. No proof credit. Switch to a rational finite sum, kernel-check the closed rational values, and formally transport them to Complex."
+}

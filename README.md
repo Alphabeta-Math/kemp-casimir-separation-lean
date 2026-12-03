@@ -51,6 +51,8 @@ graph TD
   FrobeniusSingleCycleFormula --> CorrectedThirdCycleClassSumNormalization
 ```
 
+[Proof dependency graph](proof-graph.json) includes exact Lean suppliers and coverage.
+
 ## External proofs
 
 The proofs use [mathlib](https://github.com/leanprover-community/mathlib4); see the [full list of external proofs](EXTERNAL_PROOFS.md).

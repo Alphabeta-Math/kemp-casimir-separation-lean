@@ -422,6 +422,55 @@
         "Quot.sound"
       ],
       "native_workflow_proof_credit": false
+    },
+    {
+      "claim": "Actual Specht T7 eigenvalues for both size80 partitions, from rational bead sums and registered Frobenius formula",
+      "source": "evidence/research/CheckedSharpEightyValues.lean",
+      "source_sha256": "6aa28d113825cbca22a57d21904bc120427569c5f76d89b6cb3c123f3f1c7e3d",
+      "log": "evidence/research/CheckedSharpEightyValues.log",
+      "log_sha256": "508f8703d43668298637c05804fee53e5f545ab3069516931da0b8bea343fc28",
+      "command": "lake env lean -j1 evidence/research/CheckedSharpEightyValues.lean",
+      "exit_code": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "native_workflow_proof_credit": false
+    },
+    {
+      "claim": "Size80 moment agreement through6, degree7 difference38102400, prefix sign count5 and actual T7 values",
+      "source": "evidence/research/CheckedEightyMoments.lean",
+      "source_sha256": "cc4824489e9b4c79bad66d7890bf1770248bc75dc8bd00670b753ac5b57e2ab1",
+      "log": "evidence/research/CheckedEightyMoments.log",
+      "log_sha256": "9cc222e6067b97648a143083fa9a1c478ddbd6b1bfe62e32896ba151b2707041",
+      "command": "lake env lean -j1 evidence/research/CheckedEightyMoments.lean",
+      "exit_code": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "native_workflow_proof_credit": false
+    },
+    {
+      "claim": "Complete exact reviewed SharpChargeSeparationAtSizeEighty connection; root check binds exact native first-differing-charge supplier",
+      "source": "evidence/research/CheckedEightyConnection.lean",
+      "source_sha256": "5f0edc8fdf3e4db23bdb340bef81ff912d580c1184e2c40f03af25e9f07fcb11",
+      "log": "evidence/research/CheckedEightyConnection.log",
+      "log_sha256": "37a52292bd9eadf4adc4e4fd1d33ee3a18504a302b9d05d2623602f4d69d09f4",
+      "command": "lake env lean -j1 evidence/research/CheckedEightyConnection.lean",
+      "exit_code": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "native_workflow_proof_credit": false,
+      "logical_scope": "Root connection is conditional on the exact named supplier; supplier now has real native registration and the native compiler must check the link",
+      "supplier_obligations": [
+        "FirstDifferingChargeEqualsFirstDifferingShiftedMoment"
+      ]
     }
   ]
 }

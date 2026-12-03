@@ -1,0 +1,46 @@
+evidence/research/CheckedSharpEightyValues.lean:13:51: error: Tactic `decide` failed to reduce
+  @decide ((lam.parts.sort fun x1 x2 => x1 ≥ x2) = rowsLam)
+    (instDecidableEqList (lam.parts.sort fun x1 x2 => x1 ≥ x2) rowsLam)
+to `true` or `false`.
+
+After unfolding the instance `instDecidableEqList`, reduction got stuck at
+  match lam.parts.sort fun x1 x2 => x1 ≥ x2 with
+  | [] =>
+    match rowsLam with
+    | [] => isTrue ⋯
+    | head :: tail => isFalse ⋯
+  | a :: as =>
+    match rowsLam with
+    | [] => isFalse ⋯
+    | b :: bs =>
+      match decEq a b with
+      | { decide := true, reflects_decide := hab } =>
+        match as.hasDecEq bs with
+        | { decide := true, reflects_decide := habs } => isTrue ⋯
+        | { decide := false, reflects_decide := nabs } => isFalse ⋯
+      | { decide := false, reflects_decide := nab } => isFalse ⋯
+evidence/research/CheckedSharpEightyValues.lean:18:49: error: Tactic `decide` failed to reduce
+  @decide ((mu.parts.sort fun x1 x2 => x1 ≥ x2) = rowsMu)
+    (instDecidableEqList (mu.parts.sort fun x1 x2 => x1 ≥ x2) rowsMu)
+to `true` or `false`.
+
+After unfolding the instance `instDecidableEqList`, reduction got stuck at
+  match mu.parts.sort fun x1 x2 => x1 ≥ x2 with
+  | [] =>
+    match rowsMu with
+    | [] => isTrue ⋯
+    | head :: tail => isFalse ⋯
+  | a :: as =>
+    match rowsMu with
+    | [] => isFalse ⋯
+    | b :: bs =>
+      match decEq a b with
+      | { decide := true, reflects_decide := hab } =>
+        match as.hasDecEq bs with
+        | { decide := true, reflects_decide := habs } => isTrue ⋯
+        | { decide := false, reflects_decide := nabs } => isFalse ⋯
+      | { decide := false, reflects_decide := nab } => isFalse ⋯
+evidence/research/CheckedSharpEightyValues.lean:43:2: error: `simp` failed: maximum number of steps exceeded
+evidence/research/CheckedSharpEightyValues.lean:57:2: error: `simp` failed: maximum number of steps exceeded
+'KempEighty.charge_lam_seven' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'KempEighty.charge_mu_seven' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
