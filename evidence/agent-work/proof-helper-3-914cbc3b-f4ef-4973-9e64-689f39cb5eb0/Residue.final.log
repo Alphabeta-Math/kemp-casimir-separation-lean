@@ -1,0 +1,7 @@
+'KempFrobenius.infinityZ_sub_inv_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.coeff_evalInfinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.residue_to_laurent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.polynomial_nodal_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.partial_fractions_infinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.coeff_div_nodal_infinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.coeff_shifted_product_infinity' depends on axioms: [propext, Classical.choice, Quot.sound]

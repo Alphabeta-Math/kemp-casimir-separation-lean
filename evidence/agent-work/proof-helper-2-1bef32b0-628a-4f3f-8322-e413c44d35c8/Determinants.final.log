@@ -1,0 +1,29 @@
+'KempFrobenius.reciprocalFactorial_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.det_factorialMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.det_factorialMatrix_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.movedFactorialMatrix_det_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.movedFactorialMatrix_det_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.vandermonde_update_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.det_factorialMatrix_update_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.factorial_div_factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.movedFactorialMatrix_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.sum_movedFactorialMatrix_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.det_coefficientFactorialMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.movedCoefficientFactorialMatrix_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.sum_movedCoefficientFactorialMatrix_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.beta_sub_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.det_coefficientFactorialMatrix_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.movedCoefficientFactorialMatrix_det_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.movedCoefficientFactorialMatrix_det_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.beadRatio_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.beadRatio_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+Matrix.det_eval_matrixOfPolynomials_eq_det_vandermonde.{u_1} {R : Type u_1} [CommRing R] {n : ℕ} (v : Fin n → R)
+  (p : Fin n → Polynomial R) (h_deg : ∀ (i : Fin n), (p i).natDegree = ↑i) (h_monic : ∀ (i : Fin n), (p i).Monic) :
+  (Matrix.vandermonde v).det = (Matrix.of fun i j => Polynomial.eval (v i) (p j)).det
+'Matrix.det_eval_matrixOfPolynomials_eq_det_vandermonde' depends on axioms: [propext, Classical.choice, Quot.sound]
+Matrix.det_vandermonde.{u_1} {R : Type u_1} [CommRing R] {n : ℕ} (v : Fin n → R) :
+  (Matrix.vandermonde v).det = ∏ i, ∏ j > i, (v j - v i)
+'Matrix.det_vandermonde' depends on axioms: [propext, Classical.choice, Quot.sound]
+descPochhammer_eval_eq_descFactorial.{u} (R : Type u) [Ring R] (n k : ℕ) :
+  Polynomial.eval (↑n) (descPochhammer R k) = ↑(n.descFactorial k)
+'descPochhammer_eval_eq_descFactorial' depends on axioms: [propext, Classical.choice, Quot.sound]

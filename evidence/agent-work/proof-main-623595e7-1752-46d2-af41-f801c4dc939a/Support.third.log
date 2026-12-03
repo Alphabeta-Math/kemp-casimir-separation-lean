@@ -1,0 +1,32 @@
+Support.lean:125:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Support.lean:153:24: warning: `MvPolynomial.coeff_zero` has been deprecated: Use `AddMonoidAlgebra.coeff_zero` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} {M : Type u_4} [inst : Semiring R], AddMonoidAlgebra.coeff 0 = 0
+instead of
+  ∀ {R : Type u} {σ : Type u_1} [inst : CommSemiring R], AddMonoidAlgebra.coeff 0 = 0
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coeff_zero` to `AddMonoidAlgebra.coeff_zero x`).
+Support.lean:154:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Support.lean:151:2: error: unsolved goals
+case neg
+σ : Type u_1
+inst✝¹ : Fintype σ
+inst✝ : DecidableEq σ
+n : ℕ
+lam μ : n.Partition
+hlam : (YoungDiagram.ofPartition lam).colLen 0 ≤ Fintype.card σ
+hμ : ¬(YoungDiagram.ofPartition μ).colLen 0 ≤ Fintype.card σ
+⊢ 0
+      (Finsupp.mapDomain (⇑(Fintype.equivFin σ).symm)
+        (Finsupp.equivFunOnFinite.symm fun i => (YoungDiagram.ofPartition lam).betaNumber (Fintype.card σ) ↑i)) =
+    0
+'KempFrobenius.singleCycle_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.complex_dimension_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.frobenius_coefficient' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

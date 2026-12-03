@@ -1,0 +1,6 @@
+'KempSeparator.witness_variations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempSeparator.maximal_samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempSeparator.witness_insert_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempSeparator.witness_prepend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempSeparator.witness_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempSeparator.gap_order' depends on axioms: [propext, Classical.choice, Quot.sound]

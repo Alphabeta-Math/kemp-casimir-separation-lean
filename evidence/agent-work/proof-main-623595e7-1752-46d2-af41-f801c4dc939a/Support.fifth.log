@@ -1,0 +1,4 @@
+'KempFrobenius.singleCycle_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.complex_dimension_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.frobenius_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.shiftedRows_sub_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

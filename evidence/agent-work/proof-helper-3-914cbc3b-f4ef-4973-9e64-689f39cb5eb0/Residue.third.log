@@ -1,0 +1,59 @@
+Residue.lean:11:61: warning: This simp argument is unused:
+  HahnSeries.coeff_single
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [infinityZ, HahnSeries.C_apply, HahnSeries.coeff_sub]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Residue.lean:17:2: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp at this
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Residue.lean:25:6: warning: This simp argument is unused:
+  HahnSeries.coeff_single
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [infinityZ, HahnSeries.C_apply, HahnSeries.coeff_sub, ne_of_lt hj, show j ≠ 0 by omega]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Residue.lean:44:48: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Residue.lean:43:2: error: Type mismatch: After simplification, term
+  Eq.symm hm
+ has type
+  @Eq ℂ (x⁻¹.coeff 1) (if True then 1 else 0)
+but is expected to have type
+  @Eq ℂ (x⁻¹.coeff 1) 1
+Residue.lean:55:36: warning: This simp argument is unused:
+  HahnSeries.coeff_single
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [evalInfinity, Polynomial.eval₂_monomial, infinityZ, HahnSeries.C_apply, HahnSeries.single_mul_single,
+    show (1 : ℤ) ≠ -(n : ℤ) by omega]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Residue.lean:98:44: error: unsolved goals
+ι : Type u_1
+inst✝ : DecidableEq ι
+s : Finset ι
+a : ι → ℂ
+ha : Set.InjOn a ↑s
+P : Polynomial ℂ
+he :
+  evalInfinity P =
+    evalInfinity (Lagrange.nodal s a) * evalInfinity (P /ₘ Lagrange.nodal s a) +
+      ∑ x ∈ s,
+        HahnSeries.C (Lagrange.nodalWeight s a x) * HahnSeries.C (Polynomial.eval (a x) P) *
+          evalInfinity (Lagrange.nodal (s.erase x) a)
+i : ι
+hi : i ∈ s
+hq : evalInfinity (Lagrange.nodal s a) = (infinityZ - HahnSeries.C (a i)) * evalInfinity (Lagrange.nodal (s.erase i) a)
+⊢ HahnSeries.C (Lagrange.nodalWeight s a i) * HahnSeries.C (Polynomial.eval (a i) P) /
+      (infinityZ - HahnSeries.C (a i)) =
+    HahnSeries.C (Lagrange.nodalWeight s a i * Polynomial.eval (a i) P) / (infinityZ - HahnSeries.C (a i))
+'KempFrobenius.infinityZ_sub_inv_coeff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'KempFrobenius.coeff_evalInfinity' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+evidence/research/CheckedSeparatorRoots.lean:257:42: error(lean.unknownIdentifier): Unknown identifier `sign_boundary`
+evidence/research/CheckedSeparatorRoots.lean:257:13: error: Tactic `rcases` failed: `x✝ : ?m.284` is not an inductive datatype
+evidence/research/CheckedSeparatorRoots.lean:275:42: error(lean.unknownIdentifier): Unknown identifier `sign_boundary`
+evidence/research/CheckedSeparatorRoots.lean:275:13: error: Tactic `rcases` failed: `x✝ : ?m.456` is not an inductive datatype
+'KempSeparator.separator_roots' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,55 @@
+Integration.lean:332:0: warning: automatically included section variable(s) unused in theorem `KempFrobenius.movedFactorialMatrix_det_of_lt`:
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Integration.lean:373:0: warning: automatically included section variable(s) unused in theorem `KempFrobenius.vandermonde_update_ratio`:
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Integration.lean:392:6: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Integration.lean:392:6: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Integration.lean:600:0: warning: automatically included section variable(s) unused in theorem `KempFrobenius.movedCoefficientFactorialMatrix_det_collision`:
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Integration.lean:633:63: error: unsolved goals
+K : Type u_1
+inst✝¹ : Field K
+inst✝ : CharZero K
+d : ℕ
+β : Fin d → ℕ
+r j : Fin d
+⊢ reciprocalFactorial (↑(β r) - (↑d - (↑↑j + 1))) = reciprocalFactorial (↑(β r) - ↑(d - 1 - ↑j))
+Integration.lean:640:34: error: unsolved goals
+K : Type u_1
+inst✝¹ : Field K
+inst✝ : CharZero K
+d : ℕ
+β : Fin d → ℕ
+i : Fin d
+k : ℕ
+r j : Fin d
+⊢ reciprocalFactorial ((↑(β r) - if r = i then ↑k else 0) - (↑d - (↑↑j + 1))) =
+    reciprocalFactorial ((↑(β r) - if r = i then ↑k else 0) - ↑(d - 1 - ↑j))
+'KempFrobenius.coefficientFactorialMatrix_apply' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'KempFrobenius.movedCoefficientFactorialMatrix_apply' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'KempFrobenius.shiftedRow_sum_movedCoefficientFactorialMatrix_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KempFrobenius.det_coefficientFactorialMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.movedCoefficientFactorialMatrix_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.sum_movedCoefficientFactorialMatrix_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.singleCycle_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,58 @@
+Residue.lean:11:61: warning: This simp argument is unused:
+  HahnSeries.coeff_single
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [infinityZ, HahnSeries.C_apply, HahnSeries.coeff_sub]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Residue.lean:17:2: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp at this
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Residue.lean:25:6: warning: This simp argument is unused:
+  HahnSeries.coeff_single
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [infinityZ, HahnSeries.C_apply, HahnSeries.coeff_sub, ne_of_lt hj, show j ≠ 0 by omega]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Residue.lean:43:2: error: Type mismatch: After simplification, term
+  Eq.symm hm
+ has type
+  x⁻¹.coeff 1 = HahnSeries.coeff 1 (HahnSeries.order 1)
+but is expected to have type
+  x⁻¹.coeff 1 = 1
+Residue.lean:54:36: warning: This simp argument is unused:
+  HahnSeries.coeff_single
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [evalInfinity, Polynomial.eval₂_monomial, infinityZ, HahnSeries.C_apply, HahnSeries.single_mul_single,
+    show (1 : ℤ) ≠ -(n : ℤ) by omega]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Residue.lean:73:2: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Residue.lean:103:2: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Residue.lean:119:22: error(lean.unknownIdentifier): Unknown constant `HahnSeries.coeff_C_mul`
+Residue.lean:114:60: error: unsolved goals
+ι : Type u_1
+inst✝ : DecidableEq ι
+s : Finset ι
+a : ι → ℂ
+ha : Set.InjOn a ↑s
+P : Polynomial ℂ
+i : ι
+hi : i ∈ s
+⊢ (HahnSeries.C (Lagrange.nodalWeight s a i * Polynomial.eval (a i) P) * (infinityZ - HahnSeries.C (a i))⁻¹).coeff 1 =
+    Lagrange.nodalWeight s a i * Polynomial.eval (a i) P
+'KempFrobenius.infinityZ_sub_inv_coeff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'KempFrobenius.coeff_evalInfinity' depends on axioms: [propext, Classical.choice, Quot.sound]

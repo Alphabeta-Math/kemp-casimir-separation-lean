@@ -283,6 +283,100 @@
         "MomentSeparation",
         "FirstDifferingChargeEqualsFirstDifferingShiftedMoment"
       ]
+    },
+    {
+      "claim": "Partition cardinality recurrence, subtype equivalences and recursive count connection",
+      "source": "evidence/research/CheckedPartitionCount.lean",
+      "source_sha256": "c8dfe780625fa99304f9d5e341b5d34aa14448b73bed598a0d3e555fb91c2d6f",
+      "log": "evidence/research/CheckedPartitionCount.log",
+      "log_sha256": "c32be8de940cc4b643811ec33bc8045ceaaaf905e75bcc6a38b4d32f138d0ba1",
+      "command": "lake env lean -j1 evidence/research/CheckedPartitionCount.lean",
+      "exit_code": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "native_workflow_proof_credit": false
+    },
+    {
+      "claim": "Exact unordered partition-pair count341967682 through size35 from666 shared kernel-verified recurrence states",
+      "source": "evidence/research/CheckedPairCount.lean",
+      "source_sha256": "d2feb11ac3bc1bf73424fa37d53c88c97f58da4dadb3dadaa2ec6c73945315c8",
+      "log": "evidence/research/CheckedPairCount.log",
+      "log_sha256": "53d6141a8201ca7957b51d6ccd2cf0de8938a54221240ff56b9061f230fed0b2",
+      "command": "lake env lean -j1 evidence/research/CheckedPairCount.lean",
+      "exit_code": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "native_workflow_proof_credit": false
+    },
+    {
+      "claim": "Exact reviewed bounded arithmetic-check endpoint: unconditional pair count plus integer moment predicate conditional on real-list supplier",
+      "source": "evidence/research/CheckedArithmeticConnection.lean",
+      "source_sha256": "c319e1c81eb35ed0022e0997b864932c64c2e245feaeda96068fc95b06bcc1a1",
+      "log": "evidence/research/CheckedArithmeticConnection.log",
+      "log_sha256": "0bbd5b8efbb78f1f373a0e01bc188dcad76076fd6483e144b63d2b0cad2f2434",
+      "command": "lake env lean -j1 evidence/research/CheckedArithmeticConnection.lean",
+      "exit_code": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "native_workflow_proof_credit": false,
+      "logical_scope": "Conditional connection only; supplier must compile before native theorem credit",
+      "supplier_obligations": [
+        "MomentSeparation"
+      ]
+    },
+    {
+      "claim": "Maximal alternating witnesses, exterior signs and ordered signs inside each gap",
+      "source": "evidence/research/CheckedMaximalSamples.lean",
+      "source_sha256": "98410f3fc3bb5f0f2722c69c99acb8275163f045fb0f0868bf7e7d775003ef29",
+      "log": "evidence/research/CheckedMaximalSamples.log",
+      "log_sha256": "54256d000b0a8056995fb5b31373ac4a3f07b97f1f76c20758ef0a6189babf4d",
+      "command": "lake env lean -j1 evidence/research/CheckedMaximalSamples.lean",
+      "exit_code": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "native_workflow_proof_credit": false
+    },
+    {
+      "claim": "Continuous ordered positive-negative transition has a separating zero, including zero plateaus",
+      "source": "evidence/research/CheckedSignBoundary.lean",
+      "source_sha256": "bd04cfe891cbc0527665b8b5e516f85876daa2d6db277dfd6c8e47df67a5e9bb",
+      "log": "evidence/research/CheckedSignBoundary.log",
+      "log_sha256": "f1c11f5376b61148322916cf578381323807f60fddd9fff355213d4450587567",
+      "command": "lake env lean -j1 evidence/research/CheckedSignBoundary.lean",
+      "exit_code": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "native_workflow_proof_credit": false
+    },
+    {
+      "claim": "Strictly ordered separating zeros and complete local sign classification for maximal alternating samples",
+      "source": "evidence/research/CheckedSeparatorRoots.lean",
+      "source_sha256": "8c76c0c7d821a36ea277e2921af61105f4dd300ab3e4a8c46c3159f5b3fffaa9",
+      "log": "evidence/research/CheckedSeparatorRoots.log",
+      "log_sha256": "2d80276c728632b470ec2b1db37a92fa8953c233f3ae78f0187d88cf49e9269c",
+      "command": "lake env lean -j1 evidence/research/CheckedSeparatorRoots.lean",
+      "exit_code": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "native_workflow_proof_credit": false
     }
   ]
 }

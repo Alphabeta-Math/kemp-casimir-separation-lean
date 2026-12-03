@@ -1,0 +1,16 @@
+Finset.sdiff_singleton_eq_erase.{u_1} {α : Type u_1} [DecidableEq α] (a : α) (s : Finset α) : s \ {a} = s.erase a
+Fin.revPerm {n : ℕ} : Equiv.Perm (Fin n)
+Equiv.Perm.prod_Ioi_comp_eq_sign_mul_prod.{u_1} {n : ℕ} {R : Type u_1} [CommRing R] (σ : Equiv.Perm (Fin n))
+  {f : Fin n → Fin n → R} (hf : ∀ (i j : Fin n), f i j = -f j i) :
+  ∏ i, ∏ j > i, f (σ i) (σ j) = ↑↑(Equiv.Perm.sign σ) * ∏ i, ∏ j > i, f i j
+Matrix.det_submatrix_equiv_self.{v, u_1, u_2} {m : Type u_1} {n : Type u_2} [DecidableEq n] [Fintype n] [DecidableEq m]
+  [Fintype m] {R : Type v} [CommRing R] (e : n ≃ m) (A : Matrix m m R) : (A.submatrix ⇑e ⇑e).det = A.det
+Probe.lean:8:7: error(lean.unknownIdentifier): Unknown constant `Finset.prod_Ioi_succ`
+Finset.prod_image.{u_1, u_2, u_4} {ι : Type u_1} {κ : Type u_2} {M : Type u_4} [CommMonoid M] {f : ι → M}
+  [DecidableEq ι] {s : Finset κ} {g : κ → ι} : Set.InjOn g ↑s → ∏ x ∈ Finset.image g s, f x = ∏ x ∈ s, f (g x)
+Finset.prod_bij.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [CommMonoid M] {s : Finset ι}
+  {t : Finset κ} {f : ι → M} {g : κ → M} (i : (a : ι) → a ∈ s → κ) (hi : ∀ (a : ι) (ha : a ∈ s), i a ha ∈ t)
+  (i_inj : ∀ (a₁ : ι) (ha₁ : a₁ ∈ s) (a₂ : ι) (ha₂ : a₂ ∈ s), i a₁ ha₁ = i a₂ ha₂ → a₁ = a₂)
+  (i_surj : ∀ b ∈ t, ∃ a, ∃ (ha : a ∈ s), i a ha = b) (h : ∀ (a : ι) (ha : a ∈ s), f a = g (i a ha)) :
+  ∏ x ∈ s, f x = ∏ x ∈ t, g x
+Fin.prod_univ_succ.{u_2} {M : Type u_2} [CommMonoid M] {n : ℕ} (f : Fin (n + 1) → M) : ∏ i, f i = f 0 * ∏ i, f i.succ

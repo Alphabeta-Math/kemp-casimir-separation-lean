@@ -1,0 +1,4 @@
+evidence/research/CheckedSignBoundary.lean:25:34: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression
+  hx
+has type `?m.168.1 x✝` which does not have the necessary form.
+'KempSeparator.sign_boundary' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

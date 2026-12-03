@@ -1,0 +1,16 @@
+Matrix.det_eval_matrixOfPolynomials_eq_det_vandermonde.{u_1} {R : Type u_1} [CommRing R] {n : ℕ} (v : Fin n → R)
+  (p : Fin n → Polynomial R) (h_deg : ∀ (i : Fin n), (p i).natDegree = ↑i) (h_monic : ∀ (i : Fin n), (p i).Monic) :
+  (Matrix.vandermonde v).det = (Matrix.of fun i j => Polynomial.eval (v i) (p j)).det
+Matrix.det_vandermonde.{u_1} {R : Type u_1} [CommRing R] {n : ℕ} (v : Fin n → R) :
+  (Matrix.vandermonde v).det = ∏ i, ∏ j > i, (v j - v i)
+descPochhammer_eval_eq_descFactorial.{u} (R : Type u) [Ring R] (n k : ℕ) :
+  Polynomial.eval (↑n) (descPochhammer R k) = ↑(n.descFactorial k)
+'KempFrobenius.coefficientFactorialMatrix_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.movedCoefficientFactorialMatrix_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.shiftedRow_sum_movedCoefficientFactorialMatrix_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KempFrobenius.det_coefficientFactorialMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.movedCoefficientFactorialMatrix_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.sum_movedCoefficientFactorialMatrix_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.singleCycle_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]

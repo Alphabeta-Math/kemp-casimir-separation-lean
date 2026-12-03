@@ -1,0 +1,86 @@
+Determinants.lean:20:0: warning: automatically included section variable(s) unused in theorem `KempFrobenius.reciprocalFactorial_neg`:
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Determinants.lean:33:36: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Determinants.lean:74:0: warning: automatically included section variable(s) unused in theorem `KempFrobenius.movedFactorialMatrix_of_le`:
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Determinants.lean:84:49: warning: This simp argument is unused:
+  Function.update_of_ne hr
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [movedFactorialMatrix, factorialMatrix, hr]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Determinants.lean:93:0: warning: automatically included section variable(s) unused in theorem `KempFrobenius.movedFactorialMatrix_det_collision`:
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Determinants.lean:101:0: warning: automatically included section variable(s) unused in theorem `KempFrobenius.pairProduct_incident`:
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Determinants.lean:150:14: warning: This simp argument is unused:
+  Function.update_of_ne hu
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Function.update_of_ne hw, hu, hw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Determinants.lean:150:40: warning: This simp argument is unused:
+  Function.update_of_ne hw
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Function.update_of_ne hu, hu, hw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Determinants.lean:144:6: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Determinants.lean:144:6: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Determinants.lean:216:6: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Determinants.lean:216:10: warning: Unused tactic linter: `field_simp [hP]` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Determinants.lean:217:6: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Determinants.lean:217:10: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Determinants.lean:216:10: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Determinants.lean:217:10: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Determinants.lean:269:0: warning: automatically included section variable(s) unused in theorem `KempFrobenius.reverse_pairProduct`:
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Determinants.lean:358:0: warning: automatically included section variable(s) unused in theorem `KempFrobenius.beadRatio_of_lt`:
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Determinants.lean:370:8: error(lean.unknownIdentifier): Unknown identifier `sub_sub_right_comm`

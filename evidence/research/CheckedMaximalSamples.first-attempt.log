@@ -1,0 +1,31 @@
+evidence/research/CheckedMaximalSamples.lean:38:25: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Subsingleton (Fin (0 + 1))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+evidence/research/CheckedMaximalSamples.lean:46:23: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (List.ofFn fun i => H (t i)).signVariations
+in the target expression
+  (List.ofFn (H ∘ t)).signVariations ≤ s
+
+H : ℝ → ℝ
+s : ℕ
+hn✝ : ∃ t, H t ≠ 0
+hb : ∀ (samples : List ℝ), List.Pairwise (fun x1 x2 => x1 < x2) samples → (List.map H samples).signVariations ≤ s
+hzero : Witness H 0
+c : ℕ
+t : Fin (c + 1) → ℝ
+ht : StrictMono t
+hn : ∀ (i : Fin (c + 1)), H (t i) ≠ 0
+ha : ∀ (i : Fin c), sign (H (t i.castSucc)) ≠ sign (H (t i.succ))
+h : (List.ofFn (H ∘ t)).signVariations ≤ s
+⊢ c ≤ s
+evidence/research/CheckedMaximalSamples.lean:48:42: error: Application type mismatch: The argument
+  Nat.findGreatest_le
+has type
+  ∀ (n : ℕ), Nat.findGreatest ?m.137 n ≤ n
+but is expected to have type
+  Nat.findGreatest (Witness H) s ≤ s
+in the application
+  And.intro Nat.findGreatest_le
+'KempSeparator.witness_variations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempSeparator.maximal_samples' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

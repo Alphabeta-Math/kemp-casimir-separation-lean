@@ -1,0 +1,26 @@
+evidence/research/CheckedMaximalSamples.lean:170:15: error: unsolved goals
+H : ℝ → ℝ
+c : ℕ
+t : Fin (c + 1) → ℝ
+ht : StrictMono t
+hn : ∀ (i : Fin (c + 1)), H (t i) ≠ 0
+ha : ∀ (i : Fin c), sign (H (t i.castSucc)) ≠ sign (H (t i.succ))
+hmax : ∀ (m : ℕ), Witness H m → m ≤ c
+i : Fin c
+x y : ℝ
+hax : t i.castSucc < x
+hxy : x < y
+hyb : y < t i.succ
+hnx : H x ≠ 0
+hny : H y ≠ 0
+hxs : sign (H x) = sign (H (t i.succ))
+hys : sign (H y) = sign (H (t i.castSucc))
+l : List ℝ := List.ofFn t
+⊢ List.take (↑i) (List.ofFn t) ++ t ⟨↑i, ⋯⟩ :: t ⟨↑i + 1, ⋯⟩ :: List.drop (↑i + 1 + 1) (List.ofFn t) =
+    List.take (↑i) (List.ofFn t) ++ t i.castSucc :: t i.succ :: List.drop (↑i + 2) (List.ofFn t)
+'KempSeparator.witness_variations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempSeparator.maximal_samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempSeparator.witness_insert_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempSeparator.witness_prepend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempSeparator.witness_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempSeparator.gap_order' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,39 @@
+Residue.lean:11:61: warning: This simp argument is unused:
+  HahnSeries.coeff_single
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [infinityZ, HahnSeries.C_apply, HahnSeries.coeff_sub]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Residue.lean:17:2: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp at this
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Residue.lean:25:6: warning: This simp argument is unused:
+  HahnSeries.coeff_single
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [infinityZ, HahnSeries.C_apply, HahnSeries.coeff_sub, ne_of_lt hj, show j ≠ 0 by omega]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Residue.lean:56:36: warning: This simp argument is unused:
+  HahnSeries.coeff_single
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [evalInfinity, Polynomial.eval₂_monomial, infinityZ, HahnSeries.C_apply, HahnSeries.single_mul_single,
+    show (1 : ℤ) ≠ -(n : ℤ) by omega]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Residue.lean:175:78: error: unsolved goals
+d : ℕ
+a : Fin d → ℂ
+ha : Function.Injective a
+k : ℕ
+B : Polynomial ℂ := ∏ h ∈ Finset.range k, (Polynomial.X + Polynomial.C (↑d - ↑h))
+⊢ ∏ x ∈ Finset.range k, (infinityZ + (↑d - ↑x)) =
+    ∏ x ∈ Finset.range k, (infinityZ + ((HahnSeries.single 0) ↑d - (HahnSeries.single 0) ↑x))
+'KempFrobenius.infinityZ_sub_inv_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.coeff_evalInfinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.residue_to_laurent' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

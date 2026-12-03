@@ -1,0 +1,42 @@
+evidence/research/CheckedPartitionCount.lean:43:6: error: Application type mismatch: The argument
+  Equiv.symm_apply_apply (Nat.Partition.partitionWithPartEquiv (Nat.succ_pos m) hmn) ⟨↑↑p, p.property⟩
+has type
+  (Nat.Partition.partitionWithPartEquiv ⋯ hmn).symm ((Nat.Partition.partitionWithPartEquiv ⋯ hmn) ⟨↑↑p, ⋯⟩) = ⟨↑↑p, ⋯⟩
+but is expected to have type
+  ↑((fun q => ⟨⟨↑((Nat.Partition.partitionWithPartEquiv ⋯ hmn).symm ↑q), ⋯⟩, ⋯⟩)
+        ((fun p => ⟨(Nat.Partition.partitionWithPartEquiv ⋯ hmn) ⟨↑↑p, ⋯⟩, ⋯⟩) p)) =
+    ↑p
+in the application
+  congrArg Subtype.val
+    (Equiv.symm_apply_apply (Nat.Partition.partitionWithPartEquiv (Nat.succ_pos m) hmn) ⟨↑↑p, p.property⟩)
+evidence/research/CheckedPartitionCount.lean:67:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+evidence/research/CheckedPartitionCount.lean:73:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+evidence/research/CheckedPartitionCount.lean:81:8: error: typeclass instance problem is stuck
+  IsEmpty ?m.63
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `IsEmpty` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+evidence/research/CheckedPartitionCount.lean:85:22: warning: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'KempCount.count_rec' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'KempCount.count_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempCount.card_eq_count' depends on axioms: [propext, Classical.choice, Quot.sound]

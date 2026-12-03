@@ -698,7 +698,7 @@ Immediate internal dependencies: FiniteRankSchurBialternant.
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: TauCetiFrobeniusExpansion, TauCetiAlternantCoefficient, TauCetiComplexSpecht, TauCetiComplexCharacter, TauCetiComplexDimension, TauCetiComplexSimple, TauCetiCharacterAtClass, TauCetiCharacterDimension, TauCetiPositiveDimension (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: TauCetiFrobeniusExpansion, TauCetiAlternantCoefficient, TauCetiComplexSpecht, TauCetiComplexCharacter, TauCetiComplexDimension, TauCetiComplexSimple, TauCetiCharacterAtClass, TauCetiCharacterDimension, TauCetiPositiveDimension, TauCetiSchurBialternant, MathlibSingleCycleClassCard, TauCetiClassPartitionParts, TauCetiStrictBetaNumbers, TauCetiBetaRecovery-35731eaec8ae, TauCetiBetaSortingUniqueness, TauCetiInjectiveAlternantCoefficient, TauCetiSchurVanishing (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
 Files: [reviewed translation](translations/FrobeniusSingleCycleFormula.json), [proof](Proofs/FrobeniusSingleCycleFormula.lean), [compilation evidence](evidence/FrobeniusSingleCycleFormula-compile.json).
 

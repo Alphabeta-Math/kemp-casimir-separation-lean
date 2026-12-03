@@ -1,0 +1,55 @@
+evidence/research/CheckedPairCount.lean:67:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+evidence/research/CheckedPairCount.lean:73:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+evidence/research/CheckedPairCount.lean:85:22: warning: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'KempCount.count_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempCount.count_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempCount.card_eq_pc' depends on axioms: [propext, Classical.choice, Quot.sound]
+evidence/research/CheckedPairCount.lean:3363:76: error: unsolved goals
+⊢ 4 + Nat.choose 5 2 + Nat.choose 7 2 + Nat.choose 11 2 + Nat.choose 15 2 + Nat.choose 22 2 + Nat.choose 30 2 +
+                                                        Nat.choose 42 2 +
+                                                      Nat.choose 56 2 +
+                                                    Nat.choose 77 2 +
+                                                  Nat.choose 101 2 +
+                                                Nat.choose 135 2 +
+                                              Nat.choose 176 2 +
+                                            Nat.choose 231 2 +
+                                          Nat.choose 297 2 +
+                                        Nat.choose 385 2 +
+                                      Nat.choose 490 2 +
+                                    Nat.choose 627 2 +
+                                  Nat.choose 792 2 +
+                                Nat.choose 1002 2 +
+                              Nat.choose 1255 2 +
+                            Nat.choose 1575 2 +
+                          Nat.choose 1958 2 +
+                        Nat.choose 2436 2 +
+                      Nat.choose 3010 2 +
+                    Nat.choose 3718 2 +
+                  Nat.choose 4565 2 +
+                Nat.choose 5604 2 +
+              Nat.choose 6842 2 +
+            Nat.choose 8349 2 +
+          Nat.choose 10143 2 +
+        Nat.choose 12310 2 +
+      Nat.choose 14883 2 =
+    341967682
+'KempCount.pair_count' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

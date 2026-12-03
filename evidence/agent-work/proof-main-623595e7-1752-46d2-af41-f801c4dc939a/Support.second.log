@@ -1,0 +1,48 @@
+Support.lean:116:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (ν = μ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Support.lean:123:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Support.lean:149:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  TauCeti.schurPoly ?m.113 ?m.111 ?m.116
+in the target expression
+  (TauCeti.schurPoly σ ℂ μ *
+          (MvPolynomial.rename ⇑(Fintype.equivFin σ).symm)
+            (TauCeti.alternant (Fin (Fintype.card σ)) ℂ fun j => Fintype.card σ - 1 - ↑j)).coeff
+      (Finsupp.mapDomain (⇑(Fintype.equivFin σ).symm)
+        (Finsupp.equivFunOnFinite.symm fun i => (YoungDiagram.ofPartition lam).betaNumber (Fintype.card σ) ↑i)) =
+    if μ = lam then 1 else 0
+
+case neg
+σ : Type u_1
+inst✝¹ : Fintype σ
+inst✝ : DecidableEq σ
+n : ℕ
+lam μ : n.Partition
+hlam : (YoungDiagram.ofPartition lam).colLen 0 ≤ Fintype.card σ
+hμ : ¬(YoungDiagram.ofPartition μ).colLen 0 ≤ Fintype.card σ
+⊢ (TauCeti.schurPoly σ ℂ μ *
+          (MvPolynomial.rename ⇑(Fintype.equivFin σ).symm)
+            (TauCeti.alternant (Fin (Fintype.card σ)) ℂ fun j => Fintype.card σ - 1 - ↑j)).coeff
+      (Finsupp.mapDomain (⇑(Fintype.equivFin σ).symm)
+        (Finsupp.equivFunOnFinite.symm fun i => (YoungDiagram.ofPartition lam).betaNumber (Fintype.card σ) ↑i)) =
+    if μ = lam then 1 else 0
+Support.lean:150:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (Nat.Partition.parts ?ν).card
+in the target expression
+  Nat.Partition ?m.115
+
+σ : Type u_1
+inst✝¹ : Fintype σ
+inst✝ : DecidableEq σ
+n : ℕ
+lam μ : n.Partition
+hlam : (YoungDiagram.ofPartition lam).colLen 0 ≤ Fintype.card σ
+hμ : ¬(YoungDiagram.ofPartition μ).colLen 0 ≤ Fintype.card σ
+⊢ Nat.Partition ?m.115
+'KempFrobenius.singleCycle_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.complex_dimension_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.frobenius_coefficient' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

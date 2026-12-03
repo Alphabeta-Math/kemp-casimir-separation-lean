@@ -1,0 +1,53 @@
+Support.lean:154:41: error: Tactic `subst` failed: did not find equation for eliminating 'μ'
+
+σ : Type u_1
+inst✝¹ : Fintype σ
+inst✝ : DecidableEq σ
+n : ℕ
+lam μ : n.Partition
+hlam : (YoungDiagram.ofPartition lam).colLen 0 ≤ Fintype.card σ
+hμ : ¬(YoungDiagram.ofPartition μ).colLen 0 ≤ Fintype.card σ
+h : ?m.129
+⊢ False
+Support.lean:154:66: warning: `MvPolynomial.coeff_zero` has been deprecated: Use `AddMonoidAlgebra.coeff_zero` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} {M : Type u_4} [inst : Semiring R], AddMonoidAlgebra.coeff 0 = 0
+instead of
+  ∀ {R : Type u} {σ : Type u_1} [inst : CommSemiring R], AddMonoidAlgebra.coeff 0 = 0
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.coeff_zero` to `AddMonoidAlgebra.coeff_zero x`).
+Support.lean:151:2: error: unsolved goals
+case neg
+σ : Type u_1
+inst✝¹ : Fintype σ
+inst✝ : DecidableEq σ
+n : ℕ
+lam μ : n.Partition
+hlam : (YoungDiagram.ofPartition lam).colLen 0 ≤ Fintype.card σ
+hμ : ¬(YoungDiagram.ofPartition μ).colLen 0 ≤ Fintype.card σ
+⊢ 0
+      (Finsupp.mapDomain (⇑(Fintype.equivFin σ).symm)
+        (Finsupp.equivFunOnFinite.symm fun i => (YoungDiagram.ofPartition lam).betaNumber (Fintype.card σ) ↑i)) =
+    if μ = lam then 1 else 0
+Support.lean:154:91: warning: This simp argument is unused:
+  Pi.zero_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ite_eq_right (by intro h; subst μ; exact hμ hlam), MvPolynomial.coeff_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Support.lean:192:58: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (fun i => ↑(μ.rowLen ↑i) - ↑(↑i + 1)) i
+in the target expression
+  ↑(μ.rowLen ↑i) - ↑(↑i + 1) + ↑d = ↑(μ.rowLen ↑j) - ↑(↑j + 1) + ↑d
+
+μ : YoungDiagram
+d : ℕ
+i j : Fin d
+hij : (fun i => ↑(μ.rowLen ↑i) - ↑(↑i + 1)) i = (fun i => ↑(μ.rowLen ↑i) - ↑(↑i + 1)) j
+⊢ ↑(μ.rowLen ↑i) - ↑(↑i + 1) + ↑d = ↑(μ.rowLen ↑j) - ↑(↑j + 1) + ↑d
+'KempFrobenius.singleCycle_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.complex_dimension_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempFrobenius.frobenius_coefficient' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'KempFrobenius.shiftedRows_sub_ne_zero' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

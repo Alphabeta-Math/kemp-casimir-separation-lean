@@ -1,0 +1,41 @@
+Residue.lean:11:61: warning: This simp argument is unused:
+  HahnSeries.coeff_single
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [infinityZ, HahnSeries.C_apply, HahnSeries.coeff_sub]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Residue.lean:17:2: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp at this
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Residue.lean:25:6: warning: This simp argument is unused:
+  HahnSeries.coeff_single
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [infinityZ, HahnSeries.C_apply, HahnSeries.coeff_sub, ne_of_lt hj, show j ≠ 0 by omega]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Residue.lean:42:2: error: Type mismatch: After simplification, term
+  Eq.symm hm
+ has type
+  @Eq ℂ (x⁻¹.coeff 1) 1
+but is expected to have type
+  @Eq ℂ ((infinityZ - (HahnSeries.single 0) a)⁻¹.coeff 1) 1
+Residue.lean:51:17: error: unsolved goals
+case monomial
+n : ℕ
+c : ℂ
+⊢ 1 = -↑n → c = 0
+Residue.lean:54:6: warning: This simp argument is unused:
+  show (1 : ℤ) ≠ n • (-1 : ℤ) by simp; omega
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [evalInfinity, Polynomial.eval₂_monomial, infinityZ, HahnSeries.C_apply, HahnSeries.single_mul_single,
+    HahnSeries.coeff_single]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'KempFrobenius.infinityZ_sub_inv_coeff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'KempFrobenius.coeff_evalInfinity' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
