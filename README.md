@@ -5,3 +5,62 @@ Private research draft of an argument for Kemp’s Conjecture 1 on half-BPS char
 The owner requests native Lean workflow Steps 2–4. `deferCloseout` stops before Step 5. Consult `state.json`, compiler receipts, and the continuing coordinator audit for the actual formalization status; the English proof and finite testing are not substitutes for Lean verification.
 
 The project-local launcher uses GPT-6.1 Sol/high and at most three concurrent worker processes, as requested. mathlib, physicslib, and the owner’s string-diagram Lean proofs are authorized for reuse. The current proof’s decisive step is a real-list sign-variation lemma; no indispensable use of the diagram calculus is claimed.
+
+Formal verification in progress.
+
+[Article](https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/raw/main/paper/kemp-casimir-separation.pdf) · [Alphabeta Math](https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/blob/main/paper/kemp-casimir-separation.tex)
+
+## Dependency overview
+
+17 landmark definitions and results. Arrows follow dependency paths, with intermediate items omitted. [Full dependency graph](DEPENDENCIES.md) · [Exact proof graph and suppliers](proof-graph.json).
+
+```mermaid
+graph TD
+  VariationContraction["Proposition 1 (Variation<br/>contraction)"]
+  PrefixEnvelopeIdentity["Prefix envelopes (unnumbered<br/>identity)"]
+  OppositeSamplesMaximizerOrdering["Two opposite samples (unnumbered<br/>maximizing-index result)"]
+  MomentSeparation["Theorem 2 (Moment separation)"]
+  SeparatingPolynomialForHingeDifference["A separating polynomial,<br/>including zero plateaus<br/>(unnumbered result)"]
+  HingeMomentIntegralIdentity["Moment identity (unnumbered<br/>integral result)"]
+  FrobeniusSingleCycleFormula["Classical Frobenius single-cycle<br/>formula (1)"]
+  FirstDifferingChargeEqualsFirstDifferingShiftedMoment["Proposition 3 (First differing<br/>charge equals first differing<br/>shifted moment)"]
+  KempChargeSeparationBound["Theorem 4 (Kemp's<br/>charge-separation bound)"]
+  SharpChargeSeparationAtSizeSix["Sharpness for (4,1,1) and (3,3)<br/>(unnumbered example)"]
+  SharpChargeSeparationAtSizeEighty["Sharpness for the size-80 source<br/>pair (unnumbered example)"]
+  ExactArithmeticChecksThroughSizeThirtyFive["Finite exact-arithmetic<br/>verification through size 35<br/>(unnumbered reported check)"]
+  CorrectedThirdCycleClassSumNormalization["Correct third-cycle class-sum<br/>normalization (unnumbered<br/>correction)"]
+  RealBinomialTheorem["The binomial theorem in the real<br/>numbers"]
+  UnitIntervalPowerIntegral["Integral of a natural power on<br/>the unit interval"]
+  ContinuousNonnegativeZeroIntegral["A continuous nonnegative function<br/>with zero integral vanishes"]
+  FiniteRankSchurBialternant["Finite-rank Schur polynomial from<br/>bialternants"]
+  OppositeSamplesMaximizerOrdering --> VariationContraction
+  PrefixEnvelopeIdentity --> OppositeSamplesMaximizerOrdering
+  SeparatingPolynomialForHingeDifference --> MomentSeparation
+  HingeMomentIntegralIdentity --> MomentSeparation
+  RealBinomialTheorem --> MomentSeparation
+  VariationContraction --> SeparatingPolynomialForHingeDifference
+  ContinuousNonnegativeZeroIntegral --> SeparatingPolynomialForHingeDifference
+  UnitIntervalPowerIntegral --> HingeMomentIntegralIdentity
+  FiniteRankSchurBialternant --> FrobeniusSingleCycleFormula
+  FrobeniusSingleCycleFormula --> FirstDifferingChargeEqualsFirstDifferingShiftedMoment
+  MomentSeparation --> KempChargeSeparationBound
+  FirstDifferingChargeEqualsFirstDifferingShiftedMoment --> KempChargeSeparationBound
+  FirstDifferingChargeEqualsFirstDifferingShiftedMoment --> SharpChargeSeparationAtSizeSix
+  FirstDifferingChargeEqualsFirstDifferingShiftedMoment --> SharpChargeSeparationAtSizeEighty
+  MomentSeparation --> ExactArithmeticChecksThroughSizeThirtyFive
+  FrobeniusSingleCycleFormula --> CorrectedThirdCycleClassSumNormalization
+```
+
+## External proofs
+
+The proofs use [mathlib](https://github.com/leanprover-community/mathlib4); see the [full list of external proofs](EXTERNAL_PROOFS.md).
+
+## Navigation and verification
+
+- [PROJECT.md](PROJECT.md): statements, sources, translations and dependencies.
+- [EXTERNAL_PROOFS.md](EXTERNAL_PROOFS.md): external proof ledger.
+- Proofs/: Lean declarations and proofs.
+- translations/: independently reviewed types and definition values.
+- evidence/: reviews, compiler diagnostics and axiom audits.
+
+Run `lake update`, `lake exe cache get`, then `lake build`. The workflow additionally checks each declaration's axioms, permitting only propext, Classical.choice and Quot.sound.

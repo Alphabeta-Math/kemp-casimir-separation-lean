@@ -9,5 +9,19 @@
   "visibility": "private",
   "lean": "leanprover/lean4:v4.36.0-rc2",
   "mathlib": "048fffa1dbcd080d3058fab41d8c188168595c22",
-  "deferCloseout": true
+  "deferCloseout": true,
+  "itemImports": {
+    "FiniteRankSchurBialternant": [
+      "TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Bialternant"
+    ],
+    "FrobeniusSingleCycleFormula": [
+      "TauCeti.RepresentationTheory.Symmetric.FrobeniusCharacteristic",
+      "TauCeti.RepresentationTheory.Symmetric.Specht.Complex",
+      "TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Bialternant",
+      "TauCeti.Combinatorics.Young.BetaNumbers"
+    ],
+    "KempChargeSeparationBound": [
+      "TauCeti.Combinatorics.Young.BetaNumbers"
+    ]
+  }
 }

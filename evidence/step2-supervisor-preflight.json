@@ -1,0 +1,54 @@
+{
+  "native_step": 2,
+  "status": "coverage assessment and initial plan admitted by native driver; no Lean theorem proof credit yet",
+  "items": 17,
+  "main_results": 13,
+  "additional_intermediates": 4,
+  "native_driver_plan_evidence": [
+    "prerequisites-c2b78adf-0658-4c5f-b75b-ca1be944f727.json"
+  ],
+  "topological_order": [
+    "PrefixEnvelopeIdentity",
+    "OppositeSamplesMaximizerOrdering",
+    "VariationContraction",
+    "ContinuousNonnegativeZeroIntegral",
+    "SeparatingPolynomialForHingeDifference",
+    "UnitIntervalPowerIntegral",
+    "HingeMomentIntegralIdentity",
+    "RealBinomialTheorem",
+    "MomentSeparation",
+    "FiniteRankSchurBialternant",
+    "FrobeniusSingleCycleFormula",
+    "FirstDifferingChargeEqualsFirstDifferingShiftedMoment",
+    "KempChargeSeparationBound",
+    "SharpChargeSeparationAtSizeSix",
+    "SharpChargeSeparationAtSizeEighty",
+    "ExactArithmeticChecksThroughSizeThirtyFive",
+    "CorrectedThirdCycleClassSumNormalization"
+  ],
+  "supervisor_checks": [
+    "Exact article result IDs retained",
+    "No dependency cycle or unknown supplier",
+    "Four sourced intermediate results remain below the five-per-main limit",
+    "Actual Specht-character endpoint retained; Frobenius formula is an explicit unproved endpoint rather than an assumed bridge",
+    "Existing compiled external modules configured through itemImports, avoiding a global upstream Lake build",
+    "Finite historical checker report retained with explicit translation-review caution; no theorem proof is claimed to establish that a program historically ran"
+  ],
+  "configured_item_imports": {
+    "FiniteRankSchurBialternant": [
+      "TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Bialternant"
+    ],
+    "FrobeniusSingleCycleFormula": [
+      "TauCeti.RepresentationTheory.Symmetric.FrobeniusCharacteristic",
+      "TauCeti.RepresentationTheory.Symmetric.Specht.Complex",
+      "TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Bialternant",
+      "TauCeti.Combinatorics.Young.BetaNumbers"
+    ],
+    "KempChargeSeparationBound": [
+      "TauCeti.Combinatorics.Young.BetaNumbers"
+    ]
+  },
+  "step3": "authorized next",
+  "step4": "authorized after independent endpoint reviews",
+  "step5": "deferred as owner requested"
+}
