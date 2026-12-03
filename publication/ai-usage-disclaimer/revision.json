@@ -1,0 +1,43 @@
+{
+  "recorded_at_utc": "2026-12-03T12:04:58.659846+00:00",
+  "change": "Owner-requested AI usage disclaimer immediately after Abstract and tick before Lean verified.",
+  "disclaimer": "All proof ideas are generated with the assistance of Codex and GPT-6.1 Sol, using theories developed in Bimodule String Diagrams and the Generalized Mackey Decomposition.",
+  "editorial_revision_only": true,
+  "lean_sources_changed": false,
+  "tracked_lean_files": 414,
+  "tracked_lean_tree_sha256": "54cab9ff66dcdbed99d984b99b5da591622d66965d985198fc38258061dd3173",
+  "mathematical_bodies_changed": false,
+  "proof_evidence": "Existing native or standalone compile, axiom and dependency checks; no new proof checks are claimed by rebuilding PDFs.",
+  "historical_hashes": "Earlier source-freeze, English review and publication receipts identify their recorded Git snapshots.",
+  "tex_build_environment": "TeX Live 2025, user-local data packages via TEXMFHOME; SOURCE_DATE_EPOCH=1796256000.",
+  "papers": [
+    {
+      "source": "paper/kemp-casimir-separation.tex",
+      "slug": "kemp-casimir-separation",
+      "scope": "native Steps 2–4; all 17 endpoints; Step 5 remains deferred",
+      "before_commit": "c614789ed8fe179225298062cfc6fc365df911dc",
+      "before_source_sha256": "e19304a079a0f9516722b477cb8dbd4748321a92dc191760424151989d526692",
+      "before_pdf_sha256": "a202a0587c5d048dd6884b55b2e09ba23f96d7db33df6a2ee40854c3b34e362b",
+      "mathematical_body_sha256": "36f7a42c894ad8cb609bf1fc955c035c191cff33d8b178528cf74eb4e8a3445f",
+      "source_sha256": "78e1e4e679ea8fd8138c938050a91cbfc311ed9e8f78cededcce7ccbc858e980",
+      "engine": "pdflatex",
+      "pdf_sha256": "0f6338be1b53e88cc952d19b61a71d51a9ef402fc3b400d708978c197a095f17",
+      "pdf_bytes": 235962,
+      "build_command": [
+        "pdflatex",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "kemp-casimir-separation.tex"
+      ],
+      "passes": 3,
+      "build_warnings": [
+        "Underfull \\hbox (badness 3579) in paragraph at lines 342--345"
+      ],
+      "pages": 6,
+      "pdf_text_disclaimer_verified": true,
+      "pdf_tick_verified": true,
+      "build_log": "publication/ai-usage-disclaimer/kemp-casimir-separation-build.log.gz",
+      "build_log_sha256": "9644573f2f5bfa5500b267f5577e4af5b263ea767b068de95e5f8f3f68f07220"
+    }
+  ]
+}
