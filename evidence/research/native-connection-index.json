@@ -1,0 +1,71 @@
+{
+  "status": "Queued for native Step4 intake; no proof credit before native compilation, allowed-axiom audit and continuing coordinator verification",
+  "connections": [
+    {
+      "id": "PrefixEnvelopeIdentity",
+      "queued_request_sha256": "129c96fbf994535777180c09e50e0b5561cbf5a21e65a4fbe7d28e63c91b4707",
+      "native_proof_credit": false,
+      "reason": "Exact two-list endpoint follows from the checked general one-list prefix-envelope proof in support. The proof uses lower-set initial-segment classification on Fin d, the cardinality of every prefix including j=d, finite-sum monotonicity, and a witness cut at the positive entries. All d=0, ties, and weak decrease cases are retained. Proof source and checks are in evidence/research/CheckedPrefixEnvelope.lean and CheckedPrefixConnection.lean. Native compilation, axiom audit, and continuing-coordinator verification are still required."
+    },
+    {
+      "id": "UnitIntervalPowerIntegral",
+      "queued_request_sha256": "3d7a633eea93d121c03fa4dcd501b1bf2682c493058be561253b618423548723",
+      "native_proof_credit": false,
+      "reason": "Exact reviewed endpoint follows from continuous natural powers being integrable on compact intervals and installed Mathlib integral_pow, specialized to zero and one. The support check does not assign native proof credit."
+    },
+    {
+      "id": "ContinuousNonnegativeZeroIntegral",
+      "queued_request_sha256": "4cd39dc00a79d79a6e46847e4422632d25e3d0df4c98c3ef163bc8ec28b1f1f0",
+      "native_proof_credit": false,
+      "reason": "Reuses the already checked proof supplied in native translator evidence/agent-work/translator-1976a4d9-13ab-48c3-94d8-e2a93a12bfe5/CheckTranslation.lean, by contrapositive of installed intervalIntegral.integral_pos. Both independent native endpoint reviews accepted this exact type. Native compiler and coordinator still control proof credit."
+    },
+    {
+      "id": "HingeMomentIntegralIdentity",
+      "queued_request_sha256": "73df2db8d52fffebcbb28c6fdc08ab86f31bef3e21aaf5a3772f136a7ab79f84",
+      "native_proof_credit": false,
+      "reason": "Exact scalar and finite-sum article endpoint. Implements the English split-at-x polynomial integral and finite-sum linearity using the pinned Mathlib integral_pow and integral_finsetSum; compiled helpers are local proof code, not assumed moment-separation results. Both native statement reviews must accept the type before intake."
+    },
+    {
+      "id": "KempChargeSeparationBound",
+      "queued_request_sha256": "7ba35fe17d09161a0a2dcf9d4571471a819b16e6f86c2cb9f37194fe59868d5e",
+      "native_proof_credit": false,
+      "reason": "Exact complete final endpoint including actual Specht traces, the first separating index, k_deg bound, and every admitted finite-N cutoff. Follows English Theorem4 via shifted Young rows, endpoint-zero prefix variation bound, least differing moment and the planned actual-character supplier. Root connection check is conditional on the two exact reviewed supplier statements and does not establish the character bridge. Native proof credit requires their real compiled proofs and coordinator link audit."
+    },
+    {
+      "id": "RealBinomialTheorem",
+      "queued_request_sha256": "8cd692cba523cea35c607d83de33ba546f975a878989a4f3ace26285cb8b7f16",
+      "native_proof_credit": false,
+      "reason": "Exact specialization of planned MathlibBinomialExpansion / add_pow at mathlib048fffa1dbcd080d3058fab41d8c188168595c22, reordering the three commutative factors. Source type already accepted by both native endpoint reviewers. Root checks remain separate from native registration."
+    },
+    {
+      "id": "FiniteRankSchurBialternant",
+      "queued_request_sha256": "968f02e194b48cedf45bb0d8efa0bdb2799ba6781515395588084e4c5b1aee15",
+      "native_proof_credit": false,
+      "reason": "Both native reviewers accepted the exact dependent-pair definition whose complete value was already checked in evidence/agent-work/translator-ec353edc-7381-4973-abdc-278a76434cda/Check.lean. The body constructs the real TauCeti diagramSchurPoly and proves its bialternant, vanishing and rank-zero properties from compiled TauCeti b2350004c40546f72a9ed4f47921b94b9517174e. No support or deferred proof obligation is assumed. Native compiler and axiom audit must register the exact definition."
+    },
+    {
+      "id": "OppositeSamplesMaximizerOrdering",
+      "queued_request_sha256": "ca49ff1b6de4fe448505a9b1ba3ec4406887cef8302e893e18c286f731683258",
+      "native_proof_credit": false,
+      "reason": "Exact two-orientation source endpoint, using the reviewed prefix-envelope theorem and elementary real inequalities. Root standalone check includes the same checked prefix supplier; native intake must import its independently compiled version before credit."
+    },
+    {
+      "id": "MomentSeparation",
+      "queued_request_sha256": "d93bef2fd87168a72691becfc6811ec0e5d8d007ce8d18eae364045fd79cedf1",
+      "native_proof_credit": false,
+      "reason": "Follows English Theorem2: common translation via the reviewed binomial theorem, preserved prefix variations, separating polynomial from the exact planned native supplier, then vanishing hinge moments and polynomial integration. Root standalone check is explicitly conditional on the three exact reviewed supplier statements; it gives no unconditional theorem credit. Native intake may credit the endpoint only after all real supplier proofs compile and the continuing coordinator verifies their links."
+    },
+    {
+      "id": "VariationContraction",
+      "queued_request_sha256": "df7bd009be5c2d9681d929f1d7b91b1b38ab3d14638d943094991ece63c94e4d",
+      "native_proof_credit": false,
+      "reason": "Exact article Proposition1 endpoint for every increasing finite sample list. Follows the English maximizing-prefix argument, then constructs an alternating nonzero sample sublist and an increasing sublist of prefix indices. Local combinatorial lemmas prove zero removal, reversal and sublist monotonicity from Mathlib List.signVariations; no assumed variation-contraction theorem. Native supplier compilation and coordinator audit remain required."
+    }
+  ],
+  "support_receipts": "evidence/research/checked-support-receipts.json",
+  "additional_checked_support": [
+    "CheckedHingeRecovery.lean",
+    "CheckedMomentAlgebra.lean",
+    "CheckedPartitionReduction.lean"
+  ]
+}

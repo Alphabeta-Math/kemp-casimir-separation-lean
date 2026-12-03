@@ -1,0 +1,12 @@
+evidence/research/CheckedMomentAlgebra.lean:21:49: error: Application type mismatch: The argument
+  hr
+has type
+  r ∈ Finset.univ
+but is expected to have type
+  ?m.132 ∈ Finset.range ?m.131
+in the application
+  Finset.mem_range.mp hr
+evidence/research/CheckedMomentAlgebra.lean:22:11: error: `simp` made no progress
+'KempMoment.power_sums_translate' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'KempMoment.prefix_variations_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempMoment.integral_eval_mul_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

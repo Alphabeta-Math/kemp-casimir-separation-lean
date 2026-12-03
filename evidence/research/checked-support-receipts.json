@@ -197,6 +197,92 @@
         "Quot.sound"
       ],
       "native_workflow_proof_credit": false
+    },
+    {
+      "claim": "Sorted real lists are determined by their hinge envelopes; distinctness gives nonzero hinge difference",
+      "source": "evidence/research/CheckedHingeRecovery.lean",
+      "source_sha256": "78dd0cff4e461ae7442b31ee895c12804405d374fa7e24188802145757de6a3a",
+      "log": "evidence/research/CheckedHingeRecovery.log",
+      "log_sha256": "fde8aaf3b530477d8b1664129e80eba6827991ac4b0c9df0e150998a38299e0b",
+      "command": "lake env lean -j1 evidence/research/CheckedHingeRecovery.lean",
+      "exit_code": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "native_workflow_proof_credit": false
+    },
+    {
+      "claim": "Common-translation power sums and prefix variations; polynomial moment integral vanishing",
+      "source": "evidence/research/CheckedMomentAlgebra.lean",
+      "source_sha256": "12d225edbebbd1e4d8c9106ce33c4ca3a08e933a11c35e6a3d025d7e9f1419bc",
+      "log": "evidence/research/CheckedMomentAlgebra.log",
+      "log_sha256": "221333859dc9ebbe66bfefea9368d530d4678db5e4a09cbb5e028e21b5be02c9",
+      "command": "lake env lean -j1 evidence/research/CheckedMomentAlgebra.lean",
+      "exit_code": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "native_workflow_proof_credit": false
+    },
+    {
+      "claim": "Shifted Young-row antitonicity, injectivity, sums, prefix endpoint variation bound and row-count bound",
+      "source": "evidence/research/CheckedPartitionReduction.lean",
+      "source_sha256": "da04b3120574fbeb5b3b851531e4c07595968d9c7cebec2806e642225377e357",
+      "log": "evidence/research/CheckedPartitionReduction.log",
+      "log_sha256": "9145c233df597ed6b760ee1b11909671f1114ebd5c3ec6adcf5cf1ef1a1050a2",
+      "command": "lake env lean -j1 evidence/research/CheckedPartitionReduction.lean",
+      "exit_code": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "native_workflow_proof_credit": false
+    },
+    {
+      "claim": "MomentSeparation connection conditional on exact reviewed native suppliers",
+      "source": "evidence/research/CheckedMomentConnection.lean",
+      "source_sha256": "246c6d0d4e0cbb732b966c6d91353f287f3cdb0ae397d0087ff6e8c776b054c8",
+      "log": "evidence/research/CheckedMomentConnection.log",
+      "log_sha256": "15893656fbda1a0bccc5b2efc63abd4239d8fff3d8a33ab830438f032404b407",
+      "command": "lake env lean -j1 evidence/research/CheckedMomentConnection.lean",
+      "exit_code": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "native_workflow_proof_credit": false,
+      "logical_scope": "Conditional connection only; not an unconditional proof of the article endpoint",
+      "supplier_obligations": [
+        "RealBinomialTheorem",
+        "HingeMomentIntegralIdentity",
+        "SeparatingPolynomialForHingeDifference"
+      ]
+    },
+    {
+      "claim": "Complete KempChargeSeparationBound connection conditional on exact reviewed native suppliers",
+      "source": "evidence/research/CheckedKempConnection.lean",
+      "source_sha256": "4d85b6b51115dd5610d4847a35657300a6e71ff6860f93bcb24bf783803486e9",
+      "log": "evidence/research/CheckedKempConnection.log",
+      "log_sha256": "f8e2338906fae1030019482d602428afe806dbe21844b437c5c1b24a5b1f35a6",
+      "command": "lake env lean -j1 evidence/research/CheckedKempConnection.lean",
+      "exit_code": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "native_workflow_proof_credit": false,
+      "logical_scope": "Conditional connection only; not an unconditional proof of the article endpoint",
+      "supplier_obligations": [
+        "MomentSeparation",
+        "FirstDifferingChargeEqualsFirstDifferingShiftedMoment"
+      ]
     }
   ]
 }

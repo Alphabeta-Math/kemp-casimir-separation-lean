@@ -304,8 +304,30 @@ No Alphabeta Math source recorded.
 
 ### Lean statement
 
+Translation source: article. Article endpoint MomentSeparation: Cumulative-row sign changes separate half-BPS charge data (3 December 2026), section 3, Theorem 2, printed/PDF p. 2, label thm:moments, with section 1 conventions on p. 1. Source: https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/raw/main/paper/kemp-casimir-separation.pdf#page=2. Read the complete local six-page PDF and TeX, the complete local paper/source-status-and-corrections.txt corresponding to input.defectReport, and the relevant independent proof-geometry, final-English-audit, bounded-testing and checked-support reports in evidence/research/. The local PDF and TeX hashes match the final English source freeze. The defect report identifies no statement defect affecting this exact theorem. Its corrections to Kemp's low-degree character expansion, cycle-index terminology, and slide transcription concern other endpoints. The final English audit accepts Theorem 2 including weak decrease and repeated entries. No missing correction was identified. Local selected sources were accessible; the live GitHub URLs were not independently retrieved. The article remains authoritative; no portal substitution is used. No material owner clarification or amendment in input.request changes this real-list endpoint. The owner convention concerning actual cycle-class charges applies to the final character endpoint, not an additional hypothesis or conclusion here.
+
+Fin d represents the d ordered real entries, with Lean index i corresponding to source entry i+1. Antitone a and Antitone b preserve weak decrease, including ties. Function inequality preserves distinctness, and the equality of the two full finite sums preserves equal total sum. The filtered sums define exactly the first j entries for every j=0,...,d; List.ofFn enumerates all these prefix differences in order, including both endpoints. Mathlib List.signVariations maps to signs, deletes zeros, compresses consecutive equal signs, and subtracts one using natural truncated subtraction. It therefore implements exactly the article's sign-change convention, including zero for empty and all-zero lists. P is the article's power sum with natural exponents, so its zeroth moment is d. The existential natural m with 2<=m is equivalent to the article's integer m with 2<=m, since every such integer is a natural number and powers here are nonnegative integer powers. The conclusion retains both inclusive bounds and inequality of the two degree-m power sums. Arbitrary real entries, negative entries, ties and all finite dimensions are retained; no nonnegativity, strict decrease, extra dimension bound, translation assumption or moment-agreement hypothesis is added. No individual proof steps are translated.
+
+The exact proposition elaborated successfully under the internal declaration name MomentSeparation in Check.lean (exit 0, Check.log), importing specific existing compiled Mathlib modules through the required shared compilation slot, with the 180-second compiler timeout starting after slot acquisition. No compiled project prerequisite module was available; no upstream library was rebuilt and no prerequisites were added. The diagnostic definition only checks the proposition's elaboration and supplies no proof of the theorem. [Defect report](https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/blob/main/paper/source-status-and-corrections.txt).
+
 ```lean
--- pending
+theorem MomentSeparation : ∀ (d : Nat) (a b : Fin d → Real),
+  Antitone a → Antitone b → a ≠ b →
+  Finset.sum (Finset.univ : Finset (Fin d)) a =
+    Finset.sum (Finset.univ : Finset (Fin d)) b →
+  let A : Fin (d + 1) → Real := fun j =>
+    Finset.sum
+      (Finset.filter (fun i : Fin d => Fin.val i < Fin.val j)
+        (Finset.univ : Finset (Fin d))) a
+  let B : Fin (d + 1) → Real := fun j =>
+    Finset.sum
+      (Finset.filter (fun i : Fin d => Fin.val i < Fin.val j)
+        (Finset.univ : Finset (Fin d))) b
+  let P : (Fin d → Real) → Nat → Real := fun v m =>
+    Finset.sum (Finset.univ : Finset (Fin d)) (fun i : Fin d => v i ^ m)
+  let s : Nat :=
+    List.signVariations (List.ofFn (fun j : Fin (d + 1) => A j - B j))
+  ∃ m : Nat, 2 ≤ m ∧ m ≤ s + 2 ∧ P a m ≠ P b m
 ```
 
 Immediate internal dependencies: VariationContraction, PrefixEnvelopeIdentity, SeparatingPolynomialForHingeDifference, HingeMomentIntegralIdentity, RealBinomialTheorem.
@@ -314,7 +336,7 @@ Existing repository dependencies: none.
 
 Immediate external dependencies: none declared (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
-Files: [proof](Proofs/MomentSeparation.lean), [compilation evidence](evidence/MomentSeparation-compile.json).
+Files: [reviewed translation](translations/MomentSeparation.json), [proof](Proofs/MomentSeparation.lean), [compilation evidence](evidence/MomentSeparation-compile.json).
 
 ## SeparatingPolynomialForHingeDifference: A separating polynomial, including zero plateaus (unnumbered result)
 
@@ -744,8 +766,42 @@ No Alphabeta Math source recorded.
 
 ### Lean statement
 
+Translation source: article. Article endpoint: Cumulative-row sign changes separate half-BPS charge data (3 December 2026), section 4, Proposition 3, printed/PDF p. 3, source label prop:bridge, with the moment conventions in section 1 and the actual class-sum/Specht conventions immediately preceding the proposition. Source: https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/raw/main/paper/kemp-casimir-separation.pdf#page=3. Read the complete local TeX and all six PDF pages, the complete local paper/source-status-and-corrections.txt corresponding to input.defectReport, and the relevant character-bridge, final-English-audit and alternant-route research reports. The defect report identifies no statement defect in this exact proposition. Kemp's erroneous illustrative (5.23), the cycle-index terminology ambiguity and the slide transcription typo do not change Proposition 3. The explanatory class-size wording correction recorded in the final English audit is already present in the local TeX and PDF; it changes no proposition statement. No missing correction was identified. The local sources were accessible; the live GitHub URLs and external original papers were not independently retrieved in this translation pass. The article remains authoritative; there is no portal substitution. No material owner amendment or request ID applies to this endpoint. The owner's input.request explicitly requires actual cycle-sum eigenvalues and forbids assuming the character-moment bridge; the translation obeys those conventions without attributing a defect to the article.
+
+Nat.Partition n retains the two partitions of the same n. The two colLen bounds say precisely that their rows fit into the common padded length d, without requiring d to be minimal. YoungDiagram.rowLen supplies zero-padded rows. Fin d index i represents article index i+1. Subtraction takes place in Real, preserving negative shifted rows. P is the finite real power sum for every natural degree, including P_0=d; quantification over r<m includes degree zero and degree one. Natural m and k represent every integer index in the stated nonnegative ranges. All hypotheses 2<=m<=n, equality of every lower moment, and inequality of the m-th moment are retained. No separate distinctness, first-moment, or ordering hypothesis is added.
+
+For each partition nu, S is the actual complex Specht representation TauCeti.spechtModuleℂ nu. Mathlib's cycleType omits fixed points, so cycleType sigma={k}, in the asserted range 2<=k<=n, means one k-cycle and n-k fixed points. The filter includes each such permutation exactly once. T is the action of its class sum, using FDRep.ρ, and t is its trace divided by the complex dimension, exactly the article normalization. It is not an unconstrained charge parameter or the character of a single representative. The universal conclusion retains all 2<=k<m; m<=n makes these available cycle indices. The m-th difference is the real moment difference divided by m, embedded by Complex.ofReal into the field of the Specht trace. This scalar embedding preserves the article real-moment conventions. Equality to that quotient together with a nonzero charge difference expresses the full displayed equality-and-nonvanishing chain. No Laurent-series proof steps, F-ratio calculation, or bridge assumption are translated.
+
+The exact type elaborated successfully under the internal ID FirstDifferingChargeEqualsFirstDifferingShiftedMoment in Check.lean through the required shared compilation-slot command, with a 180-second compiler timeout beginning after slot acquisition; Check.log records exit-success output. The check used specific compiled Specht.Complex, BetaNumbers and Mathlib permutation-cycle modules from the existing Lake environment. No compiled project prerequisite directory was available, and no upstream build was run. This was only a proposition-definition/elaboration check, not a proof of the theorem. No prerequisite IDs or proof-plan items were added. [Defect report](https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/blob/main/paper/source-status-and-corrections.txt).
+
 ```lean
--- pending
+theorem FirstDifferingChargeEqualsFirstDifferingShiftedMoment : ∀ (n : Nat) (lam mu : Nat.Partition n) (d : Nat),
+  YoungDiagram.colLen (YoungDiagram.ofPartition lam) 0 ≤ d →
+  YoungDiagram.colLen (YoungDiagram.ofPartition mu) 0 ≤ d →
+  let a : Fin d → Real := fun i =>
+    (YoungDiagram.rowLen (YoungDiagram.ofPartition lam) (Fin.val i) : Real) -
+      ((Fin.val i + 1 : Nat) : Real)
+  let b : Fin d → Real := fun i =>
+    (YoungDiagram.rowLen (YoungDiagram.ofPartition mu) (Fin.val i) : Real) -
+      ((Fin.val i + 1 : Nat) : Real)
+  let P : (Fin d → Real) → Nat → Real := fun v r =>
+    Finset.sum (Finset.univ : Finset (Fin d)) (fun i => v i ^ r)
+  let t : Nat.Partition n → Nat → Complex := fun nu k =>
+    let S := TauCeti.spechtModuleℂ nu
+    let cycleClass : Finset (Equiv.Perm (Fin n)) :=
+      Finset.filter
+        (fun σ : Equiv.Perm (Fin n) =>
+          Equiv.Perm.cycleType σ = ({k} : Multiset Nat))
+        (Finset.univ : Finset (Equiv.Perm (Fin n)))
+    let T : Module.End Complex S :=
+      Finset.sum cycleClass (fun σ => FDRep.ρ S σ)
+    LinearMap.trace Complex S T / (Module.finrank Complex S : Complex)
+  ∀ (m : Nat), 2 ≤ m → m ≤ n →
+    (∀ (r : Nat), r < m → P a r = P b r) →
+    P a m ≠ P b m →
+    (∀ (k : Nat), 2 ≤ k → k < m → t lam k = t mu k) ∧
+    t lam m - t mu m = Complex.ofReal ((P a m - P b m) / (m : Real)) ∧
+    t lam m - t mu m ≠ (0 : Complex)
 ```
 
 Immediate internal dependencies: FrobeniusSingleCycleFormula.
@@ -754,7 +810,7 @@ Existing repository dependencies: none.
 
 Immediate external dependencies: MathlibBinomialExpansion (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
-Files: [proof](Proofs/FirstDifferingChargeEqualsFirstDifferingShiftedMoment.lean), [compilation evidence](evidence/FirstDifferingChargeEqualsFirstDifferingShiftedMoment-compile.json).
+Files: [reviewed translation](translations/FirstDifferingChargeEqualsFirstDifferingShiftedMoment.json), [proof](Proofs/FirstDifferingChargeEqualsFirstDifferingShiftedMoment.lean), [compilation evidence](evidence/FirstDifferingChargeEqualsFirstDifferingShiftedMoment-compile.json).
 
 ## KempChargeSeparationBound: Theorem 4 (Kemp's charge-separation bound)
 
@@ -827,8 +883,47 @@ No Alphabeta Math source recorded.
 
 ### Lean statement
 
+Translation source: article. Article endpoint KempChargeSeparationBound: Cumulative-row sign changes separate half-BPS charge data (3 December 2026), section 5, Theorem 4, printed/PDF p. 4, label thm:kemp, including its k_deg consequence, finite-N assertion, and the largest measured cycle-index convention immediately following its proof. Source: https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/raw/main/paper/kemp-casimir-separation.pdf#page=4. The charge definitions are in section 4, p. 3, and sign-change conventions in section 1, p. 1.
+
+Read the complete local TeX and directly extracted all six local PDF pages; their SHA256 hashes match evidence/research/english-source-freeze.json. Checked the complete local paper/source-status-and-corrections.txt corresponding to input.defectReport, and the relevant final-English-audit, character-bridge, proof-geometry, alternant-route and bounded-testing reports. No statement defect is reported for this exact theorem. The correction to Kemp (5.23), original count/index terminology ambiguity, and slide transcription typo do not replace Theorem 4. The final English audit accepts its complete statement; its explanatory class-size wording correction is already incorporated in the frozen local PDF and TeX. No missing correction was identified. Local selected sources were accessible; live GitHub URLs and the external original papers were not independently retrieved in this pass. The article remains authoritative, with no portal substitution. The owner's input.request requires actual cycle-sum eigenvalues and a complete final endpoint, and forbids assuming the character-moment bridge; these conventions agree with the article. No owner amendment or request ID changing the mathematical statement is supplied.
+
+Nat.Partition n gives two partitions of the same n, and lam ≠ mu retains distinctness without imposing n>0 or any extra hypothesis. rows nu is the first-column length, exactly the number of nonzero rows. d is precisely the maximum of the two lengths. YoungDiagram.rowLen supplies zero padding. A Fin d index i corresponds to source row i+1. Both row lengths are cast to Real before subtraction, so negative differences are retained. The filtered finite sum is exactly the first j row differences. List.ofFn enumerates every j=0,...,d in order, including both zero endpoints. List.signVariations omits zeros and counts adjacent changes of sign, with zero for an empty or all-zero list.
+
+For nu, S is the actual complex Specht representation TauCeti.spechtModuleℂ nu. Mathlib's permutation cycleType omits fixed points, so cycleType sigma = {k} for 2<=k<=n selects exactly one k-cycle and n-k fixed points. The finite filter includes each permutation once. Summing FDRep.ρ gives the action of the actual class sum T_k; its LinearMap.trace divided by the complex dimension is precisely the article charge t_k. There is no unconstrained charge parameter, assumed bridge, or representative-character normalization.
+
+The local proposition bound names the conjunction of the two conclusions, not an additional hypothesis. Its first conjunct retains 2<=k<=s+2, k<=n and unequal charges. The second retains agreement for every cycle index 2 through k_deg, inequality at the next index, and k_deg<=s+1. The domain conditions 1<=k_deg and k_deg+1<=n express that this next charge is among the article's available indices 2,...,n; k_deg=1 includes an empty initial agreement range and separation at T_2. The final conjunction asserts bound unconditionally and, explicitly, for every natural finite N whenever both row counts are at most N. The latter repeats both conclusions, with no extra n<N assumption. All local lets only abbreviate statement data or conclusions; no individual proof steps, moment endpoint, or proof hypotheses are translated.
+
+The exact type elaborated under the internal declaration name KempChargeSeparationBound in Check.lean (exit 0; Check.log), using the existing compiled Specht.Complex, BetaNumbers and specific Mathlib cycle, list and sign-variation modules. The required shared compilation-slot command used a 180-second compiler timeout after slot acquisition. No project prerequisite build directory was available, and no upstream build or new prerequisite was introduced. The diagnostic definition checks only proposition elaboration and is not a theorem proof. [Defect report](https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/blob/main/paper/source-status-and-corrections.txt).
+
 ```lean
--- pending
+theorem KempChargeSeparationBound : ∀ (n : Nat) (lam mu : Nat.Partition n), lam ≠ mu →
+  let rows : Nat.Partition n → Nat := fun nu =>
+    YoungDiagram.colLen (YoungDiagram.ofPartition nu) 0
+  let d : Nat := Max.max (rows lam) (rows mu)
+  let s : Nat := List.signVariations
+    (List.ofFn (fun j : Fin (d + 1) =>
+      Finset.sum
+        (Finset.filter (fun i : Fin d => Fin.val i < Fin.val j)
+          (Finset.univ : Finset (Fin d)))
+        (fun i : Fin d =>
+          (YoungDiagram.rowLen (YoungDiagram.ofPartition lam) (Fin.val i) : Real) -
+          (YoungDiagram.rowLen (YoungDiagram.ofPartition mu) (Fin.val i) : Real))))
+  let t : Nat.Partition n → Nat → Complex := fun nu k =>
+    let S := TauCeti.spechtModuleℂ nu
+    let cycleClass : Finset (Equiv.Perm (Fin n)) :=
+      Finset.filter
+        (fun σ : Equiv.Perm (Fin n) =>
+          Equiv.Perm.cycleType σ = ({k} : Multiset Nat))
+        (Finset.univ : Finset (Equiv.Perm (Fin n)))
+    let T : Module.End Complex S :=
+      Finset.sum cycleClass (fun σ => FDRep.ρ S σ)
+    LinearMap.trace Complex S T / (Module.finrank Complex S : Complex)
+  let bound : Prop :=
+    (∃ k : Nat, 2 ≤ k ∧ k ≤ s + 2 ∧ k ≤ n ∧ t lam k ≠ t mu k) ∧
+    (∀ k_deg : Nat, 1 ≤ k_deg → k_deg + 1 ≤ n →
+      (∀ k : Nat, 2 ≤ k → k ≤ k_deg → t lam k = t mu k) →
+      t lam (k_deg + 1) ≠ t mu (k_deg + 1) → k_deg ≤ s + 1)
+  bound ∧ (∀ N : Nat, rows lam ≤ N → rows mu ≤ N → bound)
 ```
 
 Immediate internal dependencies: MomentSeparation, FirstDifferingChargeEqualsFirstDifferingShiftedMoment.
@@ -837,7 +932,7 @@ Existing repository dependencies: none.
 
 Immediate external dependencies: TauCetiBetaStrictAnti, TauCetiBetaSum, TauCetiBetaRecovery (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
-Files: [proof](Proofs/KempChargeSeparationBound.lean), [compilation evidence](evidence/KempChargeSeparationBound-compile.json).
+Files: [reviewed translation](translations/KempChargeSeparationBound.json), [proof](Proofs/KempChargeSeparationBound.lean), [compilation evidence](evidence/KempChargeSeparationBound-compile.json).
 
 ## SharpChargeSeparationAtSizeSix: Sharpness for (4,1,1) and (3,3) (unnumbered example)
 
@@ -898,8 +993,50 @@ No Alphabeta Math source recorded.
 
 ### Lean statement
 
+Translation source: article. Article endpoint SharpChargeSeparationAtSizeSix: Cumulative-row sign changes separate half-BPS charge data (3 December 2026), section 6, first unnumbered example, printed/PDF p. 4, with section 1 moment/sign-change conventions and section 4 actual Specht class-sum conventions. Source URL: https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/raw/main/paper/kemp-casimir-separation.pdf#page=4. Read the complete local six-page PDF and TeX, the complete local paper/source-status-and-corrections.txt corresponding to input.defectReport, and the independent final-English-audit, character-bridge, proof-geometry, alternant-route and bounded-testing reports in evidence/research/. The defect report identifies no statement defect in this exact result. Its correction to Kemp (5.23) concerns an older illustrative formula; it does not replace the present example or its correctly normalized eigenvalues. The final English audit and bounded-testing report independently confirm this example's stated values. No missing correction was identified. Local sources were accessible; live GitHub URLs and the external original papers were not independently retrieved in this translation pass. The article remains authoritative; no portal substitution applies. No material owner amendment or request ID applies to this endpoint. input.request requires actual class-sum eigenvalues, consistently with the article; that convention is retained without inventing an article defect.
+
+The two local Nat.Partition 6 values are constructed from exactly the multisets {4,1,1} and {3,3}, retaining multiplicities. Nat.Partition.ofSums only removes zero parts; neither input contains zero. Eq.refl 6 supplies the definitional sum certificate and is not a new mathematical assumption. YoungDiagram.ofPartition orders the rows in decreasing order, and rowLen provides zero padding, so the common length is 3 and mu's third row is zero. Fin 3 index i represents article index i+1. The shifted rows subtract i+1 in Real, preserving negative values. P is the actual finite shifted power sum, including the degree-zero convention. D enumerates all row-prefix differences j=0,1,2,3 in order. List.tail removes just the empty prefix to express the article's displayed (1,-1,0), whereas s uses the entire list including that initial zero. List.signVariations ignores zeros and counts adjacent changes of nonzero sign, exactly as stipulated. Filtered finite prefix sums remain symbolic.
+
+For each partition nu, S is the actual complex Specht representation TauCeti.spechtModuleℂ nu. In the asserted cycle range, Mathlib cycleType omits fixed points, so cycleType sigma={k} on Fin 6 specifies precisely one k-cycle and 6-k fixed points. The finite filter includes each such permutation once. T is its class-sum action using FDRep.ρ, and t is its complex trace divided by the complex dimension. There is no unconstrained charge parameter, assumed character-moment bridge, or replacement by a single-permutation character. The conclusion retains the prefix values, s=1, degree-two moment equality, degree-three difference 36, actual eigenvalues 4 and -8, equality for every available lower charge index 2<=k<3, inequality at index 3, and attainment s+2=3. These last lower-index equalities and the inequality express precisely that T3 is the first separating charge. No individual proof steps or additional endpoint are translated.
+
+The exact type elaborated successfully as the proposition-valued diagnostic declaration SharpChargeSeparationAtSizeSix in /home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/agent-work/translator-cbbfc5dd-7abf-46eb-825b-0336af6e2441/Check.lean, using the existing compiled TauCeti.RepresentationTheory.Symmetric.Specht.Complex, Mathlib.Combinatorics.Enumerative.Partition.YoungDiagram, Mathlib.GroupTheory.Perm.Cycle.Type and Mathlib.Data.List.SignVariations modules. Check.log records SharpChargeSeparationAtSizeSix : Prop and compiler exit 0. The check used the required shared compilation-slot wrapper, with the 180-second timeout placed after slot acquisition. No upstream rebuild was performed. No compiled project prerequisite directory was available; none was needed for statement elaboration. This is an elaboration check only, not a theorem proof or an assertion that the charge bridge has been proved. No prerequisites or new proof-plan IDs were added. [Defect report](https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/blob/main/paper/source-status-and-corrections.txt).
+
 ```lean
--- pending
+theorem SharpChargeSeparationAtSizeSix : let lam : Nat.Partition 6 :=
+  Nat.Partition.ofSums 6 ({4, 1, 1} : Multiset Nat) (Eq.refl 6)
+let mu : Nat.Partition 6 :=
+  Nat.Partition.ofSums 6 ({3, 3} : Multiset Nat) (Eq.refl 6)
+let row : Nat.Partition 6 → Fin 3 → Real := fun nu i =>
+  (YoungDiagram.rowLen (YoungDiagram.ofPartition nu) (Fin.val i) : Real)
+let a : Fin 3 → Real := fun i => row lam i - ((Fin.val i + 1 : Nat) : Real)
+let b : Fin 3 → Real := fun i => row mu i - ((Fin.val i + 1 : Nat) : Real)
+let P : (Fin 3 → Real) → Nat → Real := fun v r =>
+  Finset.sum (Finset.univ : Finset (Fin 3)) (fun i => v i ^ r)
+let D : List Real := List.ofFn (fun j : Fin 4 =>
+  Finset.sum
+    (Finset.filter (fun i : Fin 3 => Fin.val i < Fin.val j)
+      (Finset.univ : Finset (Fin 3)))
+    (fun i => row lam i - row mu i))
+let s : Nat := List.signVariations D
+let t : Nat.Partition 6 → Nat → Complex := fun nu k =>
+  let S := TauCeti.spechtModuleℂ nu
+  let cycleClass : Finset (Equiv.Perm (Fin 6)) :=
+    Finset.filter
+      (fun σ : Equiv.Perm (Fin 6) =>
+        Equiv.Perm.cycleType σ = ({k} : Multiset Nat))
+      (Finset.univ : Finset (Equiv.Perm (Fin 6)))
+  let T : Module.End Complex S :=
+    Finset.sum cycleClass (fun σ => FDRep.ρ S σ)
+  LinearMap.trace Complex S T / (Module.finrank Complex S : Complex)
+List.tail D = ([1, -1, 0] : List Real) ∧
+s = 1 ∧
+P a 2 = P b 2 ∧
+P a 3 - P b 3 = (36 : Real) ∧
+(∀ k : Nat, 2 ≤ k → k < 3 → t lam k = t mu k) ∧
+t lam 3 = (4 : Complex) ∧
+t mu 3 = (-8 : Complex) ∧
+t lam 3 ≠ t mu 3 ∧
+s + 2 = 3
 ```
 
 Immediate internal dependencies: FrobeniusSingleCycleFormula, FirstDifferingChargeEqualsFirstDifferingShiftedMoment.
@@ -908,7 +1045,7 @@ Existing repository dependencies: none.
 
 Immediate external dependencies: none declared (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
-Files: [proof](Proofs/SharpChargeSeparationAtSizeSix.lean), [compilation evidence](evidence/SharpChargeSeparationAtSizeSix-compile.json).
+Files: [reviewed translation](translations/SharpChargeSeparationAtSizeSix.json), [proof](Proofs/SharpChargeSeparationAtSizeSix.lean), [compilation evidence](evidence/SharpChargeSeparationAtSizeSix-compile.json).
 
 ## SharpChargeSeparationAtSizeEighty: Sharpness for the size-80 source pair (unnumbered example)
 
@@ -1011,8 +1148,40 @@ No Alphabeta Math source recorded.
 
 ### Lean statement
 
+Translation source: article. Article endpoint ExactArithmeticChecksThroughSizeThirtyFive: Cumulative-row sign changes separate half-BPS charge data (3 December 2026), section 6, reproducible-testing paragraph, printed/PDF p. 5; https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/raw/main/paper/kemp-casimir-separation.pdf#page=5. The mathematical predicate being checked is specified in the accompanying evidence/research/counterexample-testing/REPORT.md, sections Formulation and conventions and Reproducible results, and implemented in test_conjecture.py. Read the complete local TeX and directly extracted all six local PDF pages, the complete paper/source-status-and-corrections.txt corresponding to input.defectReport, the final English audit, the testing report and its three programs, and the relevant retained JSON results. The PDF SHA256 is a202a0587c5d048dd6884b55b2e09ba23f96d7db33df6a2ee40854c3b34e362b, matching the English source freeze. The defect report identifies no statement defect in this exact finite-testing endpoint. Its low-degree character correction, cycle-index terminology clarification and slide transcription correction concern other statements. No missing correction was identified. Local sources were accessible. Live GitHub URLs and external original papers were not independently retrieved in this translation pass; no claim of live source verification is made. The article remains authoritative, with no portal substitution or owner amendment.
+
+The type translates the numerical coverage and bounded mathematical conclusion of the reported partition check. The first conjunct counts unordered distinct pairs exactly once: a set of p partitions has Nat.choose p 2 such pairs, summed over sizes 2 through 35 inclusive. Sizes zero and one have no distinct partition pairs, so this is also all pairs through size 35. The second conjunct asserts the moment-separation predicate for every such pair, including all second-moment collisions. Universal quantification over lam and mu considers both orders, which is equivalent to checking unordered pairs because the predicate is symmetric. It adds neither a collision hypothesis nor a restriction to sampled partitions. The source report records 340799198 pairs separated in degree two and 1168484 individually checked collision pairs; these sum to the retained 341967682 total. The split and the testing algorithm are verification procedures, not additional hypotheses or translated proof steps.
+
+Nat.Partition n supplies the two partitions of the same size. YoungDiagram.ofPartition sorts their parts into the canonical decreasing rows, and rowLen supplies zero padding. d is the maximum of their numbers of rows, given by colLen at column zero. Fin d index i represents source index i+1. Both row lengths and indices are cast to Int before subtraction, retaining negative shifted rows exactly. The filtered sums enumerate all prefix differences j=0,...,d, including the initial and final zero. The common index shifts cancel in a i-b i, so D is precisely the cumulative unshifted row difference. List.signVariations omits zeros and counts adjacent sign changes, with zero for an empty or all-zero sequence. P is the exact integer power sum, including degree zero. Since these shifted rows are integers, integer power-sum equality and inequality are equivalent to their real counterparts under the injective integer embedding; no rounding or truncated natural subtraction is used. The natural witness m with m>=2 represents exactly the nonnegative integer degrees in the reported moment bound. Both inclusive bounds 2<=m<=s+2 are retained. The finite size restriction is explicit and is not generalized away using MomentSeparation.
+
+The paragraph also describes auxiliary testing provenance, rather than giving further universally quantified theorem statements: the accompanying report records 12312 selected padding/translation checks; 82441 equal-sum pairs of integer lists of lengths 2 through 7 with entries 0 through 6, allowing repetitions; 19993 seeded unequal integer-list pairs including negative entries; 2996 seeded unequal exact-rational list pairs; and 2375 small cycle eigenvalues for partitions of sizes 2 through 12 cross-checked using Frobenius and independent rim-hook enumeration, including two-row padding, together with 6188 first-distinguishing-index comparisons. These bounded program-execution claims are retained here as source provenance. They are not replaced by claims about all real or rational lists, all padding or translations, or unrestricted character formulas, and the Lean proposition does not certify execution of those Python programs. No auxiliary test corpus is assumed as a mathematical hypothesis. This endpoint is the finite partition moment check, not the general charge-separation theorem. In particular, consistent with input.request, it is not presented as a full formal proof of the physical conjecture; it introduces neither an unconstrained charge parameter nor an assumed character-moment bridge. No material owner clarification changes this selected endpoint, so no owner-amendment request ID applies.
+
+The exact type elaborated successfully under its internal declaration name ExactArithmeticChecksThroughSizeThirtyFive in Check.lean, using specific existing compiled Mathlib partition/YoungDiagram, sign-variation, binomial-coefficient and natural finite-interval modules. Check.log records success. The compiler was run through the required shared compilation slot with the 180-second timeout starting after slot acquisition. No upstream rebuild was performed, no prerequisite IDs were added, and no compiled project-prerequisite module was available. The diagnostic definition checks elaboration of the proposition only: it is not a proof, a formal verification of the Python implementation, or a rerun of the 341967682-pair search. The theorem value is therefore null. [Defect report](https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/blob/main/paper/source-status-and-corrections.txt).
+
 ```lean
--- pending
+theorem ExactArithmeticChecksThroughSizeThirtyFive : (Finset.sum (Finset.Icc (2 : Nat) 35)
+    (fun n : Nat => Nat.choose (Fintype.card (Nat.Partition n)) 2) =
+  (341967682 : Nat)) ∧
+∀ (n : Nat), 2 ≤ n → n ≤ 35 →
+  ∀ (lam mu : Nat.Partition n), lam ≠ mu →
+    let d : Nat := Nat.max
+      (YoungDiagram.colLen (YoungDiagram.ofPartition lam) 0)
+      (YoungDiagram.colLen (YoungDiagram.ofPartition mu) 0)
+    let a : Fin d → Int := fun i =>
+      (YoungDiagram.rowLen (YoungDiagram.ofPartition lam) (Fin.val i) : Int) -
+        ((Fin.val i + 1 : Nat) : Int)
+    let b : Fin d → Int := fun i =>
+      (YoungDiagram.rowLen (YoungDiagram.ofPartition mu) (Fin.val i) : Int) -
+        ((Fin.val i + 1 : Nat) : Int)
+    let D : Fin (d + 1) → Int := fun j =>
+      Finset.sum
+        (Finset.filter (fun i : Fin d => Fin.val i < Fin.val j)
+          (Finset.univ : Finset (Fin d)))
+        (fun i => a i - b i)
+    let s : Nat := List.signVariations (List.ofFn D)
+    let P : (Fin d → Int) → Nat → Int := fun v r =>
+      Finset.sum (Finset.univ : Finset (Fin d)) (fun i => v i ^ r)
+    ∃ m : Nat, 2 ≤ m ∧ m ≤ s + 2 ∧ P a m ≠ P b m
 ```
 
 Immediate internal dependencies: MomentSeparation.
@@ -1021,7 +1190,7 @@ Existing repository dependencies: none.
 
 Immediate external dependencies: none declared (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
-Files: [proof](Proofs/ExactArithmeticChecksThroughSizeThirtyFive.lean), [compilation evidence](evidence/ExactArithmeticChecksThroughSizeThirtyFive-compile.json).
+Files: [reviewed translation](translations/ExactArithmeticChecksThroughSizeThirtyFive.json), [proof](Proofs/ExactArithmeticChecksThroughSizeThirtyFive.lean), [compilation evidence](evidence/ExactArithmeticChecksThroughSizeThirtyFive-compile.json).
 
 ## CorrectedThirdCycleClassSumNormalization: Correct third-cycle class-sum normalization (unnumbered correction)
 
@@ -1073,8 +1242,24 @@ No Alphabeta Math source recorded.
 
 ### Lean statement
 
+Translation source: article. Article endpoint CorrectedThirdCycleClassSumNormalization: Cumulative-row sign changes separate half-BPS charge data (3 December 2026), section 7, first paragraph and displayed corrected identity, printed/PDF p. 5, with the actual Specht class-sum conventions in section 4, p. 3; https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/raw/main/paper/kemp-casimir-separation.pdf#page=5. Read the complete local six-page PDF and TeX, the complete paper/source-status-and-corrections.txt corresponding to input.defectReport, and the relevant independent character-bridge, bounded-testing and final-English-audit reports in evidence/research/. The defect report confirms that Kemp's older (5.23), printed p. 16/PDF p. 17, omits the empty-partition constant. The selected new article already states the correction t_3 = content-square sum - binomial(n,2), also attributed there to Lassalle section 5, p. 12. No statement defect or missing correction affects this selected article identity, so the article endpoint is retained without portal substitution. The illustrative (2,1) calculation and explanation of fixed-size cancellation are contextual evidence, not additional theorem endpoints or proof steps to translate. The cycle-index terminology and slide-transcription corrections do not affect this identity. Source access used local repository copies; live GitHub URLs and the cited external papers were not independently fetched in this pass. No local selected source was inaccessible. input.request requires actual cycle-sum eigenvalues, consistently with the article; no material owner amendment applies to this endpoint. Nat.Partition n supplies every partition of n, and 3 <= n preserves the article's 2 <= k <= n convention at k=3. S is the actual complex Specht representation TauCeti.spechtModuleℂ lam. Mathlib cycleType omits fixed points, so cycleType sigma = {3} on Fin n means precisely one 3-cycle and n-3 fixed points. The finite class sum includes each such permutation once, and T is its action through FDRep.ρ. Its trace divided by the complex dimension is exactly the article's t_3, rather than the normalized character of a single permutation or an unconstrained charge parameter. YoungDiagram.ofPartition lam supplies the actual diagram cells. A cell c=(r,s) uses zero-based row r and column s, so casting both coordinates before subtraction gives s-r=(s+1)-(r+1), exactly the signed content j-i, without natural truncated subtraction. Squaring and summing over cells gives the article's content-square sum, and Nat.choose n 2 is cast to Complex before subtraction. Padding does not enter this intrinsic cell formula: additional zero rows contain no cells, so no auxiliary padding parameter or row-count restriction is needed. No finite-rank, distinctness, moment-agreement or assumed-bridge hypothesis is introduced. The exact type elaborated successfully under its internal ID in /home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/agent-work/translator-b5cd731c-5890-44af-9da0-829d2b0bd182/Check.lean, with exit 0 recorded by the compilation and /home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/agent-work/translator-b5cd731c-5890-44af-9da0-829d2b0bd182/Check.log. The check used specific existing compiled Specht.Complex, Mathlib.GroupTheory.Perm.Cycle.Type and Mathlib.Data.Nat.Choose.Basic imports and the required shared compilation-slot command, with a 180-second compiler timeout starting after slot acquisition and no upstream rebuild. This is a proposition elaboration check only, not a proof of the theorem; value is null. No prerequisite IDs were added. [Defect report](https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/blob/main/paper/source-status-and-corrections.txt).
+
 ```lean
--- pending
+theorem CorrectedThirdCycleClassSumNormalization : ∀ (n : Nat) (lam : Nat.Partition n), 3 ≤ n →
+  let S := TauCeti.spechtModuleℂ lam
+  let cycleClass : Finset (Equiv.Perm (Fin n)) :=
+    Finset.filter
+      (fun σ : Equiv.Perm (Fin n) =>
+        Equiv.Perm.cycleType σ = ({3} : Multiset Nat))
+      (Finset.univ : Finset (Equiv.Perm (Fin n)))
+  let T : Module.End Complex S :=
+    Finset.sum cycleClass (fun σ => FDRep.ρ S σ)
+  let t : Complex :=
+    LinearMap.trace Complex S T / (Module.finrank Complex S : Complex)
+  t =
+    Finset.sum (YoungDiagram.cells (YoungDiagram.ofPartition lam))
+      (fun c : Nat × Nat => (((Prod.snd c : Nat) : Complex) - ((Prod.fst c : Nat) : Complex)) ^ 2) -
+    (Nat.choose n 2 : Complex)
 ```
 
 Immediate internal dependencies: FrobeniusSingleCycleFormula.
@@ -1083,7 +1268,7 @@ Existing repository dependencies: none.
 
 Immediate external dependencies: none declared (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
-Files: [proof](Proofs/CorrectedThirdCycleClassSumNormalization.lean), [compilation evidence](evidence/CorrectedThirdCycleClassSumNormalization-compile.json).
+Files: [reviewed translation](translations/CorrectedThirdCycleClassSumNormalization.json), [proof](Proofs/CorrectedThirdCycleClassSumNormalization.lean), [compilation evidence](evidence/CorrectedThirdCycleClassSumNormalization-compile.json).
 
 ## RealBinomialTheorem: The binomial theorem in the real numbers
 

@@ -1,0 +1,74 @@
+evidence/research/CheckedKempConnection.lean:183:44: error(lean.unknownIdentifier): Unknown identifier `i.val`
+evidence/research/CheckedKempConnection.lean:193:24: error: unsolved goals
+MomentSeparation :
+  ∀ (d : ℕ) (a b : Fin d → ℝ),
+    Antitone a →
+      Antitone b →
+        a ≠ b →
+          Finset.univ.sum a = Finset.univ.sum b →
+            let A := fun j => {i | ↑i < ↑j}.sum a;
+            let B := fun j => {i | ↑i < ↑j}.sum b;
+            let P := fun v m => ∑ i, v i ^ m;
+            let s := (List.ofFn fun j => A j - B j).signVariations;
+            ∃ m, 2 ≤ m ∧ m ≤ s + 2 ∧ P a m ≠ P b m
+FirstDifferingChargeEqualsFirstDifferingShiftedMoment :
+  ∀ (n : ℕ) (lam mu : n.Partition) (d : ℕ),
+    (YoungDiagram.ofPartition lam).colLen 0 ≤ d →
+      (YoungDiagram.ofPartition mu).colLen 0 ≤ d →
+        let a := fun i => ↑((YoungDiagram.ofPartition lam).rowLen ↑i) - ↑(↑i + 1);
+        let b := fun i => ↑((YoungDiagram.ofPartition mu).rowLen ↑i) - ↑(↑i + 1);
+        let P := fun v r => ∑ i, v i ^ r;
+        let t := fun nu k =>
+          let S := TauCeti.spechtModuleℂ nu;
+          let cycleClass := {σ | σ.cycleType = {k}};
+          let T := ∑ σ ∈ cycleClass, S.ρ σ;
+          (LinearMap.trace ℂ ↑S.V) T / ↑(Module.finrank ℂ ↑S.V);
+        ∀ (m : ℕ),
+          2 ≤ m →
+            m ≤ n →
+              (∀ r < m, P a r = P b r) →
+                P a m ≠ P b m →
+                  (∀ (k : ℕ), 2 ≤ k → k < m → t lam k = t mu k) ∧
+                    t lam m - t mu m = ↑((P a m - P b m) / ↑m) ∧ t lam m - t mu m ≠ 0
+n : ℕ
+lam mu : n.Partition
+hne : lam ≠ mu
+rows : n.Partition → ℕ := fun nu => (YoungDiagram.ofPartition nu).colLen 0
+d : ℕ := max (rows lam) (rows mu)
+s : ℕ :=
+  (List.ofFn fun j =>
+      ∑ i with ↑i < ↑j,
+        (↑((YoungDiagram.ofPartition lam).rowLen ↑i) - ↑((YoungDiagram.ofPartition mu).rowLen ↑i))).signVariations
+t : n.Partition → ℕ → ℂ :=
+  fun nu k =>
+    let S := TauCeti.spechtModuleℂ nu;
+    let cycleClass := {σ | σ.cycleType = {k}};
+    let T := ∑ σ ∈ cycleClass, S.ρ σ;
+    (LinearMap.trace ℂ ↑S.V) T / ↑(Module.finrank ℂ ↑S.V)
+bound : Prop :=
+  (∃ k, 2 ≤ k ∧ k ≤ s + 2 ∧ k ≤ n ∧ t lam k ≠ t mu k) ∧
+    ∀ (k_deg : ℕ),
+      1 ≤ k_deg →
+        k_deg + 1 ≤ n →
+          (∀ (k : ℕ), 2 ≤ k → k ≤ k_deg → t lam k = t mu k) → t lam (k_deg + 1) ≠ t mu (k_deg + 1) → k_deg ≤ s + 1
+hrowsL : (YoungDiagram.ofPartition lam).colLen 0 ≤ d
+hrowsM : (YoungDiagram.ofPartition mu).colLen 0 ≤ d
+a : Fin d → ℝ := KempPartition.shifted (YoungDiagram.ofPartition lam) d
+b : Fin d → ℝ := KempPartition.shifted (YoungDiagram.ofPartition mu) d
+ha : Antitone a
+hb : Antitone b
+hab : a ≠ b
+hsum : ∑ i, a i = ∑ i, b i
+hd2 : 2 ≤ d
+D : Fin (d + 1) → ℝ :=
+  fun j => ∑ i with ↑i < ↑j, ↑((YoungDiagram.ofPartition lam).rowLen ↑i) - ↑((YoungDiagram.ofPartition mu).rowLen sorry)
+hsc : (List.ofFn fun j => ∑ i with ↑i < ↑j, a i - ∑ i with ↑i < ↑j, b i).signVariations = s
+⊢ (mu.parts.sort fun x1 x2 => x2 ≤ x1)[sorry ()]?.getD 0 = 0
+evidence/research/CheckedKempConnection.lean:200:44: error(lean.unknownIdentifier): Unknown identifier `i.val`
+evidence/research/CheckedKempConnection.lean:204:26: error: Type mismatch
+  KempPartition.signVariations_endpoints D hd2 hD0 hDd
+has type
+  (List.ofFn D).signVariations + 2 ≤ d
+but is expected to have type
+  s + 2 ≤ d
+'checked_kemp_connection' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

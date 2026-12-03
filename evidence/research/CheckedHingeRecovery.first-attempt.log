@@ -1,0 +1,22 @@
+evidence/research/CheckedHingeRecovery.lean:88:35: error(lean.unknownIdentifier): Unknown constant `Fin.ne_iff_vne.mp`
+evidence/research/CheckedHingeRecovery.lean:88:24: error: unsolved goals
+d : ℕ
+a b : Fin d → ℝ
+ha : Antitone a
+hb : Antitone b
+he : ∀ (t : ℝ), ∑ i, max (a i - t) 0 = ∑ i, max (b i - t) 0
+hpre : ∀ (j : Fin (d + 1)), ∑ i with ↑i < ↑j, a i = ∑ i with ↑i < ↑j, b i
+c : Fin d → ℝ
+i k : Fin d
+hk : ↑k < ↑i + 1
+heq : ¬k = i
+⊢ ↑k < ↑i
+evidence/research/CheckedHingeRecovery.lean:106:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+'KempRecovery.hinge_injective' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'KempRecovery.hinge_difference_nonzero' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

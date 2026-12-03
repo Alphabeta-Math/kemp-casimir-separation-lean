@@ -1,0 +1,3 @@
+'KempMoment.power_sums_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempMoment.prefix_variations_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempMoment.integral_eval_mul_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

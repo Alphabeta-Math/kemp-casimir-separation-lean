@@ -1,0 +1,5 @@
+'KempPartition.shifted_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempPartition.shifted_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempPartition.shifted_sum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempPartition.signVariations_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempPartition.rows_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]

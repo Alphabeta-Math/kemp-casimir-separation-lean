@@ -1,0 +1,21 @@
+evidence/research/CheckedMomentConnection.lean:170:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+evidence/research/CheckedMomentConnection.lean:185:43: error: Type mismatch
+  add_le_add_right (ha hij) C
+has type
+  C + a j ≤ C + a i
+but is expected to have type
+  a' j ≤ a' i
+evidence/research/CheckedMomentConnection.lean:186:43: error: Type mismatch
+  add_le_add_right (hb hij) C
+has type
+  C + b j ≤ C + b i
+but is expected to have type
+  b' j ≤ b' i
+'checked_moment_connection' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

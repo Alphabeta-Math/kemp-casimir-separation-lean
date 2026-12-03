@@ -1,0 +1,890 @@
+{
+  "role": "reviewer-2",
+  "context": {
+    "input": {
+      "title": "Cumulative-row sign changes and half-BPS charge separation",
+      "request": "Formalize the new proof article paper/kemp-casimir-separation.pdf in this dedicated repository, not all results of Kemp’s older source paper. The owner requests native Lean workflow Steps 2 through 4, with the complete source-faithful final Kemp conjecture endpoint, and permits mathlib, physicslib, and the Lean proofs of Ian Xiao’s string-diagrams paper (Alphabeta-Math/mackey-bimodule-diagrams-lean). Read the local English PDF and its TeX source in full, together with paper/source-status-and-corrections.txt and evidence/research/. In Step 2 assess actual reusable Lean declarations before planning up to five prerequisite items per main result. Do not replace actual cycle-sum character eigenvalues with an unconstrained parameter, assume the character-moment bridge as a hypothesis, or report a shifted-moment-only result as a full formal proof of the physical conjecture. Source-access limitations and missing formal suppliers must remain explicit. Reuse existing pinned compiled mathlib outputs without rebuilding upstream. Native worker launcher enforces owner-requested GPT-6.1 Sol/high and a maximum of three concurrent agent processes. After Step 4 audit stop before Step 5 (deferCloseout=true); root supervisor will preserve results and push the private draft repository.",
+      "article": "https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/raw/main/paper/kemp-casimir-separation.pdf",
+      "portal": "https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/blob/main/paper/kemp-casimir-separation.tex",
+      "defectReport": "https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/blob/main/paper/source-status-and-corrections.txt",
+      "directory": "/home/lazyinspirit/Projects/kemp-casimir-separation-lean",
+      "github": "Alphabeta-Math/kemp-casimir-separation-lean",
+      "visibility": "private",
+      "lean": "leanprover/lean4:v4.36.0-rc2",
+      "mathlib": "048fffa1dbcd080d3058fab41d8c188168595c22",
+      "deferCloseout": true,
+      "itemImports": {
+        "FiniteRankSchurBialternant": [
+          "TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Bialternant"
+        ],
+        "FrobeniusSingleCycleFormula": [
+          "TauCeti.RepresentationTheory.Symmetric.FrobeniusCharacteristic",
+          "TauCeti.RepresentationTheory.Symmetric.Specht.Complex",
+          "TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Bialternant",
+          "TauCeti.Combinatorics.Young.BetaNumbers"
+        ],
+        "KempChargeSeparationBound": [
+          "TauCeti.Combinatorics.Young.BetaNumbers"
+        ]
+      }
+    },
+    "item": {
+      "id": "MomentSeparation",
+      "title": "Theorem 2 (Moment separation)",
+      "kind": "theorem",
+      "main": true,
+      "article": {
+        "statement": "Source notation (verbatim TeX macro definitions):\n“\\newcommand{\\pp}[1]{\\left(#1\\right)_+}\n\\newcommand{\\pwr}[2]{P_{#1}(#2)}\n\\newcommand{\\Sc}{\\operatorname{sc}}”\n\nConventions (§1, p. 1):\n“For a finite real list $v$, let $\\Sc(v)$ be the number of adjacent sign\nchanges after all zero entries are removed; the empty list has value zero.\nEquivalently, $\\Sc(v)$ is the maximum length minus one of an alternating\nnonzero-sign subsequence, with value zero when no such nonempty subsequence\nexists. For a real function $h$, its number of sign changes is defined by\nthe same alternating-sample criterion, with the sample points ordered on\nthe real line. Reversing an ordered list does not change this count.\n\nFor $a=(a_1,\\ldots,a_d)$ write\n\\[\n A_j=\\sum_{i=1}^j a_i\\quad(0\\leq j\\leq d),\\qquad\n \\pwr{r}{a}=\\sum_{i=1}^d a_i^r,\\qquad x_+=\\max(x,0).\n\\]\nIn particular $A_0=0$ and $\\pwr{0}{a}=d$.”\n\nTheorem 2 (p. 2):\n“Let $a,b\\in\\mathbb R^d$ be distinct weakly decreasing lists of equal sum.\nPut $s=\\Sc((A_j-B_j)_{j=0}^d)$. There is an integer $m$ such that\n\\[\n 2\\leq m\\leq s+2,\\qquad \\pwr{m}{a}\\ne\\pwr{m}{b}.\n\\]”",
+        "locator": "Cumulative-row sign changes separate half-BPS charge data (3 December 2026), §3, Theorem 2, p. 2, source label thm:moments; conventions: §1, p. 1. Page numbers are both printed and PDF page numbers. Quotations reproduce the accompanying original TeX; the entire six-page PDF and TeX were read.",
+        "url": "https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/raw/main/paper/kemp-casimir-separation.pdf#page=2"
+      },
+      "portal": null,
+      "deps": [
+        "VariationContraction",
+        "PrefixEnvelopeIdentity",
+        "SeparatingPolynomialForHingeDifference",
+        "HingeMomentIntegralIdentity",
+        "RealBinomialTheorem"
+      ],
+      "external": []
+    },
+    "plan": {
+      "items": [
+        {
+          "id": "VariationContraction",
+          "title": "Proposition 1 (Variation contraction)",
+          "kind": "theorem",
+          "main": true,
+          "article": {
+            "statement": "Source notation (verbatim TeX macro definitions):\n“\\newcommand{\\pp}[1]{\\left(#1\\right)_+}\n\\newcommand{\\pwr}[2]{P_{#1}(#2)}\n\\newcommand{\\Sc}{\\operatorname{sc}}”\n\nConventions (§1, p. 1):\n“For a finite real list $v$, let $\\Sc(v)$ be the number of adjacent sign\nchanges after all zero entries are removed; the empty list has value zero.\nEquivalently, $\\Sc(v)$ is the maximum length minus one of an alternating\nnonzero-sign subsequence, with value zero when no such nonempty subsequence\nexists. For a real function $h$, its number of sign changes is defined by\nthe same alternating-sample criterion, with the sample points ordered on\nthe real line. Reversing an ordered list does not change this count.\n\nFor $a=(a_1,\\ldots,a_d)$ write\n\\[\n A_j=\\sum_{i=1}^j a_i\\quad(0\\leq j\\leq d),\\qquad\n \\pwr{r}{a}=\\sum_{i=1}^d a_i^r,\\qquad x_+=\\max(x,0).\n\\]\nIn particular $A_0=0$ and $\\pwr{0}{a}=d$.”\n\nProposition 1 (pp. 1–2):\n“Let $a,b\\in\\mathbb R^d$ be weakly decreasing lists, and let $A_j,B_j$\nbe their prefix sums. Define\n\\[\n H(t)=\\sum_i(a_i-t)_+-\\sum_i(b_i-t)_+,\n \\qquad s=\\Sc\\bigl((A_j-B_j)_{j=0}^d\\bigr).\n\\]\nThen $H$ has at most $s$ sign changes.”",
+            "locator": "Cumulative-row sign changes separate half-BPS charge data (3 December 2026), §2, Proposition 1, pp. 1–2, source label prop:variation; conventions: §1, p. 1. Page numbers are both printed and PDF page numbers. Quotations reproduce the accompanying original TeX; the entire six-page PDF and TeX were read.",
+            "url": "https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/raw/main/paper/kemp-casimir-separation.pdf#page=1"
+          },
+          "portal": null,
+          "deps": [
+            "PrefixEnvelopeIdentity",
+            "OppositeSamplesMaximizerOrdering"
+          ],
+          "external": []
+        },
+        {
+          "id": "PrefixEnvelopeIdentity",
+          "title": "Prefix envelopes (unnumbered identity)",
+          "kind": "theorem",
+          "main": true,
+          "article": {
+            "statement": "Source notation (verbatim TeX macro definitions):\n“\\newcommand{\\pp}[1]{\\left(#1\\right)_+}\n\\newcommand{\\pwr}[2]{P_{#1}(#2)}\n\\newcommand{\\Sc}{\\operatorname{sc}}”\n\nConventions (§1, p. 1):\n“For a finite real list $v$, let $\\Sc(v)$ be the number of adjacent sign\nchanges after all zero entries are removed; the empty list has value zero.\nEquivalently, $\\Sc(v)$ is the maximum length minus one of an alternating\nnonzero-sign subsequence, with value zero when no such nonempty subsequence\nexists. For a real function $h$, its number of sign changes is defined by\nthe same alternating-sample criterion, with the sample points ordered on\nthe real line. Reversing an ordered list does not change this count.\n\nFor $a=(a_1,\\ldots,a_d)$ write\n\\[\n A_j=\\sum_{i=1}^j a_i\\quad(0\\leq j\\leq d),\\qquad\n \\pwr{r}{a}=\\sum_{i=1}^d a_i^r,\\qquad x_+=\\max(x,0).\n\\]\nIn particular $A_0=0$ and $\\pwr{0}{a}=d$.”\n\nStanding hypotheses and definition of H (Proposition 1, pp. 1–2):\n“Let $a,b\\in\\mathbb R^d$ be weakly decreasing lists, and let $A_j,B_j$\nbe their prefix sums. Define\n\\[\n H(t)=\\sum_i(a_i-t)_+-\\sum_i(b_i-t)_+,\n \\qquad s=\\Sc\\bigl((A_j-B_j)_{j=0}^d\\bigr).\n\\]”\n\nUnnumbered identity (p. 2):\n“\\textbf{1. Prefix envelopes.} Since the positive terms of the decreasing\nlist $(a_i-t)_i$ form a prefix,\n\\[\n F_a(t):=\\sum_i(a_i-t)_+=\\max_{0\\leq j\\leq d}(A_j-jt).\n\\]\nThe same identity holds for $b$.”",
+            "locator": "Cumulative-row sign changes separate half-BPS charge data (3 December 2026), §2, proof of Proposition 1, step 1 “Prefix envelopes,” p. 2; hypotheses: pp. 1–2. Page numbers are both printed and PDF page numbers. Quotations reproduce the accompanying original TeX; the entire six-page PDF and TeX were read.",
+            "url": "https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/raw/main/paper/kemp-casimir-separation.pdf#page=2"
+          },
+          "portal": null,
+          "deps": [],
+          "external": []
+        },
+        {
+          "id": "OppositeSamplesMaximizerOrdering",
+          "title": "Two opposite samples (unnumbered maximizing-index result)",
+          "kind": "theorem",
+          "main": true,
+          "article": {
+            "statement": "Source notation (verbatim TeX macro definitions):\n“\\newcommand{\\pp}[1]{\\left(#1\\right)_+}\n\\newcommand{\\pwr}[2]{P_{#1}(#2)}\n\\newcommand{\\Sc}{\\operatorname{sc}}”\n\nConventions (§1, p. 1):\n“For a finite real list $v$, let $\\Sc(v)$ be the number of adjacent sign\nchanges after all zero entries are removed; the empty list has value zero.\nEquivalently, $\\Sc(v)$ is the maximum length minus one of an alternating\nnonzero-sign subsequence, with value zero when no such nonempty subsequence\nexists. For a real function $h$, its number of sign changes is defined by\nthe same alternating-sample criterion, with the sample points ordered on\nthe real line. Reversing an ordered list does not change this count.\n\nFor $a=(a_1,\\ldots,a_d)$ write\n\\[\n A_j=\\sum_{i=1}^j a_i\\quad(0\\leq j\\leq d),\\qquad\n \\pwr{r}{a}=\\sum_{i=1}^d a_i^r,\\qquad x_+=\\max(x,0).\n\\]\nIn particular $A_0=0$ and $\\pwr{0}{a}=d$.”\n\nStanding hypotheses and definition of H (Proposition 1, pp. 1–2):\n“Let $a,b\\in\\mathbb R^d$ be weakly decreasing lists, and let $A_j,B_j$\nbe their prefix sums. Define\n\\[\n H(t)=\\sum_i(a_i-t)_+-\\sum_i(b_i-t)_+,\n \\qquad s=\\Sc\\bigl((A_j-B_j)_{j=0}^d\\bigr).\n\\]”\n\nDefinition of the prefix envelopes (p. 2):\n“\\textbf{1. Prefix envelopes.} Since the positive terms of the decreasing\nlist $(a_i-t)_i$ form a prefix,\n\\[\n F_a(t):=\\sum_i(a_i-t)_+=\\max_{0\\leq j\\leq d}(A_j-jt).\n\\]\nThe same identity holds for $b$.”\n\nUnnumbered maximizing-index result (p. 2):\n“\\textbf{2. Two opposite samples.} Suppose $t>u$ and $H(t)>0>H(u)$.\nChoose a maximizing prefix $j$ for $F_a(t)$ and a maximizing prefix $k$\nfor $F_b(u)$. Comparing each chosen prefix with the same prefix on the\nother side gives $A_j-B_j>0$ and $A_k-B_k<0$. Comparing with the other\nchosen prefix gives\n\\[\n (j-k)t<A_j-B_k<(j-k)u.\n\\]\nConsequently $(j-k)(t-u)<0$ and $j<k$. When\n$H(t)<0<H(u)$, interchange $a$ and $b$ to obtain the same index inequality.\nThese deductions hold for every choice of maximizer; ties cause no issue.”",
+            "locator": "Cumulative-row sign changes separate half-BPS charge data (3 December 2026), §2, proof of Proposition 1, step 2 “Two opposite samples,” p. 2; definitions in step 1 and Proposition 1. Page numbers are both printed and PDF page numbers. Quotations reproduce the accompanying original TeX; the entire six-page PDF and TeX were read.",
+            "url": "https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/raw/main/paper/kemp-casimir-separation.pdf#page=2"
+          },
+          "portal": null,
+          "deps": [
+            "PrefixEnvelopeIdentity"
+          ],
+          "external": []
+        },
+        {
+          "id": "MomentSeparation",
+          "title": "Theorem 2 (Moment separation)",
+          "kind": "theorem",
+          "main": true,
+          "article": {
+            "statement": "Source notation (verbatim TeX macro definitions):\n“\\newcommand{\\pp}[1]{\\left(#1\\right)_+}\n\\newcommand{\\pwr}[2]{P_{#1}(#2)}\n\\newcommand{\\Sc}{\\operatorname{sc}}”\n\nConventions (§1, p. 1):\n“For a finite real list $v$, let $\\Sc(v)$ be the number of adjacent sign\nchanges after all zero entries are removed; the empty list has value zero.\nEquivalently, $\\Sc(v)$ is the maximum length minus one of an alternating\nnonzero-sign subsequence, with value zero when no such nonempty subsequence\nexists. For a real function $h$, its number of sign changes is defined by\nthe same alternating-sample criterion, with the sample points ordered on\nthe real line. Reversing an ordered list does not change this count.\n\nFor $a=(a_1,\\ldots,a_d)$ write\n\\[\n A_j=\\sum_{i=1}^j a_i\\quad(0\\leq j\\leq d),\\qquad\n \\pwr{r}{a}=\\sum_{i=1}^d a_i^r,\\qquad x_+=\\max(x,0).\n\\]\nIn particular $A_0=0$ and $\\pwr{0}{a}=d$.”\n\nTheorem 2 (p. 2):\n“Let $a,b\\in\\mathbb R^d$ be distinct weakly decreasing lists of equal sum.\nPut $s=\\Sc((A_j-B_j)_{j=0}^d)$. There is an integer $m$ such that\n\\[\n 2\\leq m\\leq s+2,\\qquad \\pwr{m}{a}\\ne\\pwr{m}{b}.\n\\]”",
+            "locator": "Cumulative-row sign changes separate half-BPS charge data (3 December 2026), §3, Theorem 2, p. 2, source label thm:moments; conventions: §1, p. 1. Page numbers are both printed and PDF page numbers. Quotations reproduce the accompanying original TeX; the entire six-page PDF and TeX were read.",
+            "url": "https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/raw/main/paper/kemp-casimir-separation.pdf#page=2"
+          },
+          "portal": null,
+          "deps": [
+            "VariationContraction",
+            "PrefixEnvelopeIdentity",
+            "SeparatingPolynomialForHingeDifference",
+            "HingeMomentIntegralIdentity",
+            "RealBinomialTheorem"
+          ],
+          "external": []
+        },
+        {
+          "id": "SeparatingPolynomialForHingeDifference",
+          "title": "A separating polynomial, including zero plateaus (unnumbered result)",
+          "kind": "theorem",
+          "main": true,
+          "article": {
+            "statement": "Source notation (verbatim TeX macro definitions):\n“\\newcommand{\\pp}[1]{\\left(#1\\right)_+}\n\\newcommand{\\pwr}[2]{P_{#1}(#2)}\n\\newcommand{\\Sc}{\\operatorname{sc}}”\n\nConventions (§1, p. 1):\n“For a finite real list $v$, let $\\Sc(v)$ be the number of adjacent sign\nchanges after all zero entries are removed; the empty list has value zero.\nEquivalently, $\\Sc(v)$ is the maximum length minus one of an alternating\nnonzero-sign subsequence, with value zero when no such nonempty subsequence\nexists. For a real function $h$, its number of sign changes is defined by\nthe same alternating-sample criterion, with the sample points ordered on\nthe real line. Reversing an ordered list does not change this count.\n\nFor $a=(a_1,\\ldots,a_d)$ write\n\\[\n A_j=\\sum_{i=1}^j a_i\\quad(0\\leq j\\leq d),\\qquad\n \\pwr{r}{a}=\\sum_{i=1}^d a_i^r,\\qquad x_+=\\max(x,0).\n\\]\nIn particular $A_0=0$ and $\\pwr{0}{a}=d$.”\n\nStanding list hypotheses (Theorem 2, p. 2):\n“Let $a,b\\in\\mathbb R^d$ be distinct weakly decreasing lists of equal sum.\nPut $s=\\Sc((A_j-B_j)_{j=0}^d)$.”\n\nDefinition of H (Proposition 1, pp. 1–2):\n“Let $a,b\\in\\mathbb R^d$ be weakly decreasing lists, and let $A_j,B_j$\nbe their prefix sums. Define\n\\[\n H(t)=\\sum_i(a_i-t)_+-\\sum_i(b_i-t)_+,\n \\qquad s=\\Sc\\bigl((A_j-B_j)_{j=0}^d\\bigr).\n\\]”\n\nDefinition of the prefix envelopes (p. 2):\n“\\textbf{1. Prefix envelopes.} Since the positive terms of the decreasing\nlist $(a_i-t)_i$ form a prefix,\n\\[\n F_a(t):=\\sum_i(a_i-t)_+=\\max_{0\\leq j\\leq d}(A_j-jt).\n\\]\nThe same identity holds for $b$.”\n\nLocal translation setup and definition of M (p. 2):\n“\\textbf{1. Translation.} Suppose all moments of degrees $2,\\ldots,s+2$\nagree. The moments of degrees zero and one agree by hypothesis. The binomial\ntheorem shows that a common translation preserves agreement through degree\n$s+2$. Translate to make all entries nonnegative. Prefix differences and\ntheir sign changes are unchanged. Write $M$ for the largest translated entry.”\n\nNonzero, continuous, piecewise affine, compactly supported hinge difference (p. 2):\n“\\textbf{2. A nonzero compactly supported function.} Use the function $H$\nof Proposition~\\ref{prop:variation}. It is continuous and piecewise affine,\nwith finitely many breakpoints among the entries. Equal lengths and equal\nsums give $H(t)=0$ for $t\\leq0$; nonnegative entries give $H(t)=0$ for $t\\geq M$.\nIt is not identically zero. Indeed, for $1\\leq j\\leq d$,\n\\[\n A_j\\leq F_a(t)+jt\\quad\\hbox{for every }t,\n \\qquad A_j=F_a(a_j)+ja_j.\n\\]\nIf $F_a=F_b$, substituting $t=b_j$ into the inequality gives $A_j\\leq B_j$;\ninterchanging the lists gives equality. All prefix sums, hence all entries,\nwould agree, a contradiction. In particular $M>0$.”\n\nUnnumbered polynomial separation result (pp. 2–3):\n“\\textbf{3. A separating polynomial, including zero plateaus.}\nThe nonzero set of a continuous piecewise affine function with finitely many\npieces has finitely many interval components. Order these components and\ncompress consecutive equal signs. Let $c$ be the number of remaining sign\nchanges. Proposition~\\ref{prop:variation} gives $c\\leq s$. In the closed\nzero gap at each change choose a point $z_\\ell$; a gap may be a singleton\nor a nontrivial interval. These points are strictly ordered. Choose the\noverall sign of\n\\[\n q(t)=\\pm\\prod_{\\ell=1}^{c}(t-z_\\ell)\n\\]\nso that $q$ agrees with the sign of $H$ on its first nonzero component.\nIts sign then agrees on every such component. Thus $qH\\geq0$ everywhere,\nand $qH>0$ wherever $H\\ne0$. The empty product handles $c=0$. Continuity\nand nonvanishing imply\n\\[\n \\int_0^M q(t)H(t)\\,dt>0.\n\\]”",
+            "locator": "Cumulative-row sign changes separate half-BPS charge data (3 December 2026), §3, proof of Theorem 2, steps 1–3, pp. 2–3; polynomial and positivity assertion: step 3, pp. 2–3. Page numbers are both printed and PDF page numbers. Quotations reproduce the accompanying original TeX; the entire six-page PDF and TeX were read.",
+            "url": "https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/raw/main/paper/kemp-casimir-separation.pdf#page=2"
+          },
+          "portal": null,
+          "deps": [
+            "VariationContraction",
+            "PrefixEnvelopeIdentity",
+            "ContinuousNonnegativeZeroIntegral"
+          ],
+          "external": []
+        },
+        {
+          "id": "HingeMomentIntegralIdentity",
+          "title": "Moment identity (unnumbered integral result)",
+          "kind": "theorem",
+          "main": true,
+          "article": {
+            "statement": "Source notation (verbatim TeX macro definitions):\n“\\newcommand{\\pp}[1]{\\left(#1\\right)_+}\n\\newcommand{\\pwr}[2]{P_{#1}(#2)}\n\\newcommand{\\Sc}{\\operatorname{sc}}”\n\nConventions (§1, p. 1):\n“For a finite real list $v$, let $\\Sc(v)$ be the number of adjacent sign\nchanges after all zero entries are removed; the empty list has value zero.\nEquivalently, $\\Sc(v)$ is the maximum length minus one of an alternating\nnonzero-sign subsequence, with value zero when no such nonempty subsequence\nexists. For a real function $h$, its number of sign changes is defined by\nthe same alternating-sample criterion, with the sample points ordered on\nthe real line. Reversing an ordered list does not change this count.\n\nFor $a=(a_1,\\ldots,a_d)$ write\n\\[\n A_j=\\sum_{i=1}^j a_i\\quad(0\\leq j\\leq d),\\qquad\n \\pwr{r}{a}=\\sum_{i=1}^d a_i^r,\\qquad x_+=\\max(x,0).\n\\]\nIn particular $A_0=0$ and $\\pwr{0}{a}=d$.”\n\nStanding list hypotheses (Theorem 2, p. 2):\n“Let $a,b\\in\\mathbb R^d$ be distinct weakly decreasing lists of equal sum.\nPut $s=\\Sc((A_j-B_j)_{j=0}^d)$.”\n\nDefinition of H (Proposition 1, pp. 1–2):\n“Let $a,b\\in\\mathbb R^d$ be weakly decreasing lists, and let $A_j,B_j$\nbe their prefix sums. Define\n\\[\n H(t)=\\sum_i(a_i-t)_+-\\sum_i(b_i-t)_+,\n \\qquad s=\\Sc\\bigl((A_j-B_j)_{j=0}^d\\bigr).\n\\]”\n\nLocal translation setup, moment-agreement assumption, and definition of M (p. 2):\n“\\textbf{1. Translation.} Suppose all moments of degrees $2,\\ldots,s+2$\nagree. The moments of degrees zero and one agree by hypothesis. The binomial\ntheorem shows that a common translation preserves agreement through degree\n$s+2$. Translate to make all entries nonnegative. Prefix differences and\ntheir sign changes are unchanged. Write $M$ for the largest translated entry.”\n\nUnnumbered integral identity and finite-sum version (p. 3):\n“\\textbf{4. Moment identity.} For $0\\leq x\\leq M$ and integer $r\\geq0$,\n\\[\n \\int_0^M t^r(x-t)_+\\,dt\n =\\int_0^x(xt^r-t^{r+1})\\,dt\n =\\frac{x^{r+2}}{(r+1)(r+2)}.\n\\]\nFinite summation gives\n\\[\n \\int_0^M t^rH(t)\\,dt\n =\\frac{\\pwr{r+2}{a}-\\pwr{r+2}{b}}{(r+1)(r+2)}=0\n \\quad(0\\leq r\\leq s).\n\\]”",
+            "locator": "Cumulative-row sign changes separate half-BPS charge data (3 December 2026), §3, proof of Theorem 2, step 4 “Moment identity,” p. 3; local setup: steps 1–2, p. 2. Page numbers are both printed and PDF page numbers. Quotations reproduce the accompanying original TeX; the entire six-page PDF and TeX were read.",
+            "url": "https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/raw/main/paper/kemp-casimir-separation.pdf#page=3"
+          },
+          "portal": null,
+          "deps": [
+            "UnitIntervalPowerIntegral"
+          ],
+          "external": [
+            "MathlibPowerIntegral"
+          ]
+        },
+        {
+          "id": "FrobeniusSingleCycleFormula",
+          "title": "Classical Frobenius single-cycle formula (1)",
+          "kind": "theorem",
+          "main": true,
+          "article": {
+            "statement": "Source notation (verbatim TeX macro definitions):\n“\\newcommand{\\pp}[1]{\\left(#1\\right)_+}\n\\newcommand{\\pwr}[2]{P_{#1}(#2)}\n\\newcommand{\\Sc}{\\operatorname{sc}}”\n\nPartition, shifted-row, class-sum, Specht-representation, falling-factorial, and rational-function conventions (p. 3):\n“Let $\\lambda\\vdash n$, pad its rows to a common length $d$, and put\n$a_i=\\lambda_i-i$. For $2\\leq k\\leq n$ let\n\\[\n T_k=\\sum_{\\substack{\\sigma\\in S_n\\\\\n              \\sigma\\text{ has one }k\\text{-cycle and }n-k\\text{ fixed points}}}\\sigma,\n \\qquad\n t_k(\\lambda)=\\frac{1}{\\dim S^\\lambda}\n                   \\operatorname{Tr}_{S^\\lambda}(T_k),\n\\]\nwhere $S^\\lambda$ is the complex Specht representation. This is the\nclass-sum eigenvalue, rather than the character of a single permutation.\nThe number of permutations in this class is $(n)_k/k$, where $(n)_k$ is\nthe falling factorial. Define the rational function\n\\[\n F_\\lambda(z)=\\prod_{i=1}^d\\frac{z-a_i}{z+i}.\n\\]”\n\nEquation (1), normalization, attribution, and formal-supplier boundary (p. 3):\n“The classical Frobenius single-cycle formula is\n\\begin{equation}\\label{eq:frob}\n t_k(\\lambda)=-\\frac1{k^2}[z^{-1}]\n       (z)_k\\frac{F_\\lambda(z-k)}{F_\\lambda(z)}.\n\\end{equation}\nHere the coefficient is taken in the Laurent expansion at infinity.\nFor this exact convention, see Lassalle~\\cite[\\S\\S2.5--3, Theorem~1,\nand \\S5]{lassalle}: Theorem~1 gives the coefficient as\n\\[\n -k(n)_k\\chi^\\lambda(k,1^{n-k})/\\dim S^\\lambda.\n\\]\nSince $t_k(\\lambda)=((n)_k/k)\\chi^\\lambda(k,1^{n-k})/\\dim S^\\lambda$,\nthis coefficient is $-k^2t_k(\\lambda)$, giving \\eqref{eq:frob}.\nThis is an established representation-theoretic input, not an assumption\nof the new moment theorem. Its connection to the chosen Lean character\ndefinitions must itself be formally proved or supplied by a verified Lean theorem.”",
+            "locator": "Cumulative-row sign changes separate half-BPS charge data (3 December 2026), §4, equation (1), p. 3, source label eq:frob; class-sum normalization and attribution to Lassalle [2] on the same page. Page numbers are both printed and PDF page numbers. Quotations reproduce the accompanying original TeX; the entire six-page PDF and TeX were read.",
+            "url": "https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/raw/main/paper/kemp-casimir-separation.pdf#page=3"
+          },
+          "portal": null,
+          "deps": [
+            "FiniteRankSchurBialternant"
+          ],
+          "external": [
+            "TauCetiFrobeniusExpansion",
+            "TauCetiAlternantCoefficient",
+            "TauCetiComplexSpecht",
+            "TauCetiComplexCharacter",
+            "TauCetiComplexDimension",
+            "TauCetiComplexSimple",
+            "TauCetiCharacterAtClass",
+            "TauCetiCharacterDimension",
+            "TauCetiPositiveDimension"
+          ]
+        },
+        {
+          "id": "FirstDifferingChargeEqualsFirstDifferingShiftedMoment",
+          "title": "Proposition 3 (First differing charge equals first differing shifted moment)",
+          "kind": "theorem",
+          "main": true,
+          "article": {
+            "statement": "Source notation (verbatim TeX macro definitions):\n“\\newcommand{\\pp}[1]{\\left(#1\\right)_+}\n\\newcommand{\\pwr}[2]{P_{#1}(#2)}\n\\newcommand{\\Sc}{\\operatorname{sc}}”\n\nMoment notation (§1, p. 1):\n“For a finite real list $v$, let $\\Sc(v)$ be the number of adjacent sign\nchanges after all zero entries are removed; the empty list has value zero.\nEquivalently, $\\Sc(v)$ is the maximum length minus one of an alternating\nnonzero-sign subsequence, with value zero when no such nonempty subsequence\nexists. For a real function $h$, its number of sign changes is defined by\nthe same alternating-sample criterion, with the sample points ordered on\nthe real line. Reversing an ordered list does not change this count.\n\nFor $a=(a_1,\\ldots,a_d)$ write\n\\[\n A_j=\\sum_{i=1}^j a_i\\quad(0\\leq j\\leq d),\\qquad\n \\pwr{r}{a}=\\sum_{i=1}^d a_i^r,\\qquad x_+=\\max(x,0).\n\\]\nIn particular $A_0=0$ and $\\pwr{0}{a}=d$.”\n\nActual class-sum eigenvalue conventions (§4, p. 3):\n“Let $\\lambda\\vdash n$, pad its rows to a common length $d$, and put\n$a_i=\\lambda_i-i$. For $2\\leq k\\leq n$ let\n\\[\n T_k=\\sum_{\\substack{\\sigma\\in S_n\\\\\n              \\sigma\\text{ has one }k\\text{-cycle and }n-k\\text{ fixed points}}}\\sigma,\n \\qquad\n t_k(\\lambda)=\\frac{1}{\\dim S^\\lambda}\n                   \\operatorname{Tr}_{S^\\lambda}(T_k),\n\\]\nwhere $S^\\lambda$ is the complex Specht representation. This is the\nclass-sum eigenvalue, rather than the character of a single permutation.\nThe number of permutations in this class is $(n)_k/k$, where $(n)_k$ is\nthe falling factorial. Define the rational function\n\\[\n F_\\lambda(z)=\\prod_{i=1}^d\\frac{z-a_i}{z+i}.\n\\]”\n\nProposition 3 (p. 3):\n“Let $\\lambda,\\mu\\vdash n$ have rows padded to length $d$, and set\n$a_i=\\lambda_i-i$, $b_i=\\mu_i-i$. Suppose $2\\leq m\\leq n$,\n$\\pwr{r}{a}=\\pwr{r}{b}$ for $0\\leq r<m$, and\n$\\pwr{m}{a}\\ne\\pwr{m}{b}$. Then\n\\[\n t_k(\\lambda)=t_k(\\mu)\\quad(2\\leq k<m),\\qquad\n t_m(\\lambda)-t_m(\\mu)\n       =\\frac{\\pwr{m}{a}-\\pwr{m}{b}}m\\ne0.\n\\]”",
+            "locator": "Cumulative-row sign changes separate half-BPS charge data (3 December 2026), §4, Proposition 3, p. 3, source label prop:bridge; formal-series convention in its proof: p. 4. Page numbers are both printed and PDF page numbers. Quotations reproduce the accompanying original TeX; the entire six-page PDF and TeX were read.",
+            "url": "https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/raw/main/paper/kemp-casimir-separation.pdf#page=3"
+          },
+          "portal": null,
+          "deps": [
+            "FrobeniusSingleCycleFormula"
+          ],
+          "external": [
+            "MathlibBinomialExpansion"
+          ]
+        },
+        {
+          "id": "KempChargeSeparationBound",
+          "title": "Theorem 4 (Kemp's charge-separation bound)",
+          "kind": "theorem",
+          "main": true,
+          "article": {
+            "statement": "Source notation (verbatim TeX macro definitions):\n“\\newcommand{\\pp}[1]{\\left(#1\\right)_+}\n\\newcommand{\\pwr}[2]{P_{#1}(#2)}\n\\newcommand{\\Sc}{\\operatorname{sc}}”\n\nSign-change and moment conventions (§1, p. 1):\n“For a finite real list $v$, let $\\Sc(v)$ be the number of adjacent sign\nchanges after all zero entries are removed; the empty list has value zero.\nEquivalently, $\\Sc(v)$ is the maximum length minus one of an alternating\nnonzero-sign subsequence, with value zero when no such nonempty subsequence\nexists. For a real function $h$, its number of sign changes is defined by\nthe same alternating-sample criterion, with the sample points ordered on\nthe real line. Reversing an ordered list does not change this count.\n\nFor $a=(a_1,\\ldots,a_d)$ write\n\\[\n A_j=\\sum_{i=1}^j a_i\\quad(0\\leq j\\leq d),\\qquad\n \\pwr{r}{a}=\\sum_{i=1}^d a_i^r,\\qquad x_+=\\max(x,0).\n\\]\nIn particular $A_0=0$ and $\\pwr{0}{a}=d$.”\n\nActual class-sum eigenvalue conventions (§4, p. 3):\n“Let $\\lambda\\vdash n$, pad its rows to a common length $d$, and put\n$a_i=\\lambda_i-i$. For $2\\leq k\\leq n$ let\n\\[\n T_k=\\sum_{\\substack{\\sigma\\in S_n\\\\\n              \\sigma\\text{ has one }k\\text{-cycle and }n-k\\text{ fixed points}}}\\sigma,\n \\qquad\n t_k(\\lambda)=\\frac{1}{\\dim S^\\lambda}\n                   \\operatorname{Tr}_{S^\\lambda}(T_k),\n\\]\nwhere $S^\\lambda$ is the complex Specht representation. This is the\nclass-sum eigenvalue, rather than the character of a single permutation.\nThe number of permutations in this class is $(n)_k/k$, where $(n)_k$ is\nthe falling factorial. Define the rational function\n\\[\n F_\\lambda(z)=\\prod_{i=1}^d\\frac{z-a_i}{z+i}.\n\\]”\n\nTheorem 4, including the k_deg consequence and finite-N assertion (p. 4):\n“For any two distinct partitions $\\lambda,\\mu\\vdash n$, let\n\\[\n s=\\Sc\\left(\\left(\\sum_{i=1}^j(\\lambda_i-\\mu_i)\\right)_{j=0}^d\\right),\n \\qquad d=\\max(\\ell(\\lambda),\\ell(\\mu)),\n\\]\nusing zero padding. Then some $k$ with $2\\leq k\\leq s+2$ and $k\\leq n$\nsatisfies $t_k(\\lambda)\\ne t_k(\\mu)$. In particular, when the charges\nagree through index $k_{\\rm deg}$ and differ next, $k_{\\rm deg}\\leq s+1$.\nThe result applies at every finite $N$ for which both partitions have at\nmost $N$ rows.”\n\nLargest measured cycle-index convention (p. 4):\n“The precise source target is Kemp~\\cite[\\S3, Conjecture~1, (3.7), and\nCorollary~1, (3.8)]{kemp}. We use the largest measured cycle index as the\nparameter: the set $T_2,\\ldots,T_k$ contains $k-1$ operators. This avoids\nthe count/index terminology ambiguity in the original Definitions~3--4.”",
+            "locator": "Cumulative-row sign changes separate half-BPS charge data (3 December 2026), §5, Theorem 4, p. 4, source label thm:kemp; index convention immediately after its proof, p. 4. Page numbers are both printed and PDF page numbers. Quotations reproduce the accompanying original TeX; the entire six-page PDF and TeX were read.",
+            "url": "https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/raw/main/paper/kemp-casimir-separation.pdf#page=4"
+          },
+          "portal": null,
+          "deps": [
+            "MomentSeparation",
+            "FirstDifferingChargeEqualsFirstDifferingShiftedMoment"
+          ],
+          "external": [
+            "TauCetiBetaStrictAnti",
+            "TauCetiBetaSum",
+            "TauCetiBetaRecovery"
+          ]
+        },
+        {
+          "id": "SharpChargeSeparationAtSizeSix",
+          "title": "Sharpness for (4,1,1) and (3,3) (unnumbered example)",
+          "kind": "theorem",
+          "main": true,
+          "article": {
+            "statement": "Source notation (verbatim TeX macro definitions):\n“\\newcommand{\\pp}[1]{\\left(#1\\right)_+}\n\\newcommand{\\pwr}[2]{P_{#1}(#2)}\n\\newcommand{\\Sc}{\\operatorname{sc}}”\n\nSign-change and moment conventions (§1, p. 1):\n“For a finite real list $v$, let $\\Sc(v)$ be the number of adjacent sign\nchanges after all zero entries are removed; the empty list has value zero.\nEquivalently, $\\Sc(v)$ is the maximum length minus one of an alternating\nnonzero-sign subsequence, with value zero when no such nonempty subsequence\nexists. For a real function $h$, its number of sign changes is defined by\nthe same alternating-sample criterion, with the sample points ordered on\nthe real line. Reversing an ordered list does not change this count.\n\nFor $a=(a_1,\\ldots,a_d)$ write\n\\[\n A_j=\\sum_{i=1}^j a_i\\quad(0\\leq j\\leq d),\\qquad\n \\pwr{r}{a}=\\sum_{i=1}^d a_i^r,\\qquad x_+=\\max(x,0).\n\\]\nIn particular $A_0=0$ and $\\pwr{0}{a}=d$.”\n\nShifted-row and class-sum conventions (§4, p. 3):\n“Let $\\lambda\\vdash n$, pad its rows to a common length $d$, and put\n$a_i=\\lambda_i-i$. For $2\\leq k\\leq n$ let\n\\[\n T_k=\\sum_{\\substack{\\sigma\\in S_n\\\\\n              \\sigma\\text{ has one }k\\text{-cycle and }n-k\\text{ fixed points}}}\\sigma,\n \\qquad\n t_k(\\lambda)=\\frac{1}{\\dim S^\\lambda}\n                   \\operatorname{Tr}_{S^\\lambda}(T_k),\n\\]\nwhere $S^\\lambda$ is the complex Specht representation. This is the\nclass-sum eigenvalue, rather than the character of a single permutation.\nThe number of permutations in this class is $(n)_k/k$, where $(n)_k$ is\nthe falling factorial. Define the rational function\n\\[\n F_\\lambda(z)=\\prod_{i=1}^d\\frac{z-a_i}{z+i}.\n\\]”\n\nUnnumbered sharpness result (p. 4):\n“For $\\lambda=(4,1,1)$ and $\\mu=(3,3)$, the prefix differences are\n$(1,-1,0)$ and $s=1$. The degree-two shifted moments agree and the\ndegree-three difference is $36$. Thus $T_3$ is the first separating charge,\nwith eigenvalues $4$ and $-8$, and the bound $s+2=3$ is attained.”",
+            "locator": "Cumulative-row sign changes separate half-BPS charge data (3 December 2026), §6, first example, p. 4. Page numbers are both printed and PDF page numbers. Quotations reproduce the accompanying original TeX; the entire six-page PDF and TeX were read.",
+            "url": "https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/raw/main/paper/kemp-casimir-separation.pdf#page=4"
+          },
+          "portal": null,
+          "deps": [
+            "FrobeniusSingleCycleFormula",
+            "FirstDifferingChargeEqualsFirstDifferingShiftedMoment"
+          ],
+          "external": []
+        },
+        {
+          "id": "SharpChargeSeparationAtSizeEighty",
+          "title": "Sharpness for the size-80 source pair (unnumbered example)",
+          "kind": "theorem",
+          "main": true,
+          "article": {
+            "statement": "Source notation (verbatim TeX macro definitions):\n“\\newcommand{\\pp}[1]{\\left(#1\\right)_+}\n\\newcommand{\\pwr}[2]{P_{#1}(#2)}\n\\newcommand{\\Sc}{\\operatorname{sc}}”\n\nSign-change and moment conventions (§1, p. 1):\n“For a finite real list $v$, let $\\Sc(v)$ be the number of adjacent sign\nchanges after all zero entries are removed; the empty list has value zero.\nEquivalently, $\\Sc(v)$ is the maximum length minus one of an alternating\nnonzero-sign subsequence, with value zero when no such nonempty subsequence\nexists. For a real function $h$, its number of sign changes is defined by\nthe same alternating-sample criterion, with the sample points ordered on\nthe real line. Reversing an ordered list does not change this count.\n\nFor $a=(a_1,\\ldots,a_d)$ write\n\\[\n A_j=\\sum_{i=1}^j a_i\\quad(0\\leq j\\leq d),\\qquad\n \\pwr{r}{a}=\\sum_{i=1}^d a_i^r,\\qquad x_+=\\max(x,0).\n\\]\nIn particular $A_0=0$ and $\\pwr{0}{a}=d$.”\n\nShifted-row and class-sum conventions (§4, p. 3):\n“Let $\\lambda\\vdash n$, pad its rows to a common length $d$, and put\n$a_i=\\lambda_i-i$. For $2\\leq k\\leq n$ let\n\\[\n T_k=\\sum_{\\substack{\\sigma\\in S_n\\\\\n              \\sigma\\text{ has one }k\\text{-cycle and }n-k\\text{ fixed points}}}\\sigma,\n \\qquad\n t_k(\\lambda)=\\frac{1}{\\dim S^\\lambda}\n                   \\operatorname{Tr}_{S^\\lambda}(T_k),\n\\]\nwhere $S^\\lambda$ is the complex Specht representation. This is the\nclass-sum eigenvalue, rather than the character of a single permutation.\nThe number of permutations in this class is $(n)_k/k$, where $(n)_k$ is\nthe falling factorial. Define the rational function\n\\[\n F_\\lambda(z)=\\prod_{i=1}^d\\frac{z-a_i}{z+i}.\n\\]”\n\nUnnumbered sharpness result, including both full partitions (pp. 4–5):\n“For the source's pair in (4.16)--(4.17),\n\\[\n\\begin{aligned}\n \\lambda&=(16,12,12,8,4,4,4,4,3,3,3,3,1,1,1,1),\\\\\n \\mu&=(15,15,9,7,6,6,4,3,3,2,2,2,2,2,2),\n\\end{aligned}\n\\]\nboth have size $80$ and $s=5$. Exact arithmetic gives agreement of shifted\nmoments through degree six and degree-seven difference $38\\,102\\,400$.\nThe $T_7$ eigenvalues are $872\\,000$ and $-4\\,571\\,200$, whose difference\nis $38\\,102\\,400/7$. The bound is again attained.”",
+            "locator": "Cumulative-row sign changes separate half-BPS charge data (3 December 2026), §6, second example, pp. 4–5; reference to Kemp (4.16)–(4.17) belongs to the quoted example. Page numbers are both printed and PDF page numbers. Quotations reproduce the accompanying original TeX; the entire six-page PDF and TeX were read.",
+            "url": "https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/raw/main/paper/kemp-casimir-separation.pdf#page=4"
+          },
+          "portal": null,
+          "deps": [
+            "FrobeniusSingleCycleFormula",
+            "FirstDifferingChargeEqualsFirstDifferingShiftedMoment"
+          ],
+          "external": []
+        },
+        {
+          "id": "ExactArithmeticChecksThroughSizeThirtyFive",
+          "title": "Finite exact-arithmetic verification through size 35 (unnumbered reported check)",
+          "kind": "theorem",
+          "main": true,
+          "article": {
+            "statement": "Reported computational result, with its stated limitation (p. 5):\n“The reproducible testing report accounts for all $341\\,967\\,682$ distinct\nsame-size partition pairs through size $35$; pairs with different second\nmoments are separated immediately, and all remaining collision pairs are\nchecked individually. Separate exact tests cover repeated entries, negative\nentries, rational entries, padding, and common translation. Small character\nvalues were checked both by the Frobenius formula and independent rim-hook\nenumeration. These finite checks are evidence, not the proof above.”",
+            "locator": "Cumulative-row sign changes separate half-BPS charge data (3 December 2026), §6, reproducible testing report paragraph, p. 5; explicitly finite evidence, not a general proof. Page numbers are both printed and PDF page numbers. Quotations reproduce the accompanying original TeX; the entire six-page PDF and TeX were read.",
+            "url": "https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/raw/main/paper/kemp-casimir-separation.pdf#page=5"
+          },
+          "portal": null,
+          "deps": [
+            "MomentSeparation"
+          ],
+          "external": []
+        },
+        {
+          "id": "CorrectedThirdCycleClassSumNormalization",
+          "title": "Correct third-cycle class-sum normalization (unnumbered correction)",
+          "kind": "theorem",
+          "main": true,
+          "article": {
+            "statement": "Source notation (verbatim TeX macro definitions):\n“\\newcommand{\\pp}[1]{\\left(#1\\right)_+}\n\\newcommand{\\pwr}[2]{P_{#1}(#2)}\n\\newcommand{\\Sc}{\\operatorname{sc}}”\n\nPartition and actual class-sum eigenvalue conventions (§4, p. 3; k=3 requires 3≤n):\n“Let $\\lambda\\vdash n$, pad its rows to a common length $d$, and put\n$a_i=\\lambda_i-i$. For $2\\leq k\\leq n$ let\n\\[\n T_k=\\sum_{\\substack{\\sigma\\in S_n\\\\\n              \\sigma\\text{ has one }k\\text{-cycle and }n-k\\text{ fixed points}}}\\sigma,\n \\qquad\n t_k(\\lambda)=\\frac{1}{\\dim S^\\lambda}\n                   \\operatorname{Tr}_{S^\\lambda}(T_k),\n\\]\nwhere $S^\\lambda$ is the complex Specht representation. This is the\nclass-sum eigenvalue, rather than the character of a single permutation.\nThe number of permutations in this class is $(n)_k/k$, where $(n)_k$ is\nthe falling factorial. Define the rational function\n\\[\n F_\\lambda(z)=\\prod_{i=1}^d\\frac{z-a_i}{z+i}.\n\\]”\n\nUnnumbered corrected identity, counterexample to the faulty expansion, and fixed-size cancellation (p. 5):\n“The printed second equality in Kemp's (5.23), printed p.16/PDF p.17,\ndrops the constant contribution from the empty partition in (5.22).\nThe correct class-sum normalization is\n\\[\n t_3(\\lambda)=\\sum_{(i,j)\\in\\lambda}(j-i)^2-\\binom n2,\n\\]\nalso displayed in Lassalle~\\cite[\\S5, p.12]{lassalle}. For $(2,1)$ at\n$n=3$, the content-square sum is $2$ and the true $T_3$ eigenvalue is $-1$;\nthe faulty expansion gives $2$. The missing term cancels in fixed-size\ncomparisons, so this error does not refute the conjecture or its moment\nreduction. Our proof uses the normalized Frobenius formula directly.”",
+            "locator": "Cumulative-row sign changes separate half-BPS charge data (3 December 2026), §7, first paragraph and displayed formula, p. 5; cites Lassalle [2, §5, p. 12] and corrects Kemp (5.23), printed p. 16/PDF p. 17. Page numbers are both printed and PDF page numbers. Quotations reproduce the accompanying original TeX; the entire six-page PDF and TeX were read.",
+            "url": "https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/raw/main/paper/kemp-casimir-separation.pdf#page=5"
+          },
+          "portal": null,
+          "deps": [
+            "FrobeniusSingleCycleFormula"
+          ],
+          "external": []
+        },
+        {
+          "id": "RealBinomialTheorem",
+          "title": "The binomial theorem in the real numbers",
+          "kind": "theorem",
+          "main": false,
+          "article": null,
+          "portal": {
+            "statement": "For all $x,y\\in\\mathbb R$ and every $n\\in\\mathbb N$, $(x+y)^n=\\sum_{k<n+1}\\iota\\binom nk\\,x^k y^{n-k}$, where the powers are the integer powers, the sum is the real finite sum by recursion over $k=0,1,\\ldots,n$, and $\\iota$ is the canonical natural of the field. The convention includes $a^0=1$ for every real $a$, including zero.",
+            "locator": "Alphabeta Math, item thm-binomial-theorem, Statement and power convention in Facts & Assumptions [L2]. Exact mathematical statement; typography and linked titles normalized.",
+            "url": "https://alphabetamath.cc/item/thm-binomial-theorem"
+          },
+          "deps": [],
+          "external": [
+            "MathlibBinomialExpansion"
+          ]
+        },
+        {
+          "id": "UnitIntervalPowerIntegral",
+          "title": "Integral of a natural power on the unit interval",
+          "kind": "theorem",
+          "main": false,
+          "article": null,
+          "portal": {
+            "statement": "Let $m\\in\\mathbb N$ and let $p_m:[0,1]\\to\\mathbb R$ be $p_m(x)=x^m$. Then $p_m$ is integrable on $[0,1]$ and $\\int_0^1 x^m\\,dx=1/\\iota(m+1)$, where $\\iota(m+1)$ is the canonical natural of $m+1$ in $\\mathbb R$ and is positive because $m+1\\ge1$.",
+            "locator": "Alphabeta Math, item ex-polynomial-integrals-by-the-ftc, Example, first paragraph and display. The mathematical assertion is classified as theorem in this two-kind schema.",
+            "url": "https://alphabetamath.cc/item/ex-polynomial-integrals-by-the-ftc"
+          },
+          "deps": [],
+          "external": [
+            "MathlibPowerIntegral"
+          ]
+        },
+        {
+          "id": "ContinuousNonnegativeZeroIntegral",
+          "title": "A continuous nonnegative function with zero integral vanishes",
+          "kind": "theorem",
+          "main": false,
+          "article": null,
+          "portal": {
+            "statement": "Let $a<b$ be reals and let $f:[a,b]\\to\\mathbb R$ be continuous on $[a,b]$, with $f(x)\\ge0$ for every $x\\in[a,b]$ and $\\int_a^b f=0$. Then $f(x)=0$ for every $x\\in[a,b]$.",
+            "locator": "Alphabeta Math, item thm-nonnegative-continuous-with-zero-integral-vanishes, Statement, first paragraph and displays; linked foundational titles omitted without changing hypotheses.",
+            "url": "https://alphabetamath.cc/item/thm-nonnegative-continuous-with-zero-integral-vanishes"
+          },
+          "deps": [],
+          "external": [
+            "MathlibPositiveContinuousIntegral"
+          ]
+        },
+        {
+          "id": "FiniteRankSchurBialternant",
+          "title": "Finite-rank Schur polynomial from bialternants",
+          "kind": "definition",
+          "main": false,
+          "article": null,
+          "portal": {
+            "statement": "For a partition $\\lambda$ and an integer $N\\ge\\ell(\\lambda)$, pad $\\lambda$ with zero parts to length $N$ and set $\\delta_N=(N-1,N-2,\\ldots,0)$. Define the alternating polynomial $a_{\\lambda+\\delta_N}(x_1,\\ldots,x_N):=\\det(x_i^{\\lambda_j+N-j})_{1\\le i,j\\le N}$, and define $a_{\\delta_N}$ by the same formula with $\\lambda=\\varnothing$. The finite-rank Schur polynomial is $s_\\lambda(x_1,\\ldots,x_N):=a_{\\lambda+\\delta_N}(x_1,\\ldots,x_N)/a_{\\delta_N}(x_1,\\ldots,x_N)$. For $0\\le N<\\ell(\\lambda)$, define $s_\\lambda(x_1,\\ldots,x_N):=0$. Thus a component is specified at every rank, including rank zero; empty determinants have value $1$.",
+            "locator": "Alphabeta Math, item def-stable-schur-function-by-bialternants, Definition, finite-rank component paragraphs preceding “Well-definedness and stability.” Only this explicitly stated finite-rank component is selected; no stable inverse-limit theorem is asserted as supplied by a finite-alphabet declaration.",
+            "url": "https://alphabetamath.cc/item/def-stable-schur-function-by-bialternants"
+          },
+          "deps": [],
+          "external": [
+            "TauCetiSchurBialternant"
+          ]
+        }
+      ],
+      "external": [
+        {
+          "id": "MathlibBinomialExpansion",
+          "repository": "https://github.com/leanprover-community/mathlib4",
+          "revision": "048fffa1dbcd080d3058fab41d8c188168595c22",
+          "license": "Apache-2.0",
+          "declaration": "add_pow.{u_1} {R : Type u_1} [CommSemiring R] (x y : R) (n : ℕ) :\n  (x + y) ^ n = ∑ m ∈ Finset.range (n + 1), x ^ m * y ^ (n - m) * ↑(n.choose m)",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/048fffa1dbcd080d3058fab41d8c188168595c22/Mathlib/Data/Nat/Choose/Sum.lean#L76",
+          "usage": "Import Mathlib.Data.Nat.Choose.Sum. Direct real specialization covers RealBinomialTheorem. Reuse its genuinely generic CommSemiring signature over ℚ in FirstDifferingChargeEqualsFirstDifferingShiftedMoment; the real-only portal theorem is not being treated as a rational theorem. Finite summation and coefficient cancellation still need local proofs. Exact type replayed under Lean v4.36.0-rc2 using existing compiled artifacts; axiom output is [propext, Classical.choice, Quot.sound]."
+        },
+        {
+          "id": "MathlibPowerIntegral",
+          "repository": "https://github.com/leanprover-community/mathlib4",
+          "revision": "048fffa1dbcd080d3058fab41d8c188168595c22",
+          "license": "Apache-2.0",
+          "declaration": "integral_pow {a b : ℝ} (n : ℕ) : ∫ (x : ℝ) in a..b, x ^ n = (b ^ (n + 1) - a ^ (n + 1)) / (↑n + 1)",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/048fffa1dbcd080d3058fab41d8c188168595c22/Mathlib/Analysis/SpecialFunctions/Integrals/Basic.lean#L173",
+          "usage": "Import Mathlib.Analysis.SpecialFunctions.Integrals.Basic. Directly gives all real endpoints and natural exponents, stronger than UnitIntervalPowerIntegral; the unit-interval specialization is replayed in MinimalConnections.lean. In HingeMomentIntegralIdentity use the general endpoint formula after splitting at x and proving the positive part vanishes on [x,M]; then use finite-sum integral linearity. The hinge splitting is not already this theorem. Integrals are mathlib Lebesgue/Bochner interval integrals; their continuous-integrand interpretation agrees with the source Riemann integral, but this check does not construct a Darboux-integral equivalence. Exact type replayed under Lean v4.36.0-rc2 using existing compiled artifacts; axiom output is [propext, Classical.choice, Quot.sound]."
+        },
+        {
+          "id": "MathlibPositiveContinuousIntegral",
+          "repository": "https://github.com/leanprover-community/mathlib4",
+          "revision": "048fffa1dbcd080d3058fab41d8c188168595c22",
+          "license": "Apache-2.0",
+          "declaration": "intervalIntegral.integral_pos {f : ℝ → ℝ} {a b : ℝ} (hab : a < b) (hfc : ContinuousOn f (Set.Icc a b))\n  (hle : ∀ x ∈ Set.Ioc a b, 0 ≤ f x) (hlt : ∃ c ∈ Set.Icc a b, 0 < f c) : 0 < ∫ (x : ℝ) in a..b, f x",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/048fffa1dbcd080d3058fab41d8c188168595c22/Mathlib/MeasureTheory/Integral/IntervalIntegral/Basic.lean#L1400",
+          "usage": "Import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic. With a<b, continuity on Icc, nonnegativity on Ioc and a positive value in Icc, gives the strict positivity needed for qH. The contrapositive zero-integral specialization with nonnegativity on all Icc is replayed in MinimalConnections.lean. This only supplies positivity after the separating polynomial and a nonzero point have been constructed; it does not supply the finite sign-component construction. Source Riemann versus Lean interval-integral interpretation has the same continuous-integrand qualification as MathlibPowerIntegral. Exact type replayed under Lean v4.36.0-rc2 using existing compiled artifacts; axiom output is [propext, Classical.choice, Quot.sound]."
+        },
+        {
+          "id": "TauCetiFrobeniusExpansion",
+          "repository": "https://github.com/TauCetiProject/TauCeti",
+          "revision": "b2350004c40546f72a9ed4f47921b94b9517174e",
+          "license": "Apache-2.0",
+          "declaration": "TauCeti.psumPart_eq_sum_spechtCharValue_smul_schurPoly.{u_1, u_2} {n : ℕ} {σ : Type u_1} [Fintype σ] (R : Type u_2)\n  [CommRing R] (ρ : n.Partition) :\n  MvPolynomial.psumPart σ R ρ = ∑ l, TauCeti.spechtCharValue l ρ • TauCeti.schurPoly σ R l",
+          "url": "https://github.com/TauCetiProject/TauCeti/blob/b2350004c40546f72a9ed4f47921b94b9517174e/TauCeti/RepresentationTheory/Symmetric/FrobeniusCharacteristic.lean#L176",
+          "usage": "Import TauCeti.RepresentationTheory.Symmetric.FrobeniusCharacteristic. Direct finite-alphabet Frobenius expansion, with Fintype σ and CommRing R explicitly required. Use with a sufficiently large finite alphabet, multiply by the staircase alternant and extract the beta-exponent coefficient. This is the selected compiled route for FrobeniusSingleCycleFormula. It does not itself state the single-cycle Laurent formula or its normalization. Exact type replayed under Lean v4.36.0-rc2 using existing compiled artifacts; axiom output is [propext, Classical.choice, Quot.sound]."
+        },
+        {
+          "id": "TauCetiSchurBialternant",
+          "repository": "https://github.com/TauCetiProject/TauCeti",
+          "revision": "b2350004c40546f72a9ed4f47921b94b9517174e",
+          "license": "Apache-2.0",
+          "declaration": "TauCeti.schurPoly_mul_alternant.{u_1, u_2} {R : Type u_1} [CommRing R] {σ : Type u_2} [Fintype σ] {n : ℕ}\n  (μ : n.Partition) (hμ : (YoungDiagram.ofPartition μ).colLen 0 ≤ Fintype.card σ) :\n  TauCeti.schurPoly σ R μ *\n      (MvPolynomial.rename ⇑(Fintype.equivFin σ).symm)\n        (TauCeti.alternant (Fin (Fintype.card σ)) R fun j => Fintype.card σ - 1 - ↑j) =\n    (MvPolynomial.rename ⇑(Fintype.equivFin σ).symm)\n      (TauCeti.alternant (Fin (Fintype.card σ)) R fun j => (YoungDiagram.ofPartition μ).betaNumber (Fintype.card σ) ↑j)",
+          "url": "https://github.com/TauCetiProject/TauCeti/blob/b2350004c40546f72a9ed4f47921b94b9517174e/TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/Bialternant.lean#L311",
+          "usage": "Import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Bialternant. Directly supplies the multiplication identity of the finite-rank component in FiniteRankSchurBialternant when row count ≤ alphabet cardinality. This is polynomial divisibility, not division by a possibly zero evaluated Vandermonde. The definition item selects only the finite-rank source component; no stable inverse-limit or arbitrary-alphabet claim is inferred. Exact type replayed under Lean v4.36.0-rc2 using existing compiled artifacts; axiom output is [propext, Classical.choice, Quot.sound]."
+        },
+        {
+          "id": "TauCetiAlternantCoefficient",
+          "repository": "https://github.com/TauCetiProject/TauCeti",
+          "revision": "b2350004c40546f72a9ed4f47921b94b9517174e",
+          "license": "Apache-2.0",
+          "declaration": "TauCeti.coeff_alternant.{u_1, u_2} {σ : Type u_1} [Fintype σ] [DecidableEq σ] {R : Type u_2} [CommRing R] (α : σ → ℕ)\n  (d : σ →₀ ℕ) : (TauCeti.alternant σ R α).coeff d = ∑ τ with ⇑d ∘ ⇑τ = α, ↑↑(Equiv.Perm.sign τ)",
+          "url": "https://github.com/TauCetiProject/TauCeti/blob/b2350004c40546f72a9ed4f47921b94b9517174e/TauCeti/RingTheory/MvPolynomial/Symmetric/Alternant.lean#L114",
+          "usage": "Import TauCeti.RingTheory.MvPolynomial.Symmetric.Alternant. Direct permutation-sign coefficient formula, requiring finite decidable alphabet and a commutative coefficient ring. Use in the selected finite coefficient extraction for FrobeniusSingleCycleFormula. Multinomial expansion, the factorial determinant, its dimension specialization and the rational-function coefficient conversion remain local authoring obligations. Exact type replayed under Lean v4.36.0-rc2 using existing compiled artifacts; axiom output is [propext, Classical.choice, Quot.sound]."
+        },
+        {
+          "id": "TauCetiComplexSpecht",
+          "repository": "https://github.com/TauCetiProject/TauCeti",
+          "revision": "b2350004c40546f72a9ed4f47921b94b9517174e",
+          "license": "Apache-2.0",
+          "declaration": "TauCeti.spechtModuleℂ {n : ℕ} (μ : n.Partition) : FDRep ℂ (Equiv.Perm (Fin n))",
+          "url": "https://github.com/TauCetiProject/TauCeti/blob/b2350004c40546f72a9ed4f47921b94b9517174e/TauCeti/RepresentationTheory/Symmetric/Specht/Complex.lean#L92",
+          "usage": "Import TauCeti.RepresentationTheory.Symmetric.Specht.Complex. Use this existing complex Specht representation, defined as scalar extension of the rational Specht module, as S^λ when defining the trace of the actual cycle class sum. This keeps the charge a trace of a representation, not a free parameter. Exact type replayed under Lean v4.36.0-rc2 using existing compiled artifacts; axiom output is [propext, Classical.choice, Quot.sound]."
+        },
+        {
+          "id": "TauCetiComplexCharacter",
+          "repository": "https://github.com/TauCetiProject/TauCeti",
+          "revision": "b2350004c40546f72a9ed4f47921b94b9517174e",
+          "license": "Apache-2.0",
+          "declaration": "TauCeti.character_spechtModuleℂ_intCast {n : ℕ} (μ : n.Partition) (σ : Equiv.Perm (Fin n)) :\n  (TauCeti.spechtModuleℂ μ).character σ = ↑(TauCeti.spechtChar μ σ)",
+          "url": "https://github.com/TauCetiProject/TauCeti/blob/b2350004c40546f72a9ed4f47921b94b9517174e/TauCeti/RepresentationTheory/Symmetric/Specht/Complex.lean#L111",
+          "usage": "Import TauCeti.RepresentationTheory.Symmetric.Specht.Complex. Directly identifies the actual complex Specht character with the integer character used in the compiled Frobenius expansion. This closes the ℚ-versus-ℂ character-value connection without reconstructing the existing base-change proof. Summing over the actual cycle class and its size is a separate obligation in FrobeniusSingleCycleFormula. Exact type replayed under Lean v4.36.0-rc2 using existing compiled artifacts; axiom output is [propext, Classical.choice, Quot.sound]."
+        },
+        {
+          "id": "TauCetiComplexDimension",
+          "repository": "https://github.com/TauCetiProject/TauCeti",
+          "revision": "b2350004c40546f72a9ed4f47921b94b9517174e",
+          "license": "Apache-2.0",
+          "declaration": "TauCeti.finrank_spechtModuleℂ {n : ℕ} (μ : n.Partition) :\n  Module.finrank ℂ ↑(TauCeti.spechtModuleℂ μ).V = Module.finrank ℚ ↑(TauCeti.spechtModule μ).V",
+          "url": "https://github.com/TauCetiProject/TauCeti/blob/b2350004c40546f72a9ed4f47921b94b9517174e/TauCeti/RepresentationTheory/Symmetric/Specht/Complex.lean#L116",
+          "usage": "Import TauCeti.RepresentationTheory.Symmetric.Specht.Complex. Directly transports the normalization dimension from the rational Specht module to the actual complex representation in FrobeniusSingleCycleFormula; combine with the existing character-at-identity and positivity results. Exact type replayed under Lean v4.36.0-rc2 using existing compiled artifacts; axiom output is [propext, Classical.choice, Quot.sound]."
+        },
+        {
+          "id": "TauCetiComplexSimple",
+          "repository": "https://github.com/TauCetiProject/TauCeti",
+          "revision": "b2350004c40546f72a9ed4f47921b94b9517174e",
+          "license": "Apache-2.0",
+          "declaration": "TauCeti.instSimpleSpechtModuleℂ {n : ℕ} (μ : n.Partition) : CategoryTheory.Simple (TauCeti.spechtModuleℂ μ)",
+          "url": "https://github.com/TauCetiProject/TauCeti/blob/b2350004c40546f72a9ed4f47921b94b9517174e/TauCeti/RepresentationTheory/Symmetric/Specht/Complex.lean#L177",
+          "usage": "Import TauCeti.RepresentationTheory.Symmetric.Specht.Complex. Supplies simplicity of the selected complex Specht object. Retains the irreducible-representation meaning of the article charge endpoint. Centrality of the cycle class sum and its scalar interpretation still need to be connected locally; simplicity alone is not that calculation. Exact type replayed under Lean v4.36.0-rc2 using existing compiled artifacts; axiom output is [propext, Classical.choice, Quot.sound]."
+        },
+        {
+          "id": "TauCetiCharacterAtClass",
+          "repository": "https://github.com/TauCetiProject/TauCeti",
+          "revision": "b2350004c40546f72a9ed4f47921b94b9517174e",
+          "license": "Apache-2.0",
+          "declaration": "TauCeti.spechtCharValue_eq_spechtChar {n : ℕ} (μ ν : n.Partition) {σ : Equiv.Perm (Fin n)}\n  (hσ : ConjClasses.mk σ = (TauCeti.partitionEquivConjClasses n) ν) :\n  TauCeti.spechtCharValue μ ν = TauCeti.spechtChar μ σ",
+          "url": "https://github.com/TauCetiProject/TauCeti/blob/b2350004c40546f72a9ed4f47921b94b9517174e/TauCeti/RepresentationTheory/Symmetric/Specht/Character.lean#L177",
+          "usage": "Import TauCeti.RepresentationTheory.Symmetric.Specht.Character. Use for ρ=(k,1^(n-k)) only after proving the displayed conjugacy-class equality for an actual representative. This connects the finite Frobenius expansion coefficient to the complex character via TauCetiComplexCharacter; do not omit hσ. Exact type replayed under Lean v4.36.0-rc2 using existing compiled artifacts; axiom output is [propext, Classical.choice, Quot.sound]."
+        },
+        {
+          "id": "TauCetiCharacterDimension",
+          "repository": "https://github.com/TauCetiProject/TauCeti",
+          "revision": "b2350004c40546f72a9ed4f47921b94b9517174e",
+          "license": "Apache-2.0",
+          "declaration": "TauCeti.spechtChar_one {n : ℕ} (μ : n.Partition) :\n  TauCeti.spechtChar μ 1 = ↑(Module.finrank ℚ ↑(TauCeti.spechtModule μ).V)",
+          "url": "https://github.com/TauCetiProject/TauCeti/blob/b2350004c40546f72a9ed4f47921b94b9517174e/TauCeti/RepresentationTheory/Symmetric/Specht/Character.lean#L124",
+          "usage": "Import TauCeti.RepresentationTheory.Symmetric.Specht.Character. Direct character-at-identity formula used for the dimension normalization in FrobeniusSingleCycleFormula. The cast is into ℤ; combine explicitly with the complex dimension theorem. Exact type replayed under Lean v4.36.0-rc2 using existing compiled artifacts; axiom output is [propext, Classical.choice, Quot.sound]."
+        },
+        {
+          "id": "TauCetiPositiveDimension",
+          "repository": "https://github.com/TauCetiProject/TauCeti",
+          "revision": "b2350004c40546f72a9ed4f47921b94b9517174e",
+          "license": "Apache-2.0",
+          "declaration": "TauCeti.spechtChar_one_pos {n : ℕ} (μ : n.Partition) : 0 < TauCeti.spechtChar μ 1",
+          "url": "https://github.com/TauCetiProject/TauCeti/blob/b2350004c40546f72a9ed4f47921b94b9517174e/TauCeti/RepresentationTheory/Symmetric/Specht/Character.lean#L128",
+          "usage": "Import TauCeti.RepresentationTheory.Symmetric.Specht.Character. Directly supplies positive integer dimension, including empty-shape boundary cases; cast nonzeroness into ℚ and ℂ before division by the Specht dimension in FrobeniusSingleCycleFormula. Exact type replayed under Lean v4.36.0-rc2 using existing compiled artifacts; axiom output is [propext, Classical.choice, Quot.sound]."
+        },
+        {
+          "id": "TauCetiBetaStrictAnti",
+          "repository": "https://github.com/TauCetiProject/TauCeti",
+          "revision": "b2350004c40546f72a9ed4f47921b94b9517174e",
+          "license": "Apache-2.0",
+          "declaration": "YoungDiagram.strictAnti_betaNumber (μ : YoungDiagram) (r : ℕ) : StrictAnti fun j => μ.betaNumber r ↑j",
+          "url": "https://github.com/TauCetiProject/TauCeti/blob/b2350004c40546f72a9ed4f47921b94b9517174e/TauCeti/Combinatorics/Young/BetaNumbers.lean#L110",
+          "usage": "Import TauCeti.Combinatorics.Young.BetaNumbers. Direct strict decrease on Fin d. For KempChargeSeparationBound use β_j=rowLen(j)+d-1-j with zero-based j; casting to ℝ and subtracting d gives article a_i=λ_i-i with one-based i=j+1. Do not identify the different indexing conventions definitionally. Exact type replayed under Lean v4.36.0-rc2 using existing compiled artifacts; axiom output is [propext, Classical.choice, Quot.sound]."
+        },
+        {
+          "id": "TauCetiBetaSum",
+          "repository": "https://github.com/TauCetiProject/TauCeti",
+          "revision": "b2350004c40546f72a9ed4f47921b94b9517174e",
+          "license": "Apache-2.0",
+          "declaration": "YoungDiagram.sum_betaNumber (μ : YoungDiagram) {r : ℕ} (hμ : μ.colLen 0 ≤ r) :\n  ∑ j, μ.betaNumber r ↑j = μ.card + ∑ j, (r - 1 - ↑j)",
+          "url": "https://github.com/TauCetiProject/TauCeti/blob/b2350004c40546f72a9ed4f47921b94b9517174e/TauCeti/Combinatorics/Young/BetaNumbers.lean#L148",
+          "usage": "Import TauCeti.Combinatorics.Young.BetaNumbers. With the full row-count bound, gives the equal-sum property of the beta lists of two partitions of n. Cast to ℝ and subtract the common d to obtain the article shifted-row sums. Application at arbitrary padding requires supplying the row bound, not just choosing an arbitrary Fin type. Exact type replayed under Lean v4.36.0-rc2 using existing compiled artifacts; axiom output is [propext, Classical.choice, Quot.sound]."
+        },
+        {
+          "id": "TauCetiBetaRecovery",
+          "repository": "https://github.com/TauCetiProject/TauCeti",
+          "revision": "b2350004c40546f72a9ed4f47921b94b9517174e",
+          "license": "Apache-2.0",
+          "declaration": "YoungDiagram.eq_of_betaNumber_eq {μ : YoungDiagram} {r : ℕ} {ν : YoungDiagram} (hμ : μ.colLen 0 ≤ r)\n  (hν : ν.colLen 0 ≤ r) (h : ∀ i < r, μ.betaNumber r i = ν.betaNumber r i) : μ = ν",
+          "url": "https://github.com/TauCetiProject/TauCeti/blob/b2350004c40546f72a9ed4f47921b94b9517174e/TauCeti/Combinatorics/Young/BetaNumbers.lean#L99",
+          "usage": "Import TauCeti.Combinatorics.Young.BetaNumbers. Contraposition supplies distinct beta lists in KempChargeSeparationBound, provided both diagrams have at most d rows. The same bound ensures zero rows outside d, so this finite result suffices for these padded finite partitions; it is not an arbitrary-type result. Exact type replayed under Lean v4.36.0-rc2 using existing compiled artifacts; axiom output is [propext, Classical.choice, Quot.sound]."
+        }
+      ],
+      "investigation": {
+        "status": "Coverage proposal complete; article endpoint formalization remains incomplete. No claim of native Step 3 or Step 4 completion.",
+        "scope": {
+          "main_results": 13,
+          "intermediates": 4,
+          "explicit_additional_portal_results": [],
+          "article_inventory_policy": "Every context.articleResults object is preserved byte-for-byte as a parsed article object with the same ID and title, all main=true and kind=theorem, including unnumbered identities, examples, normalization correction and the finite reported check. The context portal URL is the article TeX, not an additional Alphabeta result. Authorization to consult Xiao is not an instruction to add unrelated Mackey theorems.",
+          "writes": "Temporary workspace only; no remote writes, pushes, publishing, upstream rebuilds, or agent spawning."
+        },
+        "existing_repository": {
+          "directory": "/home/lazyinspirit/Projects/kemp-casimir-separation-lean",
+          "repository": "https://github.com/Alphabeta-Math/kemp-casimir-separation-lean",
+          "head": "bf403d994a2a5f1576264a000e922718baebceb6",
+          "inspected_first": [
+            "AGENTS.md",
+            "lean-toolchain",
+            "lakefile.toml",
+            "lake-manifest.json",
+            "Proofs.lean",
+            "EXTERNAL_PROOFS.md",
+            "state.json",
+            "paper/",
+            "evidence/research/"
+          ],
+          "registered_results": 0,
+          "finding": "Proofs.lean contains only the generated-import comment; state.json translations and proved maps are empty and complete=false. EXTERNAL_PROOFS.md says no proofs used yet. Existing uncommitted research files were read without modification. There is no completed endpoint to reconstruct.",
+          "local_helper": {
+            "declaration": "KempDraft.crossing_indices",
+            "source": "evidence/research/CheckedAffineKernel.lean",
+            "full_source": "import Mathlib.Data.Real.Basic\nimport Mathlib.Tactic\n\nnamespace KempDraft\n\n/-- Local algebraic kernel of Proposition 1's two-sample step.\nThis helper is not a formalization of the full conjecture. -/\ntheorem crossing_indices {j k : ℕ} {t u A B : ℝ}\n    (htu : u < t)\n    (hleft : (j : ℝ) * t - (k : ℝ) * t < A - B)\n    (hright : A - B < (j : ℝ) * u - (k : ℝ) * u) : j < k := by\n  by_contra h\n  have hkj : k ≤ j := Nat.le_of_not_gt h\n  have hkjR : (k : ℝ) ≤ (j : ℝ) := by exact_mod_cast hkj\n  have hprod : 0 ≤ ((j : ℝ) - (k : ℝ)) * (t - u) :=\n    mul_nonneg (sub_nonneg.mpr hkjR) (sub_nonneg.mpr htu.le)\n  nlinarith\n\n#print axioms crossing_indices\nend KempDraft\n",
+            "reuse": "The existing exact helper is copied unchanged into this temporary workspace and independently replayed at the pinned versions. It closes only the affine j<k algebra after the inequalities and u<t are established; it does not prove the maximizing-prefix or sign claims. Place or import this existing helper inside the proof of OppositeSamplesMaximizerOrdering; do not claim registered endpoint credit.",
+            "import_modules": [
+              "Mathlib.Data.Real.Basic",
+              "Mathlib.Tactic"
+            ],
+            "receipt": "CheckedAffineKernel.log",
+            "warning": "Mathlib.Data.Real.Basic is deprecated in favor of Mathlib.Basic.Real.Basic, but the supplied exact source still compiles."
+          }
+        },
+        "source_reading": {
+          "article": {
+            "pdf_pages": 6,
+            "pdf_sha256": "a202a0587c5d048dd6884b55b2e09ba23f96d7db33df6a2ee40854c3b34e362b",
+            "tex_sha256": "e19304a079a0f9516722b477cb8dbd4748321a92dc191760424151989d526692",
+            "method": "Read all 340 TeX lines and all six PDF pages via PyMuPDF text extraction, retained as article-pdf.txt. pdftotext is unavailable; PyMuPDF successfully read the actual PDF.",
+            "url": "https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/raw/main/paper/kemp-casimir-separation.pdf"
+          },
+          "reports_read": [
+            "paper/source-status-and-corrections.txt",
+            "evidence/research/character-bridge.txt",
+            "evidence/research/proof-geometry.txt",
+            "evidence/research/alternant-route-supplement.txt",
+            "evidence/research/final-english-audit.txt",
+            "evidence/research/CheckAlternantRoute.lean",
+            "evidence/research/CheckAlternantRoute.log",
+            "evidence/research/CheckedAffineKernel.lean",
+            "evidence/research/counterexample-testing/REPORT.md",
+            "evidence/research/counterexample-testing/PORTABILITY.txt",
+            "evidence/research/english-source-freeze.json",
+            "evidence/research/source-fetch-receipts.json",
+            "evidence/research/source-hashes.json"
+          ],
+          "limits": "The independent reports are prior research evidence, not this worker’s proof receipts. This worker did not reread Kemp, Lassalle, Xiao or the author slides in full, did not rerun the 341,967,682-pair search, and does not adopt prior reports’ worldwide novelty/status conclusions as freshly verified. The local article and its correction record suffice for the inventoried source assertions.",
+          "portal": "Direct item pages used by all four intermediates returned HTTP 200 and their statements were read. The Research Portal index at https://alphabetamath.cc/research-portal was read; its nine listed collections contain no Kemp charge-separation collection. Targeted sign-change, Frobenius and Kemp searches found no article counterpart, so all main.portal values are null. This is a bounded search, not a claim about unpublished portal content.",
+          "resolved_access_issue": "The obsolete /special-topics-in-representation-theory/frobenius-characteristic-and-the-symmetric-group-character-dictionary URL returned 404. Its current /symmetric-groups-and-symmetric-functions/ URL and direct item pages were accessible; no required source reading remains unresolved. No statement was inferred from the failed page.",
+          "other_portal_sources_inspected": [
+            {
+              "url": "https://alphabetamath.cc/item/thm-frobenius-characteristic-sends-specht-characters-to-schur-functions",
+              "finding": "Exact complex Specht characteristic statement read; not selected as an extra prerequisite because its full stable-ring formalization is unnecessary for the finite coefficient route."
+            },
+            {
+              "url": "https://alphabetamath.cc/item/cor-irreducible-symmetric-group-character-values-are-power-sum-coefficients",
+              "finding": "Exact χ^λ(ρ)=⟨s_λ,p_ρ⟩_H and s_λ=Σχ^λ(ρ)p_ρ/z_ρ statement read. Not added: the installed finite-alphabet expansion can be applied directly at FrobeniusSingleCycleFormula without introducing a stable Hall-inner-product endpoint."
+            }
+          ]
+        },
+        "versions_and_verification": {
+          "lean": "leanprover/lean4:v4.36.0-rc2",
+          "mathlib": "048fffa1dbcd080d3058fab41d8c188168595c22",
+          "TauCeti": "b2350004c40546f72a9ed4f47921b94b9517174e",
+          "method": "Read-only git HEAD/status confirms clean source trees at both pins. Used the explicit pinned Lean binary with LEAN_PATH assembled from the existing packages’ .lake/build/lib/lean directories. Only #check/#print axioms and the two minimal analytic specializations plus the existing affine helper were compiled in the temporary workspace. No lake build, lake update, cache fetch, or upstream recompilation was run.",
+          "remote_confirmation": "Pinned raw GitHub sources for mathlib Integrals/Basic.lean and TauCeti FrobeniusCharacteristic.lean and Specht/Complex.lean were successfully fetched as an additional provenance check. Other declaration locations are from the clean local pinned checkouts. Every ledger URL is an immutable GitHub commit/line permalink.",
+          "allowed_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "receipts": [
+            {
+              "source": "CheckCoverage.lean",
+              "source_sha256": "b055fb1d65cc73634bee0f4d6ab98025801436e7ee867c07510cb3efa56f44b4",
+              "log": "CheckCoverage.log",
+              "log_sha256": "ed75f8ae2c4fd172adc96c643404d08a1ec7175200a94b3a97e0ae105a530963",
+              "exit_code": 0
+            },
+            {
+              "source": "CheckComplex.lean",
+              "source_sha256": "589d8926bcba56513d5293fc1d845499e1ea14fe0a4a3022ceddd6775809ebb6",
+              "log": "CheckComplex.log",
+              "log_sha256": "6339bff21fcfecd7197aff98a14f0dcaf633790434992cea4a91b0aa4c671505",
+              "exit_code": 0
+            },
+            {
+              "source": "MinimalConnections.lean",
+              "source_sha256": "4f43c28621910b97a747cfe69b10a4f6ee062b690f20d387552722fe3b3c773f",
+              "log": "MinimalConnections.log",
+              "log_sha256": "30fe50af756696a2ca596a9a513089f02feecb85636d02c6cf9d1d1dd6a06eb6",
+              "exit_code": 0
+            },
+            {
+              "source": "CheckedAffineKernel.lean",
+              "source_sha256": "76337c5f8a101279b71747a0a4a1387fa6cf2dc0b978d74a9c9851cc98a10cdb",
+              "log": "CheckedAffineKernel.log",
+              "log_sha256": "d538c7d677cf63dfc3338dfb9f0a96a65a006de61160672ec048d7a06c2c7a89",
+              "exit_code": 0
+            }
+          ],
+          "initial_diagnostic": "The first CheckCoverage run mistakenly asked for intervalIntegral.integral_pow, which is not a declaration in this pin. Source inspection located the global integral_pow; the saved final file/log uses the correct name and passes. No unverified declaration is retained in external.",
+          "proof_credit": "The receipts verify supplier types and minimal adapters only. They do not complete any of the 13 inventoried endpoints and have not been registered in the project workflow."
+        },
+        "repository_reputation_and_search": [
+          {
+            "repository": "https://github.com/leanprover-community/mathlib4",
+            "revision": "048fffa1dbcd080d3058fab41d8c188168595c22",
+            "license": "Apache-2.0",
+            "assessment": "Established community mathematical library; primary supplier already pinned and compiled in the project. License file and relevant source headers were checked.",
+            "searched": "Local rg searches in combinatorics, convexity/majorization and formal power-series modules, plus exact integral/binomial declarations. No exact general real-list variation-contraction or s+2 moment-separation supplier was identified in this bounded search. Basic inequalities, finite sums, continuity, polynomials and interval integration are reusable infrastructure; they do not erase the local combinatorial obligations."
+          },
+          {
+            "repository": "https://github.com/TauCetiProject/TauCeti",
+            "revision": "b2350004c40546f72a9ed4f47921b94b9517174e",
+            "license": "Apache-2.0",
+            "assessment": "Established downstream Lean library already admitted as a project dependency. Live repository metadata describes AI implementation/review with human roadmaps/review rubrics and reports 353 stars and 256 forks. Popularity is contextual only; exact compiled declarations and axiom checks are the proof evidence. License file and source headers were checked.",
+            "searched": "Exact source and compiled modules for FrobeniusCharacteristic, Schur/Bialternant, Symmetric/Alternant, Specht/Character, Specht/Complex and Young/BetaNumbers. Additional MurnaghanNakayama/HookLength source leads are recorded in the retained research audit, but these modules lack installed compiled outputs and are not ledger suppliers here. The compiled alternant route avoids rebuilding them.",
+            "new_connection": "Specht/Complex.olean is installed. character_spechtModuleℂ_intCast and finrank_spechtModuleℂ were newly replayed successfully, so the actual complex versus rational character/dimension connection is supplied; do not reconstruct it or leave it as an assumed bridge."
+          },
+          {
+            "repository": "https://github.com/leanprover-community/physlib",
+            "revision": "1b49d81f276190985bdbfa272af364e2db43965d",
+            "license": "Apache-2.0",
+            "assessment": "Established community physics library, formerly reached through HEPLean/PhysLean; current metadata reports 919 stars. GitHub tree contains 1,720 Lean files.",
+            "compatibility": "Current pin uses Lean v4.36.0 and mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842, not the project’s v4.36.0-rc2 / 048fffa1 pin. No direct import compatibility or compiled verification is claimed.",
+            "search": "Read pinned tree, lean-toolchain, lake-manifest and license. GitHub repository code searches Specht, BPS, Jucys, Kemp returned no matches. Read the available Sl2/Casimir module: it concerns the sl₂ Casimir h²+2h+4fe on finite-dimensional modules, not symmetric-group single-cycle class sums. No used supplier found; no physicslib entry is put in external.",
+            "urls": [
+              "https://github.com/leanprover-community/physlib/blob/1b49d81f276190985bdbfa272af364e2db43965d/lean-toolchain",
+              "https://github.com/leanprover-community/physlib/blob/1b49d81f276190985bdbfa272af364e2db43965d/lake-manifest.json",
+              "https://github.com/leanprover-community/physlib/blob/1b49d81f276190985bdbfa272af364e2db43965d/PhyslibAlpha/Mathematics/RepresentationTheory/Sl2/Casimir.lean"
+            ]
+          },
+          {
+            "repository": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean",
+            "revision": "e365e037251b6961dd46aad7dd37066d28745dcf",
+            "license": null,
+            "assessment": "Owner-authorized primary formalization of Ian Xiao’s paper, rather than a broadly established general-purpose supplier. Live metadata reports one star and no root license; pinned tree shows only a third-party AxiomMath-Stacks license. Owner authorization to consult it does not establish a repository-wide reusable license.",
+            "compatibility": "Lean v4.36.0-rc2 matches, but its mathlib pin 65d730f7150f21fdfa32f3e73a3f549c1f96a0e9 differs. No compatible compiled Mackey package or successful adapter has been established here.",
+            "search": "Inspected the pinned tree/README and retained actual Lean sources, including the full public statements of FiniteParabolicClosure and ParabolicDoubleCosetRepresentatives with their imports. FiniteParabolicClosure concerns finitely supported block-symmetric subgroups of Perm Nat. ParabolicDoubleCosetRepresentatives requires X:Finset Nat and nonempty pairwise disjoint row/column block families covering X, and classifies double cosets of Perm X by matrices with the prescribed finite row and column sums. These are not arbitrary-type statements and do not assert the required Specht cycle-character formula. Generalized Mackey infrastructure is useful for a different diagrammatic derivation but is not a logical dependency of this article’s proof. Unused and license/compatibility-unverified candidates stay out of external.",
+            "urls": [
+              "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean/blob/e365e037251b6961dd46aad7dd37066d28745dcf/Proofs/FiniteParabolicClosure.lean#L8",
+              "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean/blob/e365e037251b6961dd46aad7dd37066d28745dcf/Proofs/ParabolicDoubleCosetRepresentatives.lean#L349"
+            ]
+          }
+        ],
+        "graph_coverage": {
+          "main_ids": [
+            "VariationContraction",
+            "PrefixEnvelopeIdentity",
+            "OppositeSamplesMaximizerOrdering",
+            "MomentSeparation",
+            "SeparatingPolynomialForHingeDifference",
+            "HingeMomentIntegralIdentity",
+            "FrobeniusSingleCycleFormula",
+            "FirstDifferingChargeEqualsFirstDifferingShiftedMoment",
+            "KempChargeSeparationBound",
+            "SharpChargeSeparationAtSizeSix",
+            "SharpChargeSeparationAtSizeEighty",
+            "ExactArithmeticChecksThroughSizeThirtyFive",
+            "CorrectedThirdCycleClassSumNormalization"
+          ],
+          "intermediate_ids": [
+            "RealBinomialTheorem",
+            "UnitIntervalPowerIntegral",
+            "ContinuousNonnegativeZeroIntegral",
+            "FiniteRankSchurBialternant"
+          ],
+          "count_rule": "For each main, follow deps recursively, count each non-main ID once, and stop at every other main. The count concerns selected intermediate items, not routine Lean lemmas or external declaration IDs. Reused source items have a single ID.",
+          "by_main": {
+            "VariationContraction": {
+              "intermediates": [],
+              "count": 0
+            },
+            "PrefixEnvelopeIdentity": {
+              "intermediates": [],
+              "count": 0
+            },
+            "OppositeSamplesMaximizerOrdering": {
+              "intermediates": [],
+              "count": 0
+            },
+            "MomentSeparation": {
+              "intermediates": [
+                "RealBinomialTheorem"
+              ],
+              "count": 1
+            },
+            "SeparatingPolynomialForHingeDifference": {
+              "intermediates": [
+                "ContinuousNonnegativeZeroIntegral"
+              ],
+              "count": 1
+            },
+            "HingeMomentIntegralIdentity": {
+              "intermediates": [
+                "UnitIntervalPowerIntegral"
+              ],
+              "count": 1
+            },
+            "FrobeniusSingleCycleFormula": {
+              "intermediates": [
+                "FiniteRankSchurBialternant"
+              ],
+              "count": 1
+            },
+            "FirstDifferingChargeEqualsFirstDifferingShiftedMoment": {
+              "intermediates": [],
+              "count": 0
+            },
+            "KempChargeSeparationBound": {
+              "intermediates": [],
+              "count": 0
+            },
+            "SharpChargeSeparationAtSizeSix": {
+              "intermediates": [],
+              "count": 0
+            },
+            "SharpChargeSeparationAtSizeEighty": {
+              "intermediates": [],
+              "count": 0
+            },
+            "ExactArithmeticChecksThroughSizeThirtyFive": {
+              "intermediates": [],
+              "count": 0
+            },
+            "CorrectedThirdCycleClassSumNormalization": {
+              "intermediates": [],
+              "count": 0
+            }
+          },
+          "acyclic": true,
+          "maximum_intermediates_per_main": 1,
+          "design": "The existing 13-result inventory already promotes the major proof steps to main results, so only four additional sourced items are needed. No artificial Mackey, stable symmetric-function, or unrelated physics prerequisites are inserted. Unprovided technical steps are explicitly left as local obligations within the affected existing endpoint."
+        },
+        "endpoint_obligations": {
+          "PrefixEnvelopeIdentity": "Formalize equal-length finite real lists (including d=0), weak decrease, prefixes j=0..d and positive-part sums. Prove that the positive indices form a prefix and the maximum is attained, including ties. No compiled exact declaration found.",
+          "OppositeSamplesMaximizerOrdering": "Reuse the exact existing crossing_indices helper after deriving both strict cross-prefix inequalities. Prove the same-index prefix-difference signs, handle both orientations by exchanging a,b, and retain every choice of maximizer.",
+          "VariationContraction": "Define zero-omitting sign changes equivalently by alternating subsequences, prove reversal invariance and subsequence monotonicity, and construct the strictly increasing maximizing-index chain. Do not add an equal-sum hypothesis: Proposition 1 has none.",
+          "SeparatingPolynomialForHingeDifference": "Prove the hinge difference is continuous, piecewise affine, nonzero and supported on [0,M] after translation. Finitely order nonzero components/sign blocks and choose roots in the zero gaps, including singleton gaps and nontrivial plateaus. Prove c≤s, qH≥0 everywhere and qH>0 on its nonzero set, then apply the verified continuous integral positivity. These are substantial local proofs, not supplied by integral_pos.",
+          "HingeMomentIntegralIdentity": "For 0≤x≤M and r:ℕ, split at x, rewrite max(x-t,0) on each interval, prove interval integrability, use the existing arbitrary-endpoint integral_pow and linearity, simplify the nonzero (r+1)(r+2) denominator, then sum over both finite lists. The vanishing conclusion additionally uses the article’s moment-agreement assumption for r≤s.",
+          "MomentSeparation": "Prove common translation preserves moments through s+2 by the real binomial theorem, preserves prefix differences/order/distinctness, and yields nonnegative lists. Combine the three existing main endpoints with finite polynomial integral linearity. Retain repeated entries and arbitrary finite real lists, not only strict integer partitions.",
+          "FrobeniusSingleCycleFormula": "This is the principal missing formal supplier. Required exact statement: for λ⊢n, d≥length(λ), 2≤k≤n, a_i=λ_i-i, Fλ(z)=∏(z-a_i)/(z+i), and the actual sum T_k of all permutations with one k-cycle and n-k fixed points, Tr_{TauCeti.spechtModuleℂ λ}(T_k)/dim = -(1/k²)[z^-1](z)_k Fλ(z-k)/Fλ(z). Existing compiled Frobenius expansion, bialternant and alternant coefficient facts are a promising route, not this theorem. Within this existing endpoint prove finite multinomial/factorial determinant coefficient extraction, the identity-class dimension specialization, normalized single-cycle ratio, actual class size (n)_k/k, and Laurent/partial-fraction coefficient conversion. The complex character and dimension connections are already supplied by the verified Complex module. No additional unverified premise or unconstrained charge definition is permitted.",
+          "FirstDifferingChargeEqualsFirstDifferingShiftedMoment": "Using the proved actual FrobeniusSingleCycleFormula, prove the finite formal coefficient comparison through degree m+1 over ℚ. Generic add_pow supplies binomial expansion over ℚ; first-coefficient preservation under the appropriate formal exponential or a direct finite coefficient recursion remains local. Maintain 2≤m≤n and agreement of every lower moment, including zero and one. No assumed character-moment bridge.",
+          "KempChargeSeparationBound": "Use actual partitions, common d=max(row lengths), verified beta-number strictness/sum/recovery with their bounds, then cast and subtract d to match one-based shifted rows. Prove prefix-difference equality, choose the least distinguishing degree, show nonzero internal prefix differences with zero endpoints imply s≤d-2, and d≤n for distinct equal-size partitions. Obtain 2≤k≤s+2 and k≤n for actual class-sum traces, the k_deg≤s+1 consequence and every admitted finite N. Cases n=0,1 have no distinct pair. Remains blocked by completion of its main dependencies, not replaced by a shifted-moment-only theorem.",
+          "SharpChargeSeparationAtSizeSix": "Prove the stated finite moments/sign changes and evaluate the actual class-sum eigenvalues 4 and -8 from the proved Frobenius formula or an exact existing character evaluation. Unequal moments alone do not prove the displayed absolute eigenvalues.",
+          "SharpChargeSeparationAtSizeEighty": "Prove the full displayed size-80 partition data, s=5, lower moment equalities and ΔP7=38,102,400, plus absolute actual T7 values 872,000 and -4,571,200. Exact rational arithmetic is appropriate after FrobeniusSingleCycleFormula; the comparison proposition only gives their difference.",
+          "ExactArithmeticChecksThroughSizeThirtyFive": "Preserve this inventoried main item as the reported finite verification, with its explicit evidence-not-general-proof qualification. Retained JSON reports the 341,967,682 total pairs, 340,799,198 second-moment automatic cases, 1,168,484 collisions and supplementary tests. No Lean proof or fresh rerun of those program executions is claimed. Translation review must distinguish a finite mathematical theorem (which can use MomentSeparation), finite enumeration/cardinality identities and certification of the specific historical checker output. The universal theorem must not be passed off as evidence that the reported program ran or that all supplementary arithmetic checks were formally certified.",
+          "CorrectedThirdCycleClassSumNormalization": "For n≥3, derive the exact t3=Σcells(content²)-binom(n,2) identity from the actual Frobenius main endpoint by finite coefficient calculation/telescoping; verify λ=(2,1) gives content-square sum 2 and trace-normalized charge -1. Retain the n-only constant and the fixed-size cancellation explanation. No verified exact t3 supplier was found in the searched compiled modules."
+        },
+        "completion_boundary": "This proposal concerns native Step 2 coverage and dependencies. All article main statements remain source-faithful; missing proofs and translation details are explicit. The coordinator must keep independent real-list endpoints moving while FrobeniusSingleCycleFormula is repaired, retain existing declarations, and stop after the owner-requested Step 4 audit before Step 5. No native workflow state was changed by this worker."
+      }
+    },
+    "translations": {
+      "PrefixEnvelopeIdentity": {
+        "type": "∀ (d : Nat) (a b : Fin d → Real),\n  Antitone a → Antitone b → ∀ (t : Real),\n  (Finset.sum (Finset.univ : Finset (Fin d))\n      (fun i : Fin d => Max.max (a i - t) (0 : Real)) =\n    Finset.sup' (Finset.univ : Finset (Fin (d + 1))) Finset.univ_nonempty\n      (fun j : Fin (d + 1) =>\n        Finset.sum\n          (Finset.filter (fun i : Fin d => Fin.val i < Fin.val j)\n            (Finset.univ : Finset (Fin d))) a -\n        (Fin.val j : Real) * t)) ∧\n  (Finset.sum (Finset.univ : Finset (Fin d))\n      (fun i : Fin d => Max.max (b i - t) (0 : Real)) =\n    Finset.sup' (Finset.univ : Finset (Fin (d + 1))) Finset.univ_nonempty\n      (fun j : Fin (d + 1) =>\n        Finset.sum\n          (Finset.filter (fun i : Fin d => Fin.val i < Fin.val j)\n            (Finset.univ : Finset (Fin d))) b -\n        (Fin.val j : Real) * t))",
+        "value": null,
+        "source": "article",
+        "sourceReason": "https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/raw/main/paper/kemp-casimir-separation.pdf#page=2; Article endpoint: §2, proof of Proposition 1, step 1, “Prefix envelopes,” p. 2, with §1 conventions and Proposition 1 standing hypotheses. Read the local six-page PDF, complete TeX, source-status-and-corrections.txt at input.defectReport, and relevant research audits. The report identifies no defect in this identity; no correction or portal substitution is needed. The two conjuncts retain the identities for both weakly decreasing lists of common length d. Fin d indexes article entries 1 through d by i+1; filtering Fin.val i < Fin.val j gives exactly the first j entries. Fin (d+1) includes every prefix j=0,...,d, so Finset.sup' is the nonempty finite maximum, including d=0. Max.max x 0 is the article positive part; Antitone means weak decrease, allowing ties. No equal-sum, distinctness, positivity, or nonempty-list hypothesis is added. H and s are contextual definitions unused in this identity. No material owner amendment affects this endpoint, and no source-access limitation or missing correction was encountered. The exact type was successfully elaborated as PrefixEnvelopeIdentity using existing compiled Mathlib and the required shared compilation slot; this checks the translation, not a proof of the theorem.",
+        "artifacts": [
+          "/home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/agent-work/translator-16a47b23-8d6a-47ad-b3cd-704258808baf/Check.lean",
+          "/home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/agent-work/translator-16a47b23-8d6a-47ad-b3cd-704258808baf/proposal.json"
+        ]
+      },
+      "RealBinomialTheorem": {
+        "type": "∀ (x y : Real) (n : Nat), (x + y) ^ n = Finset.sum (Finset.range (n + 1)) (fun k : Nat => (Nat.choose n k : Real) * x ^ k * y ^ (n - k))",
+        "value": null,
+        "source": "portal",
+        "sourceReason": "Alphabeta Math item thm-binomial-theorem, Statement and Facts & Assumptions [L2], https://alphabetamath.cc/item/thm-binomial-theorem. The selected item's article is null, so its supplied portal statement is authoritative. Natural powers preserve a^0 = 1, including a = 0; the natural-to-real cast represents ι; the range sum covers precisely k = 0,...,n with the usual recursive finite-sum meaning. The local paper/source-status-and-corrections.txt was read in full: its charge-normalization and cycle-index corrections do not affect this endpoint. No owner amendment applies. Reading limit: the portal statement was read from context.json without independently retrieving the live page. The exact type was verified as RealBinomialTheorem using existing compiled Mathlib and the required shared compilation slot.",
+        "artifacts": [
+          "/home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/agent-work/translator-481adb4c-df6c-44e9-a9d0-7cc4e93bf2c9/Check.lean"
+        ]
+      },
+      "UnitIntervalPowerIntegral": {
+        "type": "∀ (m : Nat), MeasureTheory.IntegrableOn (fun (x : Real) => x ^ m) (Set.Icc (0 : Real) (1 : Real)) MeasureTheory.volume ∧ intervalIntegral (fun (x : Real) => x ^ m) (0 : Real) (1 : Real) MeasureTheory.volume = (1 : Real) / ((m + 1 : Nat) : Real) ∧ (0 : Real) < ((m + 1 : Nat) : Real)",
+        "value": null,
+        "source": "portal",
+        "sourceReason": "Alphabeta Math, item ex-polynomial-integrals-by-the-ftc, Example, first paragraph and display: https://alphabetamath.cc/item/ex-polynomial-integrals-by-the-ftc. Since item.article is null, this translates the exact supplied item.portal statement; the assertion is a theorem despite the portal's Example label. Direct portal access returned HTTP 403, so independent page verification was unavailable. The local copy of input.defectReport, paper/source-status-and-corrections.txt, was read completely; its corrections do not affect this endpoint. No owner amendment applies. Integrability is stated on the closed unit interval, the denominator is the canonical natural cast, and its positivity is retained. Mathlib's volume interval integral agrees with the classical integral for this continuous polynomial. The complete statement was checked with a proof through the required shared compilation slot using existing compiled Mathlib outputs.",
+        "artifacts": [
+          "/home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/agent-work/translator-93529ca2-2ce7-40b5-bd3b-f5234f23c623/Check.lean"
+        ]
+      },
+      "ContinuousNonnegativeZeroIntegral": {
+        "type": "∀ (a b : Real) (f : Real → Real),\n      a < b →\n      ContinuousOn f (Set.Icc a b) →\n      (∀ x : Real, x ∈ Set.Icc a b → (0 : Real) ≤ f x) →\n      intervalIntegral f a b MeasureTheory.volume = (0 : Real) →\n      ∀ x : Real, x ∈ Set.Icc a b → f x = (0 : Real)",
+        "value": null,
+        "source": "portal",
+        "sourceReason": "Alphabeta Math, item thm-nonnegative-continuous-with-zero-integral-vanishes, Statement, first paragraph and displays (https://alphabetamath.cc/item/thm-nonnegative-continuous-with-zero-integral-vanishes). Selected because item.article is null; this translates the exact supplied item.portal statement. Every hypothesis and the closed-interval conclusion, including endpoints, is retained. The interval-domain function is represented by a real function with assumptions only on Set.Icc a b; its values outside that interval are unrestricted and immaterial. intervalIntegral uses Lebesgue volume and agrees with the classical integral here by continuity on the compact interval. Checked the local copy of input.defectReport, paper/source-status-and-corrections.txt: its character-normalization, cycle-index terminology and transcription corrections do not affect this endpoint. input.request makes no material owner amendment to this analytic statement. Reading limit: portal wording is the supplied exact statement, without a fresh live-portal retrieval; related TeX section 3 and the retained English audit were consulted only as context, without a fresh full-PDF review. The exact type and a minimal proof under the internal ID ContinuousNonnegativeZeroIntegral passed the specified shared-slot compiler using existing Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic outputs; axioms were only propext, Classical.choice and Quot.sound.",
+        "artifacts": [
+          "/home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/agent-work/translator-1976a4d9-13ab-48c3-94d8-e2a93a12bfe5/CheckTranslation.lean",
+          "/home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/agent-work/translator-1976a4d9-13ab-48c3-94d8-e2a93a12bfe5/proposal.json"
+        ]
+      },
+      "OppositeSamplesMaximizerOrdering": {
+        "type": "∀ (d : Nat) (a b : Fin d → Real),\n  Antitone a → Antitone b →\n  let A : Fin (d + 1) → Real := fun j =>\n    Finset.sum\n      (Finset.filter (fun i : Fin d => Fin.val i < Fin.val j)\n        (Finset.univ : Finset (Fin d))) a\n  let B : Fin (d + 1) → Real := fun j =>\n    Finset.sum\n      (Finset.filter (fun i : Fin d => Fin.val i < Fin.val j)\n        (Finset.univ : Finset (Fin d))) b\n  let F_a : Real → Real := fun x =>\n    Finset.sum (Finset.univ : Finset (Fin d))\n      (fun i : Fin d => Max.max (a i - x) (0 : Real))\n  let F_b : Real → Real := fun x =>\n    Finset.sum (Finset.univ : Finset (Fin d))\n      (fun i : Fin d => Max.max (b i - x) (0 : Real))\n  let H : Real → Real := fun x => F_a x - F_b x\n  ∀ (t u : Real), u < t → ∀ (j k : Fin (d + 1)),\n    (0 < H t → H u < 0 →\n      A j - (Fin.val j : Real) * t = F_a t →\n      B k - (Fin.val k : Real) * u = F_b u →\n      0 < A j - B j ∧ A k - B k < 0 ∧ j < k) ∧\n    (H t < 0 → 0 < H u →\n      B j - (Fin.val j : Real) * t = F_b t →\n      A k - (Fin.val k : Real) * u = F_a u →\n      A j - B j < 0 ∧ 0 < A k - B k ∧ j < k)",
+        "value": null,
+        "source": "article",
+        "sourceReason": "https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/raw/main/paper/kemp-casimir-separation.pdf#page=2; selected article endpoint OppositeSamplesMaximizerOrdering: section 2, proof of Proposition 1, step 2, “Two opposite samples,” p. 2, with the section 1 prefix and positive-part conventions and Proposition 1 standing hypotheses. Read the complete local TeX and six-page PDF text; direct extraction from the PDF exactly matches the complete local text. Checked paper/source-status-and-corrections.txt, the local counterpart of input.defectReport, and relevant evidence/research source audits and prefix-envelope support. The defect report identifies no statement defect in this result; its corrections concerning Kemp’s third-cycle normalization, cycle-index terminology, and slide transcription do not affect this endpoint. Use the article without portal substitution. No inaccessible source or missing correction was encountered for this endpoint. No material owner amendment in input.request affects this real-list statement. The type retains arbitrary common length d, both weak-decrease hypotheses, u < t, both strict opposite-sign orientations, and every maximizing-prefix choice, including ties. Fin d represents article entries 1 through d by i+1; Fin (d+1) represents all prefix lengths 0 through d. The filtered sums define precisely A and B, including their zero prefixes. F_a and F_b are the actual positive-part sums, and H is their difference. By the existing PrefixEnvelopeIdentity endpoint, the displayed equalities with F_a or F_b express exactly the chosen maximizing-prefix condition. In the reversed-sign case the maximizing sides are exchanged, so the prefix-difference signs reverse while j < k remains the conclusion. The conclusions retain the corresponding strict prefix-difference signs and index ordering; the intermediate comparison inequalities and product calculation are proof steps and are not translated. No equal-sum, distinctness, strict-decrease, positivity, or nonempty-list hypothesis is added. The contextual sign-change count s is unused in this endpoint. The exact type successfully elaborated as OppositeSamplesMaximizerOrdering in Check.lean using specific compiled Mathlib modules and the required shared compilation-slot command, with timeout beginning after slot acquisition (exit 0; Check.log). This is a statement elaboration check, not a proof of the theorem.",
+        "artifacts": [
+          "/home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/agent-work/translator-be497340-ab6d-4240-8f1f-f18efa9ebeea/Check.lean",
+          "/home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/agent-work/translator-be497340-ab6d-4240-8f1f-f18efa9ebeea/Check.log",
+          "/home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/agent-work/translator-be497340-ab6d-4240-8f1f-f18efa9ebeea/proposal.json"
+        ]
+      },
+      "FiniteRankSchurBialternant": {
+        "type": "∀ (n : Nat) (lam : Nat.Partition n) (N : Nat),\n      Σ numerator : MvPolynomial (Fin N) Int,\n      Σ denominator : MvPolynomial (Fin N) Int,\n      { s : MvPolynomial (Fin N) Int //\n        numerator = Matrix.det (Matrix.of (fun i j : Fin N =>\n          (MvPolynomial.X i : MvPolynomial (Fin N) Int) ^\n            (YoungDiagram.rowLen (YoungDiagram.ofPartition lam) (Fin.val j) +\n              (N - 1 - Fin.val j)))) ∧\n        denominator = Matrix.det (Matrix.of (fun i j : Fin N =>\n          (MvPolynomial.X i : MvPolynomial (Fin N) Int) ^ (N - 1 - Fin.val j))) ∧\n        denominator ≠ 0 ∧\n        (YoungDiagram.colLen (YoungDiagram.ofPartition lam) 0 ≤ N →\n          algebraMap (MvPolynomial (Fin N) Int) (FractionRing (MvPolynomial (Fin N) Int)) s =\n            algebraMap (MvPolynomial (Fin N) Int) (FractionRing (MvPolynomial (Fin N) Int)) numerator /\n            algebraMap (MvPolynomial (Fin N) Int) (FractionRing (MvPolynomial (Fin N) Int)) denominator) ∧\n        (N < YoungDiagram.colLen (YoungDiagram.ofPartition lam) 0 → s = 0) ∧\n        (N = 0 → numerator = 1 ∧ denominator = 1) }",
+        "value": "fun n lam N => by\n    let μ := YoungDiagram.ofPartition lam\n    let numerator : MvPolynomial (Fin N) Int := TauCeti.alternant (Fin N) Int\n      (fun j => YoungDiagram.rowLen μ (Fin.val j) + (N - 1 - Fin.val j))\n    let denominator : MvPolynomial (Fin N) Int := TauCeti.alternant (Fin N) Int\n      (fun j => N - 1 - Fin.val j)\n    let s : MvPolynomial (Fin N) Int := TauCeti.diagramSchurPoly N Int μ\n    have hden : denominator ≠ 0 :=\n      TauCeti.alternant_ne_zero_of_injective (TauCeti.injective_staircase N)\n    refine ⟨numerator, denominator, s, rfl, rfl, hden, ?_, ?_, ?_⟩\n    · intro h\n      have hmul : s * denominator = numerator := by\n        simpa only [s, numerator, denominator, YoungDiagram.betaNumber_def] using\n          (TauCeti.diagramSchurPoly_mul_alternant (R := Int) N μ h)\n      apply (eq_div_iff (show algebraMap (MvPolynomial (Fin N) Int)\n          (FractionRing (MvPolynomial (Fin N) Int)) denominator ≠ 0 from\n            (map_ne_zero_iff _ (IsFractionRing.injective (MvPolynomial (Fin N) Int)\n              (FractionRing (MvPolynomial (Fin N) Int)))).mpr hden)).mpr\n      exact (map_mul (algebraMap (MvPolynomial (Fin N) Int)\n        (FractionRing (MvPolynomial (Fin N) Int))) s denominator).symm.trans\n          (congrArg (algebraMap (MvPolynomial (Fin N) Int)\n            (FractionRing (MvPolynomial (Fin N) Int))) hmul)\n    · intro h\n      exact TauCeti.diagramSchurPoly_eq_zero_of_lt_colLen (R := Int) h\n\n    · intro h\n      subst N\n      simp only [numerator, denominator, TauCeti.alternant_def, Matrix.det_isEmpty, and_self]",
+        "source": "portal",
+        "sourceReason": "Alphabeta Math item def-stable-schur-function-by-bialternants, Definition, finite-rank component paragraphs preceding “Well-definedness and stability,” https://alphabetamath.cc/item/def-stable-schur-function-by-bialternants. The selected item has article: null, so the exact statement supplied in item.portal is authoritative; the related article is context only. The dependent pair exposes the actual numerator, denominator and Schur polynomial, with proved determinant formulas, nonzero denominator, exact quotient identity in the fraction field, the prescribed zero polynomial when N is smaller than the row count, and the empty-determinant convention. Integer coefficients give the canonical integral polynomial; the fraction field expresses polynomial division without specializing variables or dividing by an evaluated zero Vandermonde. YoungDiagram.ofPartition represents the partition, colLen 0 is its number of rows, and rowLen j supplies zero-padded parts. Fin N uses zero-based indices i,j for source indices i+1,j+1, so rowLen j + (N - 1 - j) is exactly the stated exponent. Nat covers every allowed nonnegative rank, including N=0; no positive-rank or nonempty-partition hypothesis is introduced. The polynomial is concretely TauCeti.diagramSchurPoly, and the existing compiled bialternant and vanishing results prove its required properties; there are no assumed realization hypotheses or deferred helper obligations. No stable inverse-limit assertion or character-moment bridge is claimed. Read the complete local TeX and extracted text of all six local PDF pages, the complete paper/source-status-and-corrections.txt corresponding to input.defectReport, and relevant retained alternant-route research evidence. The report’s charge-normalization, cycle-index terminology and slide corrections do not affect this endpoint. No endpoint-specific owner amendment applies and no defect is attributed to the original article here. Reading limit: the portal was read from the supplied context rather than independently fetching its live page; unrelated research sources were not exhaustively re-audited. Checked the exact type and value as FiniteRankSchurBialternant using the required shared compilation slot, existing compiled TauCeti and Mathlib, with no upstream rebuild. Lean succeeded; axiom dependencies are propext, Classical.choice and Quot.sound only.",
+        "artifacts": [
+          "/home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/agent-work/translator-ec353edc-7381-4973-abdc-278a76434cda/Check.lean",
+          "/home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/agent-work/translator-ec353edc-7381-4973-abdc-278a76434cda/proposal.json"
+        ]
+      },
+      "HingeMomentIntegralIdentity": {
+        "type": "(∀ (M x : Real) (r : Nat),\n  (0 : Real) ≤ x → x ≤ M →\n  intervalIntegral (fun t : Real => t ^ r * Max.max (x - t) (0 : Real))\n      (0 : Real) M MeasureTheory.volume =\n    x ^ (r + 2) / ((((r + 1 : Nat) : Real)) * (((r + 2 : Nat) : Real)))) ∧\n(∀ (d : Nat) (a b : Fin d → Real),\n  Antitone a → Antitone b → a ≠ b →\n  Finset.sum (Finset.univ : Finset (Fin d)) a =\n    Finset.sum (Finset.univ : Finset (Fin d)) b →\n  let P : (Fin d → Real) → Nat → Real := fun v m =>\n    Finset.sum (Finset.univ : Finset (Fin d)) (fun i : Fin d => v i ^ m)\n  let s : Nat := List.signVariations\n    (List.ofFn (fun j : Fin (d + 1) =>\n      Finset.sum\n          (Finset.filter (fun i : Fin d => Fin.val i < Fin.val j)\n            (Finset.univ : Finset (Fin d))) a -\n      Finset.sum\n          (Finset.filter (fun i : Fin d => Fin.val i < Fin.val j)\n            (Finset.univ : Finset (Fin d))) b))\n  let H : Real → Real := fun t =>\n    Finset.sum (Finset.univ : Finset (Fin d))\n        (fun i : Fin d => Max.max (a i - t) (0 : Real)) -\n    Finset.sum (Finset.univ : Finset (Fin d))\n        (fun i : Fin d => Max.max (b i - t) (0 : Real))\n  ∀ (M : Real),\n    (∀ i : Fin d, (0 : Real) ≤ a i ∧ (0 : Real) ≤ b i) →\n    (∀ i : Fin d, a i ≤ M ∧ b i ≤ M) →\n    (∃ i : Fin d, a i = M ∨ b i = M) →\n    (∀ m : Nat, 2 ≤ m → m ≤ s + 2 → P a m = P b m) →\n    ∀ r : Nat, r ≤ s →\n      intervalIntegral (fun t : Real => t ^ r * H t)\n          (0 : Real) M MeasureTheory.volume =\n        (P a (r + 2) - P b (r + 2)) /\n          ((((r + 1 : Nat) : Real)) * (((r + 2 : Nat) : Real))) ∧\n      (P a (r + 2) - P b (r + 2)) /\n          ((((r + 1 : Nat) : Real)) * (((r + 2 : Nat) : Real))) = (0 : Real))",
+        "value": null,
+        "source": "article",
+        "sourceReason": "Article endpoint: Cumulative-row sign changes separate half-BPS charge data (3 December 2026), §3, proof of Theorem 2, step 4 “Moment identity,” p. 3, with the standing hypotheses and translated setup on p. 2 and conventions in §1. Source: https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/raw/main/paper/kemp-casimir-separation.pdf#page=3. Read the local six-page PDF and complete TeX, the complete local paper/source-status-and-corrections.txt corresponding to input.defectReport, and the relevant retained research proofs, receipts, and audits. The defect report identifies no statement defect affecting this exact integral result; its character-normalization and cycle-index corrections concern other endpoints. No portal substitution, missing correction, or source-access limitation affects this translation. No material owner amendment applies to this endpoint. The first conjunct states the scalar positive-part integral identity for every natural r, including zero. The second states the finite-sum identity and vanishing conclusion under every standing list hypothesis: common finite length, weak decrease, distinctness, equal sums, nonnegative translated entries, and agreement of degrees 2 through s+2. Here a and b denote the lists after the article’s common translation. Fin d represents article indices 1 through d; the filtered sums give prefixes j=0,...,d, ordered by List.ofFn. List.signVariations deletes zeros before counting adjacent sign changes, with value zero for an empty nonzero list. P and H are exactly the article’s power sums and hinge difference. The upper-bound and attainment hypotheses characterize M as the largest translated entry. Natural exponents preserve P_0=d and make r nonnegative; the denominator uses real casts of the positive integers r+1 and r+2. The two concluding equalities express the displayed chain integral = quotient = 0 for 0≤r≤s. The intervening integral over [0,x] is a calculation in the proof and is not separately translated. Mathlib’s volume interval integral agrees with the classical integral here because the integrands are continuous. The complete type elaborated successfully as HingeMomentIntegralIdentity in Check.lean through the required shared compilation slot, using existing compiled Mathlib outputs and specific imports. This is a type check, not a theorem proof.",
+        "artifacts": [
+          "/home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/agent-work/translator-22df4154-da62-4046-8264-996144b97876/Check.lean",
+          "/home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/agent-work/translator-22df4154-da62-4046-8264-996144b97876/proposal.json"
+        ]
+      },
+      "VariationContraction": {
+        "type": "∀ (d : Nat) (a b : Fin d → Real),\n  Antitone a → Antitone b →\n  let A : Fin (d + 1) → Real := fun j =>\n    Finset.sum\n      (Finset.filter (fun i : Fin d => Fin.val i < Fin.val j)\n        (Finset.univ : Finset (Fin d))) a\n  let B : Fin (d + 1) → Real := fun j =>\n    Finset.sum\n      (Finset.filter (fun i : Fin d => Fin.val i < Fin.val j)\n        (Finset.univ : Finset (Fin d))) b\n  let H : Real → Real := fun t =>\n    Finset.sum (Finset.univ : Finset (Fin d))\n      (fun i : Fin d => Max.max (a i - t) (0 : Real)) -\n    Finset.sum (Finset.univ : Finset (Fin d))\n      (fun i : Fin d => Max.max (b i - t) (0 : Real))\n  let s : Nat :=\n    List.signVariations (List.ofFn (fun j : Fin (d + 1) => A j - B j))\n  ∀ (samples : List Real),\n    List.Pairwise (fun x y : Real => x < y) samples →\n    List.signVariations (List.map H samples) ≤ s",
+        "value": null,
+        "source": "article",
+        "sourceReason": "Article endpoint VariationContraction: Cumulative-row sign changes separate half-BPS charge data (3 December 2026), section 2, Proposition 1, pp. 1–2, label prop:variation, with section 1 conventions, p. 1; https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/raw/main/paper/kemp-casimir-separation.pdf#page=1. Read the complete local TeX and directly extracted all six PDF pages. Checked the complete local paper/source-status-and-corrections.txt corresponding to input.defectReport, plus the relevant proof-geometry, final-English-audit and checked sign-variation evidence in evidence/research/. The report identifies no statement defect affecting this exact result; its charge-normalization, cycle-index terminology and slide-transcription corrections concern other endpoints. The article statement remains authoritative, without portal substitution. Source access used local repository copies without independent live-URL retrieval; no local source was inaccessible and no missing correction was identified. No material owner amendment in input.request affects this real-list endpoint. Fin d indexes article entries 1 through d by i+1, and Antitone retains weak decrease and ties. The filtered sums give exactly the first j entries, and List.ofFn enumerates every prefix j=0,...,d in order, including the zero prefix. H uses the actual positive-part sums, with Max.max x 0 as the positive part. Mathlib List.signVariations removes zero signs, compresses consecutive equal signs, and subtracts one from the remaining length with natural truncated subtraction; it therefore gives precisely the article convention, including zero for empty and all-zero lists. Quantifying over every finite strictly increasing sample list and bounding the sign variations of its H-values expresses exactly the article alternating-sample bound: each sign block provides one alternating representative, and every alternating sample is itself an allowed sample list. Zero-valued samples are allowed and ignored by the count. Empty lists and singleton samples are included. All real entries and d=0 are retained; no equal-sum, distinctness, nonnegativity or strict-decrease assumption is added. Only the selected endpoint and its definitions are translated, without maximizing-index or other proof steps. The exact type elaborated successfully in Check.lean under the internal ID VariationContraction using specific existing compiled Mathlib modules through the required shared compilation slot, with the 180-second compiler timeout starting after slot acquisition; Check.log records exit-success output. The diagnostic declaration only packages the proposition for elaboration and supplies no theorem proof. No prerequisites were added.",
+        "artifacts": [
+          "/home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/agent-work/translator-1c2ea55d-b15c-41c2-85f5-b4e08fd27b13/Check.lean",
+          "/home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/agent-work/translator-1c2ea55d-b15c-41c2-85f5-b4e08fd27b13/Check.log",
+          "/home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/agent-work/translator-1c2ea55d-b15c-41c2-85f5-b4e08fd27b13/proposal.json"
+        ]
+      },
+      "FrobeniusSingleCycleFormula": {
+        "type": "∀ (n : Nat) (lam : Nat.Partition n) (d : Nat),\n  YoungDiagram.colLen (YoungDiagram.ofPartition lam) 0 ≤ d →\n  ∀ (k : Nat), 2 ≤ k → k ≤ n →\n  let S := TauCeti.spechtModuleℂ lam\n  let cycleClass : Finset (Equiv.Perm (Fin n)) :=\n    Finset.filter\n      (fun σ : Equiv.Perm (Fin n) =>\n        Equiv.Perm.cycleType σ = ({k} : Multiset Nat))\n      (Finset.univ : Finset (Equiv.Perm (Fin n)))\n  let T : Module.End Complex S :=\n    Finset.sum cycleClass (fun σ => FDRep.ρ S σ)\n  let t : Complex :=\n    LinearMap.trace Complex S T / (Module.finrank Complex S : Complex)\n  let a : Fin d → Complex := fun i =>\n    (YoungDiagram.rowLen (YoungDiagram.ofPartition lam) (Fin.val i) : Complex) -\n      ((Fin.val i + 1 : Nat) : Complex)\n  let z : LaurentSeries Complex := HahnSeries.single (-1 : Int) (1 : Complex)\n  let F : LaurentSeries Complex → LaurentSeries Complex := fun x =>\n    Finset.prod (Finset.univ : Finset (Fin d))\n      (fun i => (x - HahnSeries.C (a i)) /\n        (x + HahnSeries.C ((Fin.val i + 1 : Nat) : Complex)))\n  t = -((1 : Complex) / (k : Complex) ^ 2) *\n    HahnSeries.coeff\n      ((Finset.prod (Finset.range k)\n          (fun h => z - HahnSeries.C (h : Complex))) *\n        F (z - HahnSeries.C (k : Complex)) / F z)\n      (1 : Int)",
+        "value": null,
+        "source": "article",
+        "sourceReason": "Article: Cumulative-row sign changes separate half-BPS charge data (3 December 2026), section 4, equation (1), printed/PDF p. 3, source label eq:frob, including the immediately preceding partition, padding, class-sum, Specht, falling-factorial and F_lambda conventions. URL: https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/raw/main/paper/kemp-casimir-separation.pdf#page=3. Read the full local six-page PDF using PyMuPDF, the full accompanying TeX, the complete local paper/source-status-and-corrections.txt corresponding to input.defectReport, and the relevant character-bridge, alternant-route and final English-audit reports in evidence/research/. The defect report identifies no statement defect in this exact result. Its correction to Kemp (5.23), cycle-index terminology clarification and slide transcription correction do not replace equation (1); the final English audit confirms the displayed -1/k^2 normalization and records the explanatory wording correction already incorporated in the current TeX and PDF. No missing correction was encountered for this endpoint. Local selected sources were accessible; live GitHub URLs and Lassalle were not independently retrieved in this translation pass. The article remains authoritative; no portal substitution or owner amendment applies. input.request requires actual Specht class-sum charges, consistently with the article, and introduces no amended hypothesis or conclusion here. Nat.Partition n represents lambda partitioning n. The colLen bound is exactly the condition that d admits all rows; rowLen provides zero padding. A Fin d index i represents article index i+1, and a is formed by subtraction in Complex, retaining negative shifted rows without natural-number truncation. The finite filter uses Mathlib cycleType, which omits fixed points: cycleType sigma = {k}, with 2 <= k <= n on Fin n, means exactly one nontrivial k-cycle and n-k fixed points. T is the action of the actual article group-algebra class sum, each permutation once, under FDRep.rho of TauCeti.spechtModuleℂ lam. Its LinearMap.trace divided by its complex dimension is exactly t_k(lambda), with no free charge parameter, assumed bridge or representative-character normalization. LaurentSeries Complex is taken in the formal coordinate w=z^(-1). Thus HahnSeries.single (-1) 1 is z=w^(-1), HahnSeries.C embeds constants, and HahnSeries.coeff at exponent 1 is exactly the article coefficient [z^(-1)] at infinity. F is the finite product (x-a_i)/(x+i), evaluated in this Laurent-series field at z and z-k. The product over Finset.range k is the falling factorial z(z-1)...(z-k+1), not a rising factorial. All arithmetic and the coefficient are over Complex, matching the actual representation trace; this scalar extension does not impose an analytic convergence convention. No proof-step identities or extra hypotheses are added. The exact type elaborated successfully under the internal ID FrobeniusSingleCycleFormula in Check.lean, using the supplied compiled TauCeti modules and Mathlib.RingTheory.LaurentSeries through the specified shared compilation-slot command with a 180-second timeout starting after slot acquisition (exit 0; Check.log). No compiled project prerequisite module was available, and no upstream library was rebuilt. This was a proposition-definition/elaboration check only, not a proof or axiom-backed assertion of the theorem. The existing compiled Frobenius-expansion and Specht infrastructure do not themselves supply this complete Laurent coefficient identity; its proof remains the obligation of this existing endpoint.",
+        "artifacts": [
+          "/home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/agent-work/translator-fa7b4692-36cc-45cf-a739-401f35914cda/Check.lean",
+          "/home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/agent-work/translator-fa7b4692-36cc-45cf-a739-401f35914cda/Check.log",
+          "/home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/agent-work/translator-fa7b4692-36cc-45cf-a739-401f35914cda/proposal.json"
+        ]
+      },
+      "SeparatingPolynomialForHingeDifference": {
+        "type": "∀ (d : Nat) (a b : Fin d → Real),\n  Antitone a → Antitone b → a ≠ b →\n  Finset.sum (Finset.univ : Finset (Fin d)) a =\n    Finset.sum (Finset.univ : Finset (Fin d)) b →\n  let P : (Fin d → Real) → Nat → Real := fun v m =>\n    Finset.sum (Finset.univ : Finset (Fin d)) (fun i : Fin d => v i ^ m)\n  let s : Nat := List.signVariations\n    (List.ofFn (fun j : Fin (d + 1) =>\n      Finset.sum\n          (Finset.filter (fun i : Fin d => Fin.val i < Fin.val j)\n            (Finset.univ : Finset (Fin d))) a -\n      Finset.sum\n          (Finset.filter (fun i : Fin d => Fin.val i < Fin.val j)\n            (Finset.univ : Finset (Fin d))) b))\n  let H : Real → Real := fun t =>\n    Finset.sum (Finset.univ : Finset (Fin d))\n        (fun i : Fin d => Max.max (a i - t) (0 : Real)) -\n    Finset.sum (Finset.univ : Finset (Fin d))\n        (fun i : Fin d => Max.max (b i - t) (0 : Real))\n  ∀ (M : Real),\n    (∀ i : Fin d, (0 : Real) ≤ a i ∧ (0 : Real) ≤ b i) →\n    (∀ i : Fin d, a i ≤ M ∧ b i ≤ M) →\n    (∃ i : Fin d, a i = M ∨ b i = M) →\n    (∀ m : Nat, 2 ≤ m → m ≤ s + 2 → P a m = P b m) →\n    ∃ (c : Nat) (z : Fin c → Real) (ε : Real) (q : Polynomial Real),\n      c ≤ s ∧\n      StrictMono z ∧\n      (∀ i : Fin c, H (z i) = (0 : Real)) ∧\n      (ε = (1 : Real) ∨ ε = (-1 : Real)) ∧\n      q = Polynomial.C ε *\n        Finset.prod (Finset.univ : Finset (Fin c))\n          (fun i : Fin c => (Polynomial.X : Polynomial Real) - Polynomial.C (z i)) ∧\n      Polynomial.natDegree q = c ∧\n      (∀ t : Real, (0 : Real) ≤ Polynomial.eval t q * H t) ∧\n      (∀ t : Real, H t ≠ (0 : Real) →\n        (0 : Real) < Polynomial.eval t q * H t) ∧\n      (0 : Real) < intervalIntegral\n        (fun t : Real => Polynomial.eval t q * H t)\n        (0 : Real) M MeasureTheory.volume",
+        "value": null,
+        "source": "article",
+        "sourceReason": "Article endpoint SeparatingPolynomialForHingeDifference: Cumulative-row sign changes separate half-BPS charge data (3 December 2026), section 3, proof of Theorem 2, step 3, pp. 2–3, with the standing hypotheses and translated setup in steps 1–2 and section 1 conventions. Source: https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/raw/main/paper/kemp-casimir-separation.pdf#page=2. Read the complete local TeX, directly extracted all six local PDF pages, and checked the complete local paper/source-status-and-corrections.txt corresponding to input.defectReport, together with the relevant proof-geometry and final-English-audit evidence. PDF and TeX hashes match the retained English source freeze. The defect report identifies no statement defect affecting this separating-polynomial endpoint; its charge-normalization, cycle-index terminology and slide-transcription corrections concern other results. The article remains authoritative; no portal substitution or missing correction is required. Sources were read from local repository copies; live GitHub URLs were not independently retrieved. No local source needed for this endpoint was inaccessible. No material owner amendment in input.request applies to this endpoint.\n\nHere a and b denote the lists after the article's common translation. The type preserves common finite length, both weak-decrease hypotheses including ties, distinctness, equal sums, nonnegative translated entries, and the local assumption of agreement of moments of degrees 2 through s+2. The upper-bound and attainment conditions specify M as the largest entry of the two lists; M>0, continuity, finite piecewise affinity, compact support and nonvanishing of H follow from these concrete list hypotheses and are not added assumptions. Fin d indexes source entries 1 through d by i+1. Filtered sums and List.ofFn give every prefix j=0,...,d in order. List.signVariations implements zero-omitting sign changes with zero for empty or all-zero lists. P uses natural powers, including P_0=d; Max.max x 0 is exactly the positive part. H is the actual difference of the two finite hinge sums.\n\nThe existential conclusion retains the displayed signed-product polynomial: c is its degree, c≤s, z lists strictly ordered zeros of H, and ε is exactly 1 or -1. Finset.prod over Fin 0 is 1, so c=0 gives the required constant sign polynomial. No isolated-zero or no-plateau assumption is imposed. Polynomial.eval t q gives q(t); the two pointwise conclusions range over all real t and retain both nonnegativity everywhere and strict positivity wherever H is nonzero. The final conclusion is the strict integral inequality on [0,M]. Mathlib's volume interval integral agrees here with the classical integral because the integrand is continuous. The component enumeration, choice argument and other individual proof steps are not separately translated. The exact type elaborated as SeparatingPolynomialForHingeDifference in Check.lean using specific compiled Mathlib modules through the required shared compilation-slot command, with the 180-second compiler timeout placed after slot acquisition; Check.log records success. This is a statement-elaboration check, not a proof of the theorem. No prerequisites were added.",
+        "artifacts": [
+          "/home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/agent-work/translator-dcdddf2f-2711-4964-aa32-23d8f3b05229/Check.lean",
+          "/home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/agent-work/translator-dcdddf2f-2711-4964-aa32-23d8f3b05229/Check.log",
+          "/home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/agent-work/translator-dcdddf2f-2711-4964-aa32-23d8f3b05229/proposal.json"
+        ]
+      }
+    },
+    "translation": {
+      "type": "∀ (d : Nat) (a b : Fin d → Real),\n  Antitone a → Antitone b → a ≠ b →\n  Finset.sum (Finset.univ : Finset (Fin d)) a =\n    Finset.sum (Finset.univ : Finset (Fin d)) b →\n  let A : Fin (d + 1) → Real := fun j =>\n    Finset.sum\n      (Finset.filter (fun i : Fin d => Fin.val i < Fin.val j)\n        (Finset.univ : Finset (Fin d))) a\n  let B : Fin (d + 1) → Real := fun j =>\n    Finset.sum\n      (Finset.filter (fun i : Fin d => Fin.val i < Fin.val j)\n        (Finset.univ : Finset (Fin d))) b\n  let P : (Fin d → Real) → Nat → Real := fun v m =>\n    Finset.sum (Finset.univ : Finset (Fin d)) (fun i : Fin d => v i ^ m)\n  let s : Nat :=\n    List.signVariations (List.ofFn (fun j : Fin (d + 1) => A j - B j))\n  ∃ m : Nat, 2 ≤ m ∧ m ≤ s + 2 ∧ P a m ≠ P b m",
+      "value": null,
+      "source": "article",
+      "sourceReason": "Article endpoint MomentSeparation: Cumulative-row sign changes separate half-BPS charge data (3 December 2026), section 3, Theorem 2, printed/PDF p. 2, label thm:moments, with section 1 conventions on p. 1. Source: https://github.com/Alphabeta-Math/kemp-casimir-separation-lean/raw/main/paper/kemp-casimir-separation.pdf#page=2. Read the complete local six-page PDF and TeX, the complete local paper/source-status-and-corrections.txt corresponding to input.defectReport, and the relevant independent proof-geometry, final-English-audit, bounded-testing and checked-support reports in evidence/research/. The local PDF and TeX hashes match the final English source freeze. The defect report identifies no statement defect affecting this exact theorem. Its corrections to Kemp's low-degree character expansion, cycle-index terminology, and slide transcription concern other endpoints. The final English audit accepts Theorem 2 including weak decrease and repeated entries. No missing correction was identified. Local selected sources were accessible; the live GitHub URLs were not independently retrieved. The article remains authoritative; no portal substitution is used. No material owner clarification or amendment in input.request changes this real-list endpoint. The owner convention concerning actual cycle-class charges applies to the final character endpoint, not an additional hypothesis or conclusion here.\n\nFin d represents the d ordered real entries, with Lean index i corresponding to source entry i+1. Antitone a and Antitone b preserve weak decrease, including ties. Function inequality preserves distinctness, and the equality of the two full finite sums preserves equal total sum. The filtered sums define exactly the first j entries for every j=0,...,d; List.ofFn enumerates all these prefix differences in order, including both endpoints. Mathlib List.signVariations maps to signs, deletes zeros, compresses consecutive equal signs, and subtracts one using natural truncated subtraction. It therefore implements exactly the article's sign-change convention, including zero for empty and all-zero lists. P is the article's power sum with natural exponents, so its zeroth moment is d. The existential natural m with 2<=m is equivalent to the article's integer m with 2<=m, since every such integer is a natural number and powers here are nonnegative integer powers. The conclusion retains both inclusive bounds and inequality of the two degree-m power sums. Arbitrary real entries, negative entries, ties and all finite dimensions are retained; no nonnegativity, strict decrease, extra dimension bound, translation assumption or moment-agreement hypothesis is added. No individual proof steps are translated.\n\nThe exact proposition elaborated successfully under the internal declaration name MomentSeparation in Check.lean (exit 0, Check.log), importing specific existing compiled Mathlib modules through the required shared compilation slot, with the 180-second compiler timeout starting after slot acquisition. No compiled project prerequisite module was available; no upstream library was rebuilt and no prerequisites were added. The diagnostic definition only checks the proposition's elaboration and supplies no proof of the theorem.",
+      "artifacts": [
+        "/home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/agent-work/translator-d05752d4-a49b-4cdf-a83f-a1680684785e/Check.lean",
+        "/home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/agent-work/translator-d05752d4-a49b-4cdf-a83f-a1680684785e/Check.log",
+        "/home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/agent-work/translator-d05752d4-a49b-4cdf-a83f-a1680684785e/proposal.json"
+      ]
+    }
+  },
+  "answer": {
+    "accept": true,
+    "reasons": "The translated endpoint matches Theorem 2 (Moment separation), checked directly against the local article PDF, p. 2, accompanying TeX, and §1 definitions. Fin d represents the common ordered list length; Antitone preserves weak decrease including ties; function inequality preserves distinctness; and equality of full finite sums preserves the equal-sum assumption. The filtered sums select exactly the first j entries, and List.ofFn enumerates all prefix differences for j=0,...,d. Mathlib's List.signVariations removes zeros and counts consecutive sign changes, with zero for empty or all-zero lists, matching the article convention. P is precisely the power sum. A natural m satisfying 2≤m is equivalent to the article's integer m under that lower bound; both inclusive bounds and the unequal-moment conclusion are retained. No additional assumptions, mathematical changes, circular formulations, or unsupported source claims occur in the endpoint. The complete local source-status-and-corrections.txt reports no statement defect affecting this exact theorem; its corrections concern other results. The article therefore remains authoritative. No material owner clarification changes this real-list endpoint; the actual cycle-charge requirement concerns the final character theorem. Local sources were accessible; live GitHub URLs were not independently retrieved. No missing correction was identified. The exact translated proposition independently elaborated successfully through the required shared compilation slot, using existing compiled Mathlib modules and a compiler timeout starting after slot acquisition. This checks statement elaboration, not a theorem proof. No individual proof steps or other reviews were consulted.",
+    "artifacts": [
+      "/home/lazyinspirit/Projects/kemp-casimir-separation-lean/evidence/agent-work/reviewer-2-0be56d9c-45fd-4c81-84a4-581ee7787783/EndpointCheck.lean"
+    ]
+  }
+}

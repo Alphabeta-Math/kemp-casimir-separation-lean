@@ -37,3 +37,17 @@
 {"time": "2026-12-03T09:39:29.165876+00:00", "pid": 120628, "slot": 1, "model": "gpt-6.1-sol", "reasoning_effort": "high", "automatic_compaction_tokens": 500000}
 {"time": "2026-12-03T09:39:34.446154+00:00", "pid": 122273, "slot": 2, "model": "gpt-6.1-sol", "reasoning_effort": "high", "automatic_compaction_tokens": 500000}
 {"time": "2026-12-03T09:39:51.012759+00:00", "pid": 120081, "slot": 0, "model": "gpt-6.1-sol", "reasoning_effort": "high", "automatic_compaction_tokens": 500000}
+{"time": "2026-12-03T09:40:58.307177+00:00", "pid": 125105, "slot": 2, "model": "gpt-6.1-sol", "reasoning_effort": "high", "automatic_compaction_tokens": 500000}
+{"time": "2026-12-03T09:41:58.123842+00:00", "pid": 125104, "slot": 2, "model": "gpt-6.1-sol", "reasoning_effort": "high", "automatic_compaction_tokens": 500000}
+{"time": "2026-12-03T09:42:09.954964+00:00", "pid": 127008, "slot": 0, "model": "gpt-6.1-sol", "reasoning_effort": "high", "automatic_compaction_tokens": 500000}
+{"time": "2026-12-03T09:42:52.952168+00:00", "pid": 128383, "slot": 2, "model": "gpt-6.1-sol", "reasoning_effort": "high", "automatic_compaction_tokens": 500000}
+{"time": "2026-12-03T09:44:45.955808+00:00", "pid": 130758, "slot": 0, "model": "gpt-6.1-sol", "reasoning_effort": "high", "automatic_compaction_tokens": 500000}
+{"time": "2026-12-03T09:45:07.805415+00:00", "pid": 131355, "slot": 2, "model": "gpt-6.1-sol", "reasoning_effort": "high", "automatic_compaction_tokens": 500000}
+{"time": "2026-12-03T09:46:08.869142+00:00", "pid": 131356, "slot": 0, "model": "gpt-6.1-sol", "reasoning_effort": "high", "automatic_compaction_tokens": 500000}
+{"time": "2026-12-03T09:46:31.314992+00:00", "pid": 130759, "slot": 2, "model": "gpt-6.1-sol", "reasoning_effort": "high", "automatic_compaction_tokens": 500000}
+{"time": "2026-12-03T09:47:07.119009+00:00", "pid": 134617, "slot": 1, "model": "gpt-6.1-sol", "reasoning_effort": "high", "automatic_compaction_tokens": 500000}
+{"time": "2026-12-03T09:47:47.062639+00:00", "pid": 127009, "slot": 0, "model": "gpt-6.1-sol", "reasoning_effort": "high", "automatic_compaction_tokens": 500000}
+{"time": "2026-12-03T09:49:59.231543+00:00", "pid": 138120, "slot": 1, "model": "gpt-6.1-sol", "reasoning_effort": "high", "automatic_compaction_tokens": 500000}
+{"time": "2026-12-03T09:49:59.232447+00:00", "pid": 138121, "slot": 2, "model": "gpt-6.1-sol", "reasoning_effort": "high", "automatic_compaction_tokens": 500000}
+{"time": "2026-12-03T09:50:12.710618+00:00", "pid": 138706, "slot": 0, "model": "gpt-6.1-sol", "reasoning_effort": "high", "automatic_compaction_tokens": 500000}
+{"time": "2026-12-03T09:51:19.780944+00:00", "pid": 138707, "slot": 1, "model": "gpt-6.1-sol", "reasoning_effort": "high", "automatic_compaction_tokens": 500000}
