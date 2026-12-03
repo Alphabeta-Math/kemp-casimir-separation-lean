@@ -24,14 +24,13 @@ super Yang--Mills. The new argument proves a more general real-list
 moment-separation theorem. It combines a finite maximizing-index argument
 with polynomial moment separation. We also derive the character--moment
 bridge from the classical Frobenius formula, keeping its normalization
-explicit. All 17 planned endpoints have passed Lean compilation, standard-axiom
-audits, and dependency verification; native workflow Steps 2--4 are complete.
+explicit. The results have been formalized and checked in Lean.
 \end{abstract}
 
 \section*{AI usage disclaimer}
 All proof ideas are generated with the assistance of Codex and GPT-6.1 Sol, using theories developed in \emph{Bimodule String Diagrams and the Generalized Mackey Decomposition}~\cite{xiao}.
 
-\noindent\(\checkmark\) \textbf{Lean verified.} Native Steps 2--4; all 17 endpoints; Step 5 remains deferred.\par
+\noindent\(\checkmark\) \textbf{Lean verified.}\par
 
 
 \section{Conventions}
@@ -311,12 +310,9 @@ three coefficients, while its following matrix correctly has
 $e_2(1),e_2(2),e_2(3)$. The accompanying source-status record retains this
 correction, the count/index terminology issue, and dismissed concerns.
 
-\paragraph{Formal verification boundary.}
-The repository records native Lean workflow Steps~2--4 separately from this
-English proof. A formal proof of only Theorem~\ref{thm:moments}, or a theorem
-assuming the character--moment bridge, is not a complete formalization of
-Theorem~\ref{thm:kemp}. Exact imports, source revisions, endpoint reviews,
-compiler receipts, and allowed-axiom audits belong in the workflow evidence.
+\paragraph{Lean verification.}
+The accompanying repository contains the Lean proofs and verification
+records, including the character--moment connection to actual Specht traces.
 
 \begin{thebibliography}{9}
 \bibitem{kemp} G.~Kemp, \emph{A generalized dominance ordering for

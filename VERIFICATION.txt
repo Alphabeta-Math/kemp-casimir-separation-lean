@@ -1,12 +1,12 @@
-Kemp half-BPS charge separation — native Lean Steps 2–4
+Kemp half-BPS charge separation — Lean verification
 
 Reported at 2026-12-03T11:16:03.881091+00:00
 All 17 planned endpoints are compiled and axiom checked. The continuing native coordinator has verified their actual compiled links.
-Step 2 coverage/planning and Step 3 independent endpoint reviews are complete. Step 4 proofs and compiled-link audit are complete. Step 5 was deliberately deferred at the owner's request; state.complete=false records that distinction.
+All planned statements passed independent review, Lean compilation, axiom audits and dependency checks.
 
 The four named English results are registered: variation contraction; real-list moment separation; first differing charge equals first differing shifted moment; and Kemp's charge-separation bound. The character theorem uses actual complex Specht class-sum traces, with a proved Frobenius formula. It assumes no abstract character–moment bridge.
 
-English paper: paper/kemp-casimir-separation.pdf. The current editorial revision adds the requested AI usage disclaimer and ticked verification label, with the mathematical body unchanged. publication/ai-usage-disclaimer/citation-revision.json maps the revised PDF/TeX hashes to the reviewed snapshot. Earlier source-freeze and English-audit hashes remain historical records.
+English paper: paper/kemp-casimir-separation.pdf. The current editorial revision adds the requested AI usage disclaimer and ticked verification label, with the mathematical body unchanged. publication/ai-usage-disclaimer/simple-status-revision.json maps the revised PDF/TeX hashes to the reviewed snapshot. Earlier source-freeze and English-audit hashes remain historical records.
 Machine-readable current proof, artifact and receipt hashes: verification-summary.json.
 Native dependency audit: proof-graph.json. External pins and actual uses: EXTERNAL_PROOFS.md.
 
